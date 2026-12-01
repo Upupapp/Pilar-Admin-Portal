@@ -2,8 +2,8 @@
      in while contour-shaped rings ripple out from it, the portal's name rises
      under it and a flag-coloured bar slides along a track. Shown once per
      browser session; it leaves when the page has loaded and has been up at
-     least 5 s (owner, 2026-12-02). Without JavaScript a CSS animation fades
-     it out on its own after 6 s, so it can never cover the page. --}}
+     least 3 s (owner, 2026-12-02). Without JavaScript a CSS animation fades
+     it out on its own after 4 s, so it can never cover the page. --}}
 <div
     x-data="{
         show: true,
@@ -15,7 +15,7 @@
             const leave = () => setTimeout(() => {
                 this.show = false;
                 try { sessionStorage.setItem('pilar.splash', '1'); } catch (e) {}
-            }, Math.max(0, 5000 - (performance.now() - started)));
+            }, Math.max(0, 3000 - (performance.now() - started)));
             document.readyState === 'complete' ? leave() : window.addEventListener('load', leave, { once: true });
         },
     }"

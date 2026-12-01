@@ -2066,7 +2066,7 @@ select[aria-expanded="true"] ~ .lucide-chevron-down, select[aria-expanded="true"
 
 /*
   The loading screen before the sign-in (redesign 2026-12, <x-ui.splash>).
-  .splash also fades itself out after 6 s with CSS alone (the script keeps it 5 s), so the page is
+  .splash also fades itself out after 4 s with CSS alone (the script keeps it 3 s), so the page is
   never left covered if the script does not run.
 */
 @keyframes splash-seal-in { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
@@ -2074,7 +2074,7 @@ select[aria-expanded="true"] ~ .lucide-chevron-down, select[aria-expanded="true"
 @keyframes splash-ripple { 0% { opacity: 0; transform: scale(.9); } 15% { opacity: .5; } 100% { opacity: 0; transform: scale(1.75); } }
 @keyframes splash-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 @keyframes splash-away { to { opacity: 0; visibility: hidden; } }
-.splash { animation: splash-away .4s ease-in 6s forwards; }
+.splash { animation: splash-away .4s ease-in 4s forwards; }
 .splash-seen .splash { display: none; }
 .splash-seal { animation: splash-seal-in .7s cubic-bezier(.2,.7,.2,1) both; }
 .splash-rise { animation: splash-rise .6s ease-out both; }
