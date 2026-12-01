@@ -63,7 +63,10 @@ in `dist/`, so every API call is a browser call to Pilar-Backend.
 
 ```bash
 php artisan test
+bash scripts/gate.sh   # full check (build, tests, static export) before an important push
 ```
+
+There is no pre-push hook: the gate is run by hand.
 
 ## Branding
 
