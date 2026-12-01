@@ -103,8 +103,7 @@
             >
                 <div class="px-4 py-3 border-b border-brand-600/10">
                     <p class="text-sm font-bold text-ink" x-text="$store.session.account?.name ?? 'Guest Preview'"></p>
-                    <div class="flex items-center justify-between gap-2 mt-0.5">
-                        <p class="text-xs text-ink-muted font-mono truncate min-w-0" x-text="$store.session.account?.id ?? 'No account selected'"></p>
+                    <div class="flex items-center gap-2 mt-1">
                         <span
                             x-show="$store.session.account"
                             x-cloak
@@ -114,6 +113,7 @@
                             <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5"></i>
                             <span x-text="$store.session.scopePill()"></span>
                         </span>
+                        <p class="text-xs text-ink-muted font-mono truncate min-w-0" x-text="$store.session.account?.id ?? 'No account selected'"></p>
                     </div>
                 </div>
                 <a href="#" @click.prevent="open = false; $dispatch('open-my-profile')" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ink-body hover:bg-white/60 transition-colors">
