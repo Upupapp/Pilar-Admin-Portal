@@ -1,0 +1,55 @@
+#!/bin/sh
+#
+# Runs the gate before every push. There is no CI on this project, so this hook
+# is the only thing standing between a broken tree and a deploy.
+#
+# Enable with:  git config core.hooksPath scripts/hooks
+#
+# Never bypass with --no-verify. If the gate cannot finish here, fix the gate.
+#
+# This launcher is plain `sh` on purpose. GitHub Desktop pushes with its own
+# bundled git, which ships `sh` but NOT `bash`, so a `#!/usr/bin/env bash` hook
+# fails there with "'bash': No such file or directory". Find bash instead: PATH
+# first, then the usual Git for Windows locations. Its directory goes on PATH so
+# the `#!/usr/bin/env bash` scripts the gate calls resolve too.
+# Skip the gate for code that already passed it. The gate records the
+# fingerprint (a git tree hash) of the exact files it checked when it passes
+# and nothing changed during the run (.git/pilar-verified-trees, never
+# committed). A push whose every commit holds exactly such code runs nothing
+# new; any other push runs the full gate. PILAR_FORCE_GATE=1 always runs it.
+# This is not a bypass: the same content already passed this same gate.
+# git passes the refs being pushed on stdin.
+pushed=$(cat)
+exec < /dev/null
+record="$(git rev-parse --git-path pilar-verified-trees 2>/dev/null)"
+if [ -z "${PILAR_FORCE_GATE:-}" ] && [ -n "$pushed" ] && [ -f "$record" ]; then
+    skip=1
+    when=""
+    for sha in $(printf '%s\n' "$pushed" | awk '{print $2}'); do
+        case "$sha" in *[!0]*) ;; *) continue ;; esac   # all zeros: a deleted branch
+        tree=$(git rev-parse --verify --quiet "$sha^{tree}") || { skip=0; break; }
+        hit=$(grep "^$tree " "$record" | tail -1) || { skip=0; break; }
+        [ -n "$hit" ] || { skip=0; break; }
+        when=${hit#* }
+    done
+    if [ "$skip" = 1 ] && [ -n "$when" ]; then
+        echo "pre-push: this exact code passed the full gate at $when; not running it again."
+        echo "          (PILAR_FORCE_GATE=1 git push runs it anyway.)"
+        exit 0
+    fi
+fi
+
+here=$(dirname "$0")
+if command -v bash >/dev/null 2>&1; then
+    exec bash "$here/../gate.sh" </dev/null
+fi
+for dir in "/c/Program Files/Git/bin" "/c/Program Files (x86)/Git/bin" "$LOCALAPPDATA/Programs/Git/bin"; do
+    if [ -x "$dir/bash.exe" ]; then
+        PATH="$dir:$PATH"
+        export PATH
+        exec "$dir/bash.exe" "$here/../gate.sh" </dev/null
+    fi
+done
+echo "pre-push gate: bash not found. Install Git for Windows (https://git-scm.com), then push again." >&2
+echo "Do not bypass with --no-verify." >&2
+exit 1

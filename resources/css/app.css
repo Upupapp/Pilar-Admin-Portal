@@ -1,0 +1,1973 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,500..700;1,500..700&display=swap');
+@import 'tailwindcss';
+@import './sakuna-ui.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+  Design tokens. Since the clay handoff (design_handoff_dashboard_clay/
+  STYLE_GUIDE.md §1, 2026-10-08): three textures used consistently -
+  glass for containers, pressed for anything holding a value, clay for
+  anything you press or that signals. Blue is primary; the seal yellow
+  (gold-*) marks attention and identity, never success or error. The
+  universal status colours (badge.blade.php) are unchanged.
+*/
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Lora', ui-serif, Georgia, serif;
+
+    /*
+      Typography scale — hierarchy discipline ported from the same reference
+      audit as the motion tokens (sizes/weights/line-heights only; Pilar
+      keeps its own Inter/Lora font identity, nothing here changes that).
+      Consumed via the .type-* classes in @layer components below, since
+      Tailwind's own `text-*` namespace is already claimed for color+size.
+    */
+    --text-display-size: 36px; --text-display-lh: 44px;
+    --text-page-size: 28px;    --text-page-lh: 36px;
+    --text-section-size: 20px; --text-section-lh: 28px;
+    --text-card-size: 16px;    --text-card-lh: 24px;
+    --text-body-size: 14px;    --text-body-lh: 22px;
+    --text-helper-size: 13px;  --text-helper-lh: 20px;
+    --text-label-size: 12px;   --text-label-lh: 16px;
+    --text-kpi-size: 32px;     --text-kpi-lh: 40px;
+    --text-table-header-size: 12px; --text-table-header-lh: 16px;
+    --text-table-cell-size: 13px;   --text-table-cell-lh: 20px;
+    --tracking-eyebrow: 0.08em;
+    --tracking-badge: 0.02em;
+
+    /*
+      Spacing rhythm — this scale (4/8/12/16/20/24/32/48px) is already
+      exactly Tailwind's default numeric spacing scale (1/2/3/4/5/6/8/12),
+      so no new tokens are needed there; the discipline is using those
+      specific stops consistently rather than arbitrary values like 3.5/2.5.
+      Reference: micro=1(4px) compact=2(8px) sm=3(12px) base=4(16px)
+      card=5(20px) section=6(24px) major=8(32px) page=12(48px).
+    */
+
+    /* Component sizing anchors, all WCAG 2.5.5-aware (44px min touch target). */
+    --size-btn-height: 44px;
+    --size-btn-height-compact: 36px;
+    --size-btn-height-lg: 48px;
+    --size-input-height: 44px;
+    --size-badge-height: 26px;
+    --size-icon-sm: 16px;
+    --size-icon-base: 20px;
+    --size-icon-lg: 36px;
+    --size-icon-hero: 56px;
+
+    /* The Pilar seal, sampled from the seal itself: navy ring, sea blue,
+       sky, rice gold, palm green and the red of the lower band. navy-*,
+       brand-* and gold-* below are scales built on these. */
+    --color-seal-navy: #002967;
+    --color-seal-sea: #1766c4;
+    --color-seal-sky: #bde0fc;
+    --color-seal-gold: #f9b233;
+    --color-seal-green: #2e8b3a;
+    --color-seal-red: #d90102;
+
+    --color-navy-950: #00122e;
+    --color-navy-900: #001b44;
+    --color-navy-800: #002456;
+    --color-navy-700: #002967;
+    --color-navy-600: #12397a;
+
+    --color-brand-50: #eef6ff;
+    --color-brand-100: #d9ecfe;
+    --color-brand-200: #bde0fc;
+    --color-brand-300: #8cc5f8;
+    --color-brand-400: #55a3f0;
+    --color-brand-500: #2a82e0;
+    --color-brand-600: #1766c4;
+    --color-brand-700: #13509d;
+    --color-brand-800: #12437f;
+    --color-brand-900: #0f3766;
+
+    /* §1.1 The seal yellow. Every gold-* use (button and stat-card gold,
+       page-intro gold, blobs) picks it up. */
+    --color-gold-50: #fff8eb;
+    --color-gold-100: #feecc7;   /* light tile background */
+    --color-gold-200: #fdd98e;
+    --color-gold-300: #fcc55a;   /* clay gradient start */
+    --color-gold-400: #f9b233;   /* seal yellow: dots, text on navy */
+    --color-gold-500: #f29d12;   /* clay gradient end */
+    --color-gold-600: #d9860a;   /* lines, strokes */
+    --color-gold-700: #7a4a00;   /* text and icons on gold-100 */
+
+    /* §1.2 Surfaces and ink. Text contrast floor (4.5:1): body #3A4664,
+       muted #5F6B8A; faint #7D89A8 only for 12px+ non-essential meta. */
+    --color-canvas: #e8f1fc;     /* page background */
+    --color-well: #e2ecf9;       /* pressed surfaces */
+    --color-track: #dae6f5;      /* progress and meter tracks */
+    --color-ink: #001b44;        /* headings (= navy-900) */
+    --color-ink-body: #3a4664;
+    --color-ink-muted: #545f7d; /* 5.2:1 on the page surfaces (WCAG AA), was #5f6b8a at 4.35:1 (2026-10-17) */
+    --color-ink-faint: #7d89a8;
+    --color-sidebar-text: #c3cfea;
+    --color-sidebar-muted: #a9b8dd;
+    --color-sidebar-label: #8e9dc4;
+
+    /* §1.3 Shadows. Glass for containers, pressed for wells, clay for
+       anything pressable, float for modals/dropdowns/toasts. */
+    --shadow-glass: 0 1px 2px rgb(0 27 68 / .04), 0 4px 14px rgb(23 102 196 / .06);
+    --shadow-glass-hover: 0 2px 4px rgb(0 27 68 / .05), 0 10px 24px rgb(23 102 196 / .09);
+    --shadow-glass-sm: 0 1px 2px rgb(0 27 68 / .04), 0 3px 10px rgb(23 102 196 / .06);
+    --shadow-pressed: inset 0 1px 2px rgb(23 102 196 / .06);
+    --shadow-pressed-sm: inset 0 1px 1px rgb(23 102 196 / .05);
+    --shadow-pressed-dark: inset 0 1px 2px rgb(0 27 68 / .25);
+    --shadow-clay-blue: 0 1px 3px rgb(23 102 196 / .18);
+    --shadow-clay-gold: 0 1px 3px rgb(185 110 0 / .16);
+    --shadow-clay-light: 0 1px 2px rgb(23 102 196 / .08);
+    --shadow-clay-navy: 0 1px 3px rgb(0 27 68 / .18);
+    --shadow-clay-rose: 0 1px 3px rgb(225 29 72 / .18);
+    --shadow-float: 0 12px 32px rgb(0 27 68 / .16);
+    /* The old names stay, pointing at the new look, so pages not yet swept
+       keep working. */
+    --shadow-card: var(--shadow-glass-sm);
+    --shadow-card-hover: var(--shadow-glass);
+
+    /*
+      Motion tokens — interaction-quality reference ported from an external
+      design-system audit (duration/easing discipline only; no colors carried
+      over). Named by what triggers them, not by feel, so usage stays
+      consistent: duration-{instant,micro,card,drawer,page,reveal,meter,
+      analysis,countup,ambient} and ease-{standard,enter,exit,emphasized,
+      scan,spring-soft} are usable directly as Tailwind utilities.
+    */
+    --duration-instant: 80ms;
+    --duration-micro: 160ms;
+    --duration-card: 220ms;
+    --duration-drawer: 260ms;
+    --duration-page: 300ms;
+    --duration-reveal: 400ms;
+    --duration-meter: 600ms;
+    --duration-analysis: 720ms;
+    --duration-countup: 900ms;
+    --duration-ambient: 7000ms;
+
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --ease-scan: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --animate-fade-in: fade-in 0.4s ease-out both;
+    /* `backwards`, ending at `transform: none`: a page wrapper that kept its
+       final translateY(0) became the containing block of every `fixed` pop-up
+       inside it, so Log Blotter Entry, the internal-form decision and the
+       resident Directory dialog covered only the page area and were cut off at
+       the top (2026-10-07). Once the fade ends, nothing is left applied. */
+    --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+    --animate-scale-in: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    --animate-blob-float: blob-float 9s ease-in-out infinite;
+    --animate-spin-slow: spin 6s linear infinite;
+    --animate-check-pop: check-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    --animate-ring-pulse: ring-pulse 1.1s ease-out infinite;
+    --animate-confetti-fall: confetti-fall 2.4s ease-in forwards;
+    --animate-success-pulse: success-pulse 0.3s ease-out both;
+    --animate-chip-pop: chip-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    --animate-float-subtle: float-subtle 4s ease-in-out infinite;
+
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes shimmer {
+        0% { background-position: -400px 0; }
+        100% { background-position: 400px 0; }
+    }
+    @keyframes scale-in {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes blob-float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(4%, -6%) scale(1.08); }
+        66% { transform: translate(-3%, 4%) scale(0.96); }
+    }
+    @keyframes check-pop {
+        0% { opacity: 0; transform: scale(0.3); }
+        60% { opacity: 1; transform: scale(1.15); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ring-pulse {
+        0% { opacity: 0.45; transform: scale(0.8); }
+        100% { opacity: 0; transform: scale(1.7); }
+    }
+    @keyframes confetti-fall {
+        0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(220px) rotate(540deg); opacity: 0; }
+    }
+    @keyframes success-pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.04); }
+        100% { transform: scale(1); }
+    }
+    @keyframes chip-pop {
+        from { opacity: 0; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float-subtle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-canvas text-ink-body antialiased;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Single global fallback so every focusable element gets a visible ring
+       even where a component doesn't declare its own focus-visible classes. */
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    /* One global switch for the whole app: every animation/transition
+       collapses to effectively-instant when the user has asked for reduced
+       motion, so no individual component has to remember to opt out. */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .skeleton {
+        @apply relative overflow-hidden bg-well rounded-xl;
+        background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+        background-size: 400px 100%;
+        animation: var(--animate-shimmer);
+    }
+
+    /* Section/card-level loading: skeleton lives inside an already-visible
+       card shell so nothing jumps once real content resolves. */
+    .card-skeleton {
+        @apply rounded-[26px] p-5 space-y-3;
+    }
+    .table-skeleton-row {
+        @apply flex items-center gap-4 px-5 py-3 border-b border-brand-600/[.08] last:border-0;
+    }
+
+    /* Typography hierarchy classes — see --text-* tokens above. Weight is
+       fixed per level (matches the reference discipline: 700 for headings/
+       KPIs, 600 for card titles/labels, 400 for body/helper/table cells). */
+    .type-display     { font-size: var(--text-display-size); line-height: var(--text-display-lh); font-weight: 700; }
+    .type-page-title   { font-size: var(--text-page-size); line-height: var(--text-page-lh); font-weight: 700; }
+    .type-section-title{ font-size: var(--text-section-size); line-height: var(--text-section-lh); font-weight: 700; }
+    .type-card-title    { font-size: var(--text-card-size); line-height: var(--text-card-lh); font-weight: 600; }
+    .type-body          { font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; }
+    .type-helper        { font-size: var(--text-helper-size); line-height: var(--text-helper-lh); font-weight: 400; }
+    .type-label         { font-size: var(--text-label-size); line-height: var(--text-label-lh); font-weight: 600; letter-spacing: var(--tracking-badge); }
+    .type-kpi           { font-size: var(--text-kpi-size); line-height: var(--text-kpi-lh); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .type-eyebrow        { font-size: var(--text-label-size); line-height: var(--text-label-lh); font-weight: 600; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+
+    /* One-shot success glow — fires once on confirmation, never loops
+       (looping box-shadow is flagged as a perf/anxiety risk). */
+    .success-glow {
+        animation: success-glow-ring 0.4s ease-out;
+    }
+    @keyframes success-glow-ring {
+        0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-emerald-500) 35%, transparent); }
+        100% { box-shadow: 0 0 0 8px color-mix(in oklch, var(--color-emerald-500) 0%, transparent); }
+    }
+
+    /* GPU-safe meter/progress fill — scaleX instead of width so it never
+       triggers layout. Pair with a fixed-width track and origin-left. */
+    .meter-fill {
+        transform-origin: left;
+        animation: meter-fill-scale var(--duration-meter, 600ms) var(--ease-scan, ease-out) both;
+    }
+    @keyframes meter-fill-scale {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        @apply bg-slate-300 rounded-full;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .scrollbar-dark::-webkit-scrollbar {
+        width: 5px;
+    }
+    .scrollbar-dark::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 9999px;
+    }
+    .scrollbar-dark::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+    .scrollbar-dark::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .bg-grid-dots {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+        background-size: 22px 22px;
+    }
+    /* §1.4 Surface classes: background + blur + border + shadow, which a
+       utility run can't express and which repeat hundreds of times. Glass
+       goes on cards and containers only, never on rows, list items or
+       badges (backdrop-filter is costly on older LGU desktops). In Tailwind
+       v4 a class in this layer takes no variant prefix (no hover:surface-*):
+       write the hover state with plain utilities. */
+    /* .card-skeleton is a glass card too (§3.10). */
+    .surface-glass, .card-skeleton { background: rgb(255 255 255 / .58); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgb(255 255 255 / .85); box-shadow: var(--shadow-glass); }
+    /* .glass-panel, the older glass panel, is this surface now. */
+    .surface-glass-sm, .glass-panel { background: rgb(255 255 255 / .60); backdrop-filter: blur(16px); border: 1px solid rgb(255 255 255 / .90); box-shadow: var(--shadow-glass-sm); }
+    .surface-pressed { background: var(--color-well); box-shadow: var(--shadow-pressed); }
+    .surface-pressed-sm { background: var(--color-well); box-shadow: var(--shadow-pressed-sm); }
+    .clay-blue { background: var(--color-brand-600); color: #fff; box-shadow: var(--shadow-clay-blue); }
+    .clay-gold { background: var(--color-gold-400); color: var(--color-navy-900); box-shadow: var(--shadow-clay-gold); }
+    .clay-light { background: var(--color-brand-100); color: var(--color-brand-600); box-shadow: var(--shadow-clay-light); }
+    .clay-navy { background: var(--color-navy-900); color: #fff; box-shadow: var(--shadow-clay-navy); }
+    .clay-rose { background: #e11d48; color: #fff; box-shadow: var(--shadow-clay-rose); }
+    .clay-gold-light { background: var(--color-gold-100); color: var(--color-gold-700); box-shadow: 0 1px 2px rgb(185 110 0 / .10); }
+    /* Windows (x-ui.modal): an opaque light surface with a white header and
+       footer. The frosted window over the dark backdrop read as muddy grey,
+       and the glass cards and wells inside blended into it (owner, 2026-10-08:
+       "the colors look off"). Inside a window, glass is plain white and the
+       pressed well a lighter one. */
+    .modal-panel { background: #f5f7fc; }
+    .modal-panel .surface-glass, .modal-panel .surface-glass-sm, .modal-panel .glass-panel {
+        background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+        border-color: rgb(23 102 196 / .08);
+        box-shadow: 0 1px 2px rgb(0 27 68 / .04), 0 6px 16px rgb(23 102 196 / .06);
+    }
+    .modal-panel .surface-pressed, .modal-panel .surface-pressed-sm {
+        background: #edf1fa;
+        box-shadow: inset 0 1px 2px rgb(23 102 196 / .06);
+    }
+    /* A choice in a list (a document, a programme, a category): white, one
+       clear blue selected state, the icon turning solid blue with a check. */
+    .choice-card {
+        position: relative; display: flex; align-items: center; gap: .875rem; width: 100%;
+        text-align: left; cursor: pointer; background: #fff; border: 1px solid rgb(23 102 196 / .10);
+        border-radius: 18px; padding: .875rem 1rem;
+        box-shadow: 0 1px 2px rgb(0 27 68 / .04), 0 4px 12px rgb(23 102 196 / .05);
+        transition: border-color .18s, box-shadow .18s, transform .18s, background-color .18s;
+    }
+    .choice-card:hover { border-color: rgb(47 98 245 / .45); box-shadow: 0 2px 4px rgb(0 27 68 / .05), 0 6px 16px rgb(23 102 196 / .07); transform: translateY(-1px); }
+    .choice-card:focus-visible, .choice-card:has(input:focus-visible) { outline: none; box-shadow: 0 0 0 4px var(--color-brand-100); }
+    .choice-card.is-selected { border-color: var(--color-brand-500); background: #f3f7ff; box-shadow: 0 0 0 3px rgb(47 98 245 / .14); transform: none; }
+    .choice-icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; background: var(--color-brand-50); color: var(--color-brand-600); transition: background .18s, color .18s, box-shadow .18s; }
+    .choice-card.is-selected .choice-icon { background: var(--color-brand-600); color: #fff; box-shadow: var(--shadow-clay-blue); }
+    .sidebar-glass { background: linear-gradient(180deg, rgb(0 27 68 / .95), rgb(17 36 84 / .90)); backdrop-filter: blur(20px); border: 1px solid rgb(255 255 255 / .09); box-shadow: 0 8px 24px rgb(0 27 68 / .18); }
+    .sidebar-well { background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); box-shadow: inset 0 1px 2px rgb(0 0 0 / .18); }
+    /* The page canvas with its two colour washes. */
+    .canvas-washed { background: radial-gradient(760px 440px at 90% -8%, rgb(86 135 255 / .42), transparent 70%), radial-gradient(600px 440px at 6% 106%, rgb(255 225 26 / .36), transparent 70%), radial-gradient(900px 640px at 58% 58%, rgb(47 98 245 / .12), transparent 70%), var(--color-canvas); }
+    /* The greeting banner (design handoff README "Greeting banner"): a deep blue
+       sweep with a top sheen, a blue glow at the top and the seal's yellow glow
+       at the bottom right. Its children sit above the two glows. */
+    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 32px; color: #fff; border: 1px solid rgb(255 255 255 / .18); background: radial-gradient(260px 260px at 50% -12%, rgb(86 135 255 / .28), transparent 70%), linear-gradient(118deg, #001b44 0%, #13509d 52%, #2a82e0 100%); box-shadow: 0 10px 28px rgb(24 54 168 / .22); }
+    .hero-banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: none; pointer-events: none; }
+    .hero-banner::after { content: ''; position: absolute; right: -90px; bottom: -170px; width: 360px; height: 360px; z-index: -1; border-radius: 9999px; background: radial-gradient(circle, rgb(255 225 26 / .3), transparent 68%); pointer-events: none; }
+    /* No blur support, or the person prefers less transparency: solid. */
+    @supports not (backdrop-filter: blur(1px)) {
+        .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton { background: #f3f6fc; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+        .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton, .sidebar-glass { backdrop-filter: none; background: #f3f6fc; }
+        .sidebar-glass { background: var(--color-navy-900); }
+    }
+    .btn-shine {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .btn-shine::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.16) 42%, rgba(255, 255, 255, 0.16) 48%, transparent 65%);
+        transform: translateX(-120%);
+        transition: transform 0.7s ease;
+    }
+    .btn-shine:hover::after {
+        transform: translateX(120%);
+    }
+    .input-underline {
+        @apply border-0 border-b-2 border-slate-200 rounded-none bg-transparent px-0 focus:ring-0 focus:border-brand-500;
+    }
+
+    /* KPI colour slabs + frosted objects — paste inside @layer components in resources/css/app.css */
+
+    .slab {
+      color: var(--slab-text);
+      background: linear-gradient(100deg, var(--slab-1) 0%, var(--slab-1) 45%, var(--slab-2) 100%);
+      box-shadow: 0 6px 16px -6px var(--slab-shadow);
+    }
+    .slab:hover {
+      box-shadow: 0 10px 22px -8px var(--slab-shadow);
+    }
+    .slab::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(180px 100px at 10% 0%, rgb(255 255 255 / .06), transparent 70%);
+    }
+
+    /* compact variant (6-up grids): diagonal gradient so the faded object sits in the light corner */
+    .slab-diag { background: linear-gradient(135deg, var(--slab-1) 0%, var(--slab-1) 55%, var(--slab-2) 100%); }
+    .slab-diag::before { background: radial-gradient(140px 80px at 10% 0%, rgb(255 255 255 / .05), transparent 70%); }
+
+    /* tones — all text is white; every sub colour passes 4.5:1 on the solid part of the gradient (lifted 2026-11-04) */
+    .slab-brand  { --slab-1:#2a82e0; --slab-2:#7C9FFF; --slab-text:#fff;    --slab-sub:#FDFEFF; --slab-shadow: rgb(23 102 196 / .30); }
+    .slab-sky    { --slab-1:#1565D0; --slab-2:#7CC4FF; --slab-text:#fff;    --slab-sub:#F2F8FF; --slab-shadow: rgb(21 101 208 / .30); }
+    .slab-deep   { --slab-1:#13509d; --slab-2:#5B7FE6; --slab-text:#fff;    --slab-sub:#D6DEFA; --slab-shadow: rgb(24 54 168 / .32); }
+    .slab-navy   { --slab-1:#142B66; --slab-2:#3F63C0; --slab-text:#fff;    --slab-sub:#BFCBEB; --slab-shadow: rgb(20 43 102 / .35); }
+    .slab-violet { --slab-1:#5B4FE0; --slab-2:#A39CF4; --slab-text:#fff;    --slab-sub:#F0EEFF; --slab-shadow: rgb(91 79 224 / .30); }
+    .slab-teal   { --slab-1:#0A6F8F; --slab-2:#4FBAD6; --slab-text:#fff;    --slab-sub:#E2F6FB; --slab-shadow: rgb(10 111 143 / .30); }
+    .slab-gold   { --slab-1:#7F5E00; --slab-2:#E0B400; --slab-text:#fff;    --slab-sub:#FFF0BF; --slab-shadow: rgb(127 94 0 / .35); }
+    .slab-amber  { --slab-1:#8C4500; --slab-2:#F08A1D; --slab-text:#fff;    --slab-sub:#FFE3C2; --slab-shadow: rgb(140 69 0 / .35); }
+    .slab-rose   { --slab-1:#BE123C; --slab-2:#F27A93; --slab-text:#fff;    --slab-sub:#FFDDE5; --slab-shadow: rgb(190 18 60 / .30); }
+
+    /* frosted-glass materials for the objects */
+    .frost-0    { background: rgb(255 255 255 / .18); }
+    .frost-1    { background: rgb(255 255 255 / .30); }
+    .frost-2    { background: rgb(255 255 255 / .42); }
+    .frost-line { background: rgb(255 255 255 / .55); }
+    .frost-ring {
+      background: conic-gradient(from 20deg, rgb(255 255 255 / .48) 0 25%, rgb(255 255 255 / .16) 25% 50%, rgb(255 255 255 / .48) 50% 75%, rgb(255 255 255 / .16) 75% 100%);
+      -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px);
+      mask: radial-gradient(circle, transparent 25px, #000 26px);
+      filter: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) { .slab { transition: none; } }
+}
+
+/*
+  Generated Dokyu print / PDF layout.
+  The printable sheet itself is a full A4 canvas. Browser print margins are
+  disabled here because the document component already owns its internal
+  paper padding. This avoids the old 297mm sheet + @page margins overflow
+  that split a one-page certificate across multiple sheets.
+
+  Split into two tiers, both keyed off body.dp-printing (toggled by
+  printDocument()/downloadDocument() in resources/js — see their own
+  comments): a plain, always-applied tier below for anything that must be
+  identical whether the citizen/staff member is printing OR downloading a
+  PDF, and an @media print-only tier further down for things that only
+  make sense for a real, paginated browser print (html2pdf renders through
+  the normal screen pipeline via html2canvas, not @media print, so a rule
+  scoped only inside @media print never reaches the PDF path at all — this
+  is exactly why .dp-no-print has always lived out here rather than inside
+  the media query, and why .doc-paper's own real A4 sizing/padding now does
+  too: leaving it print-only meant a downloaded PDF was still measuring
+  .doc-paper's on-screen, modal-constrained width/Tailwind padding instead
+  of a true 210mm sheet, producing a different-looking result from Print).
+*/
+
+/* Every ancestor between body and #dp-print-area (the teleported modal
+   root, its centering wrapper, the dialog card, the scrollable slot
+   container) gets unclipped/untransformed so nothing above constrains or
+   repositions the document — needed for a real print (see the @media
+   print tier) and equally for html2pdf/html2canvas, which measures the
+   live, on-screen box model and would otherwise capture the document
+   clipped to the modal's own max-height/overflow instead of its full
+   natural size. translate/scale/rotate are reset alongside transform for
+   the same reason but are NOT covered by transform:none — Tailwind's
+   -translate-x-1/2/-translate-y-1/2 (used by the Full View modal's own
+   centering, top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 in
+   modal.blade.php) compiles to the native CSS `translate` property, a
+   distinct property from `transform` that still applies even once
+   position is forced to static here — confirmed via direct inspection
+   (computed transform: none, computed translate: -50% -50%) after this
+   rule alone left the whole print/PDF output shifted exactly half the
+   modal's own width off the left edge of the page. translate/scale/
+   rotate are declared in their OWN rule below, deliberately kept out of
+   the transform declaration in the block below — the build's CSS
+   minifier collapses translate:none;scale:none;rotate:none;transform:none
+   into a single transform:translate(0)scale(1)rotate(0), which does NOT
+   reset the element's own separately-cascaded native translate property
+   (transform and translate/scale/rotate compose rather than override
+   each other, so the merged shorthand silently stopped fixing anything
+   — confirmed by rebuilding and re-measuring). The minifier also re-merges
+   two back-to-back rules sharing the exact same selector text, so the
+   selector below is deliberately written differently (:is(*) is a no-op
+   that matches identically) purely to stop that merge from reintroducing
+   the same bug. */
+body.dp-printing *:has(#dp-print-area):not(.html2pdf__overlay, .html2pdf__container):is(*) {
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+}
+/* Not html2pdf's own overlay and A4-wide container (see .html2canvas-container
+   below): reset to width:auto, the copy it captures went 1440px wide. */
+body.dp-printing *:has(#dp-print-area):not(.html2pdf__overlay, .html2pdf__container) {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    /* The clay design's frosted modal (STYLE_GUIDE §3.8): a backdrop-filter
+       also makes its element the containing block of positioned descendants,
+       and html2canvas cannot draw it. Nothing printable keeps it (§0.4). */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+    max-width: none !important;
+    height: auto !important;
+    width: auto !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Shared paper sizing — a true, fixed 210x297mm sheet (not the narrower
+   min(210mm, 100%) the on-screen preview uses to fit inside the modal),
+   so preview, browser print, and downloaded PDF all agree once printing
+   starts. The internal padding is part of that same box (border-box). */
+body.dp-printing .doc-paper {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    padding: 16mm 18mm 14mm !important;
+}
+
+/* #dp-print-area is the exact element html2pdf captures (see
+   downloadDocument() in document-requests.blade.php:
+   document.getElementById('dp-print-area')) — real print gets its own
+   width:210mm inside the @media print tier below since it also needs
+   position:absolute for page anchoring there, but html2canvas never
+   evaluates @media print at all (it measures the live on-screen box
+   model), so without a matching width here it stayed as wide as the
+   whole workspace column, capturing the properly-210mm .doc-paper
+   centered inside a much wider canvas — a correctly-sized page floating
+   in extra blank canvas width, which jsPDF then downscaled to fit A4,
+   shrinking the actual certificate and padding it with white bands
+   instead of filling the page edge to edge. */
+body.dp-printing #dp-print-area {
+    width: 210mm !important;
+    margin: 0 !important;
+}
+
+/* Download PDF only (html2pdf's copy): a full 297mm last sheet is 2246px at
+   scale 2, html2pdf's A4 page is floor(2245.9) = 2245px, and that one row
+   started a blank second page. 1mm of the sheet's own white is not missed. */
+body.dp-printing .html2pdf__container .doc-paper:last-child {
+    min-height: 296mm !important;
+}
+
+/* html2pdf captures screen styles rather than @media print, so this class
+   is also used while generating a download. */
+body.dp-printing .dp-no-print {
+    display: none !important;
+}
+
+/* The @media print tier below has its own copy of this same rule with a
+   comment claiming it's irrelevant to html2pdf "which only ever walks
+   #dp-print-area's own subtree" — that's true of which PIXELS end up
+   captured, but not of how html2canvas gets there: it still has to lay
+   out the ENTIRE cloned page first to work out where #dp-print-area
+   ends up, and once *:has(#dp-print-area) above forces the teleported
+   modal to position:static, that element is just the LAST child of
+   body in DOM order (Alpine's x-teleport="body" appends it) — back in
+   normal flow, it renders below the full height of the rest of the
+   admin dashboard (sidebar, topbar, the whole page) instead of at the
+   top. Confirmed directly: html2canvas's own debug log reported
+   "element located at 0, 2256" for a page whose real content starts at
+   y:0 — 2256 is roughly the dashboard's own height. Hiding every other
+   top-level body child here, unscoped to @media print, is what actually
+   fixes that for html2canvas; real print already had its own working
+   copy of this rule and is untouched. Its one-level-deeper counterpart
+   (the modal's own toolbar/header/footer chrome, siblings of
+   #dp-print-area inside the modal rather than of the modal itself) had
+   the exact same @media-print-only gap and needs the same unscoped
+   copy, for the same reason. */
+/* Never html2canvas's own iframe (.html2canvas-container), which it appends
+   to body to lay out its copy of the page: hidden, that window was 0x0, so
+   every Download PDF captured nothing (blank page, or the staff download
+   never finished) — 2026-10-08. */
+body.dp-printing > *:not(:has(#dp-print-area)):not(#dp-print-area):not(.html2canvas-container) {
+    display: none !important;
+}
+body.dp-printing *:has(#dp-print-area) > *:not(:has(#dp-print-area)):not(#dp-print-area):not(.html2canvas-container) {
+    display: none !important;
+}
+
+/* Tap targets (UI pass 2026-11-04): on a touch screen a small control gets an
+   invisible hit area of at least 44 x 44px, centred on it. It looks the same. */
+@media (pointer: coarse) {
+    .tap { position: relative; }
+    .tap::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html, body {
+        width: 210mm !important;
+        min-width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    /* Removed entirely (display:none), not just hidden (visibility:hidden)
+       — the app shell's sidebar/topbar/main wrapper is a fixed `h-screen`
+       box, and ANY OTHER teleported modal root that isn't the one holding
+       the document. visibility:hidden still reserves that element's own
+       box space in the page flow (an `h-screen` div still measures ~one
+       full page tall even while invisible), which is exactly what forced
+       a spurious extra blank page — the hidden dashboard shell alone was
+       tall enough to spill onto its own second sheet. display:none removes
+       it from layout entirely, so it can never contribute page height.
+       This same rule also exists unscoped further up (outside @media
+       print) for html2canvas's benefit — see that copy's own comment for
+       why it turned out to matter there too, contrary to what an earlier
+       version of this comment assumed. */
+    body.dp-printing > *:not(:has(#dp-print-area)):not(#dp-print-area) {
+        display: none !important;
+    }
+
+    /* Pull the prepared document out of the modal/app layout and anchor it
+       directly to the first printable page. */
+    body.dp-printing #dp-print-area {
+        position: absolute !important;
+        inset: 0 auto auto 0 !important;
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Same reasoning as the top-level rule above, one level down: the
+       modal's own chrome (backdrop overlay, header title bar, footer
+       Print/Download buttons) sits alongside #dp-print-area inside that
+       same ancestor chain, not inside it — remove it from layout
+       entirely rather than merely hiding it, so it can't add stray height
+       either (this is what previously left a small but real leftover
+       sliver of extra flow height on top of the dashboard-shell issue). */
+    body.dp-printing *:has(#dp-print-area) > *:not(:has(#dp-print-area)):not(#dp-print-area) {
+        display: none !important;
+    }
+
+    body.dp-printing .doc-paper {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+
+    body.dp-printing .doc-paper:last-child {
+        page-break-after: auto !important;
+    }
+}
+
+/* Shared paper sizing for the normal (non-printing) preview — the internal
+   padding is part of the 210x297mm page (border-box), so it keeps true A4
+   proportions at every size instead of shrinking to however tall a
+   one-paragraph certificate's own text happens to be. */
+.doc-paper {
+    box-sizing: border-box;
+    width: min(210mm, 100%);
+    min-height: 297mm;
+    /* Belt-and-suspenders for the one genuine CSS background left on this
+       element — a custom paperColor from the Background panel — since
+       browsers don't print CSS backgrounds by default without this (see
+       the Document Templates comment further below for the full story;
+       this was also the exact reason the old CSS-only decorative corner
+       accents vanished on Print). */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+/* The standard printed reports of an office or a barangay (owner,
+   2026-10-14; components/admin/report-sheet.blade.php). Unlike a
+   certificate's .doc-paper - one fixed sheet - a report runs as long as its
+   tables, so it flows onto as many A4 pages as it needs: the browser repeats
+   each table's header row on every page and the page margins are the named
+   pages' own (rep-portrait, rep-landscape below), so page two starts with a
+   margin too. Black on white in Arial, like the LGU's own Word reports. */
+.rep-scroll {
+    overflow-x: auto;
+}
+.rep-paper {
+    box-sizing: border-box;
+    width: min(210mm, 100%);
+    min-width: 170mm;
+    margin: 0 auto;
+    padding: 14mm 14mm 12mm;
+    background: #fff;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgb(0 27 68 / 0.12), 0 8px 24px rgb(0 27 68 / 0.08);
+    page: rep-portrait;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+.rep-paper.rep-landscape {
+    width: min(297mm, 100%);
+    min-width: 240mm;
+    page: rep-landscape;
+}
+.rep-letterhead {
+    display: grid;
+    grid-template-columns: 22mm 1fr 22mm;
+    align-items: center;
+    gap: 4mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #111;
+}
+.rep-seal {
+    width: 22mm;
+    height: 22mm;
+    object-fit: contain;
+}
+.rep-lgu {
+    text-align: center;
+    line-height: 1.25;
+}
+.rep-lgu p {
+    margin: 0;
+}
+.rep-muni {
+    font-weight: 700;
+}
+.rep-office {
+    margin-top: 1.5mm !important;
+    font-weight: 700;
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.rep-suboffice {
+    font-style: italic;
+    font-size: 9pt;
+}
+.rep-title {
+    margin: 5mm 0 1mm;
+    text-align: center;
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.rep-period {
+    margin: 0 0 4mm;
+    text-align: center;
+}
+.rep-ident {
+    margin: 0 0 4mm;
+    display: grid;
+    gap: 1mm;
+}
+.rep-ident div {
+    display: flex;
+    gap: 2mm;
+}
+.rep-ident dt {
+    min-width: 26mm;
+    font-weight: 700;
+}
+.rep-ident dd {
+    margin: 0;
+    flex: 1;
+    border-bottom: 1px solid #111;
+}
+.rep-section {
+    margin-bottom: 4mm;
+}
+.rep-section h2 {
+    margin: 0 0 1.5mm;
+    font-size: 10.5pt;
+    font-weight: 700;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+/* What an office report is narrowed to, under the period (2026-10-28). */
+.rep-filters {
+    margin: -2.5mm 0 1mm;
+    text-align: center;
+}
+.rep-filters-note {
+    margin: 0 0 4mm;
+    text-align: center;
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #333;
+}
+/* The executive summary under the period (2026-11-03): short paragraphs the
+   server writes from the tables, kept together on the first page. */
+.rep-summary {
+    margin: 0 0 4mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.rep-summary h2 {
+    margin: 0 0 1.5mm;
+    font-size: 10.5pt;
+    font-weight: 700;
+}
+.rep-summary p {
+    margin: 0 0 1.8mm;
+    text-align: justify;
+}
+.rep-summary p:last-child {
+    margin-bottom: 0;
+}
+/* A Summary Report: the figures at a glance, then a graph over each table.
+   A graph never splits across pages; its colours are its own (report-charts.js).
+   The tiles are ONE row however many there are (2026-11-03: the template sets
+   the columns); with five or more the type steps down, and each label keeps
+   two lines so every value sits on the same line. */
+.rep-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.rep-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid #111;
+    border-radius: 1.5mm;
+    padding: 2mm 2.4mm;
+}
+.rep-tile p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.rep-tile-label {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.5em;
+    font-size: 8.5pt;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #333;
+}
+.rep-tile-value {
+    margin-top: 0.8mm !important;
+    font-size: 15pt;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+.rep-tile-hint {
+    font-size: 8pt;
+    color: #444;
+}
+.rep-tiles-5 .rep-tile,
+.rep-tiles-6 .rep-tile,
+.rep-tiles-7 .rep-tile,
+.rep-tiles-8 .rep-tile {
+    padding: 1.6mm 1.8mm;
+}
+.rep-tiles-5 .rep-tile-value {
+    font-size: 13pt;
+}
+.rep-tiles-6 .rep-tile-value {
+    font-size: 12pt;
+}
+.rep-tiles-7 .rep-tile-value,
+.rep-tiles-8 .rep-tile-value {
+    font-size: 11pt;
+}
+.rep-tiles-6 .rep-tile-label,
+.rep-tiles-7 .rep-tile-label,
+.rep-tiles-8 .rep-tile-label {
+    font-size: 7pt;
+    letter-spacing: 0.01em;
+}
+.rep-tiles-6 .rep-tile-hint,
+.rep-tiles-7 .rep-tile-hint,
+.rep-tiles-8 .rep-tile-hint {
+    font-size: 7pt;
+}
+/* A figure never breaks ("₱423,000.0 / 0" on two lines, 2026-11-20): it stays
+   on one line and a long one (an amount) takes smaller type to fit its tile. */
+.rep-tile .rep-tile-value {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+.rep-tiles-5 .rep-tile-value-long {
+    font-size: 11pt;
+}
+.rep-tiles-6 .rep-tile-value-long {
+    font-size: 10pt;
+}
+.rep-tiles-7 .rep-tile-value-long,
+.rep-tiles-8 .rep-tile-value-long {
+    font-size: 9pt;
+}
+.rep-tiles-6 .rep-tile-value-longer,
+.rep-tiles-7 .rep-tile-value-longer,
+.rep-tiles-8 .rep-tile-value-longer {
+    font-size: 8pt;
+}
+.rep-chart {
+    margin: 1mm 0 2.5mm;
+}
+.rep-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.rep-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.rep-paper table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+}
+.rep-paper th,
+.rep-paper td {
+    border: 1px solid #111;
+    padding: 1.2mm 1.6mm;
+    vertical-align: top;
+    text-align: left;
+    /* A long word or code breaks inside its cell instead of pushing the
+       table past the page (owner's manual test, 2026-11-06: the incident
+       report's Note column was cut off on paper). */
+    overflow-wrap: anywhere;
+}
+/* A table whose column widths are set by its <colgroup>, not its content. */
+.rep-paper table.rep-fixed {
+    table-layout: fixed;
+}
+.rep-paper th {
+    background: #e8ecf3;
+    font-weight: 700;
+    vertical-align: middle;
+}
+.rep-paper .rep-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.rep-paper .rep-nowrap {
+    white-space: nowrap;
+}
+.rep-paper .rep-total td {
+    font-weight: 700;
+    background: #f4f6fa;
+}
+.rep-paper thead {
+    display: table-header-group;
+}
+.rep-paper tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.rep-empty {
+    text-align: center !important;
+    font-style: italic;
+    color: #555;
+}
+.rep-note {
+    margin: 1.2mm 0 0;
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #333;
+}
+/* The signatures and the generated line stay together, and never start a page alone. */
+.rep-end {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.rep-signatures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8mm;
+    margin-top: 7mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.rep-signatures-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+/* Role on top, then the name, bottom-aligned so the three signature lines
+   stay level when one name (the Mayor's) wraps to two lines. */
+.rep-sign {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+.rep-sign-role {
+    margin: 0 0 7mm;
+}
+.rep-sign .rep-sign-name {
+    align-self: end;
+}
+.rep-sign-name,
+.rep-sign-position {
+    display: block;
+    width: 100%;
+    resize: none;
+    overflow: hidden;
+    field-sizing: content;
+    min-height: 1.4em;
+    line-height: 1.3;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: #111;
+    text-align: center;
+    padding: 0;
+    outline: none;
+}
+.rep-sign-name {
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+}
+.rep-sign-position {
+    font-size: 9pt;
+}
+/* An empty signature line prints as a line, never as the word "Name". */
+body.dp-printing .rep-sign-name::placeholder,
+body.dp-printing .rep-sign-position::placeholder {
+    color: transparent;
+}
+/* On screen an empty line says what to do, in a light hint that is clearly not a name. */
+.rep-sign-name::placeholder,
+.rep-sign-position::placeholder {
+    color: #9aa6c0;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+}
+.rep-sign-name:focus,
+.rep-sign-position:focus {
+    background: rgb(59 130 246 / 0.08);
+}
+.rep-generated {
+    margin: 5mm 0 0;
+    font-size: 7.5pt;
+    color: #555;
+}
+
+/* Printing: the paper is the page. Its width and margins come from the named
+   page; it starts at the top of page one and flows on. */
+body.dp-printing .rep-paper {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+body.dp-printing #dp-print-area:has(.rep-paper) {
+    width: auto !important;
+}
+
+@media print {
+    @page rep-portrait {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm;
+        @bottom-right {
+            content: 'Page ' counter(page) ' of ' counter(pages);
+            font: 8pt Arial, Helvetica, sans-serif;
+        }
+    }
+    @page rep-landscape {
+        size: A4 landscape;
+        margin: 10mm 12mm 12mm;
+        @bottom-right {
+            content: 'Page ' counter(page) ' of ' counter(pages);
+            font: 8pt Arial, Helvetica, sans-serif;
+        }
+    }
+    /* Overrides the general print rule's html, body { width: 210mm } (that
+       one is for the Dokyu sheet, which owns its margins under @page
+       { margin: 0 }): a report takes the named page's area, 186 mm wide in
+       portrait, and never more. */
+    html:has(.rep-paper),
+    html:has(.rep-paper) body {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    body.dp-printing .rep-paper {
+        max-width: 186mm !important;
+    }
+    body.dp-printing .rep-paper.rep-landscape {
+        max-width: 273mm !important;
+    }
+    body.dp-printing #dp-print-area:has(.rep-paper) {
+        position: static !important;
+        width: auto !important;
+    }
+    body.dp-printing .rep-sign-name {
+        border-bottom: 1px solid #111 !important;
+    }
+}
+
+/* The e-certificate of a group session (welfare round, 2026-10-29;
+   components/welfare/certificate.blade.php): one A4 LANDSCAPE sheet, unlike
+   the portrait .doc-paper. Every size inside is in cqw - a share of the
+   paper's own width - so the same sheet reads the same in a phone-wide
+   preview, on the 297mm printed page and in the PDF (html2canvas reads the
+   sizes the browser already worked out). Printing, it takes its own named
+   page, as the landscape report does. */
+.cert-paper {
+    container-type: inline-size;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 297mm;
+    aspect-ratio: 297 / 210;
+    margin: 0 auto;
+    background: #fff;
+    color: #1a1a1a;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgb(0 27 68 / 0.12), 0 8px 24px rgb(0 27 68 / 0.08);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+.cert-frame {
+    position: absolute;
+    inset: 2.2cqw;
+    border: 0.45cqw double #1f3a68;
+    padding: 2.2cqw 4cqw 1.8cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.cert-head {
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+}
+.cert-seal {
+    width: 8.5cqw;
+    height: 8.5cqw;
+    object-fit: contain;
+}
+.cert-lgu {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.15cqw;
+    line-height: 1.35;
+    color: #333;
+}
+.cert-lgu strong {
+    display: block;
+    font-size: 1.5cqw;
+    color: #111;
+    letter-spacing: 0.04em;
+}
+.cert-title {
+    margin-top: 2.4cqw;
+    font-size: 3.6cqw;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1f3a68;
+    line-height: 1.1;
+}
+.cert-subtitle {
+    margin-top: 0.6cqw;
+    font-size: 1.45cqw;
+    font-style: italic;
+    color: #444;
+}
+.cert-body {
+    margin-top: 2.4cqw;
+    max-width: 82cqw;
+    font-size: 1.55cqw;
+    line-height: 1.6;
+    text-align: justify;
+    text-align-last: center;
+}
+.cert-body strong {
+    font-size: 1.75cqw;
+    color: #111;
+}
+.cert-given {
+    margin-top: 1.4cqw;
+    font-size: 1.3cqw;
+    color: #333;
+}
+.cert-signs {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.6cqw 4cqw;
+    width: 100%;
+}
+.cert-sign {
+    min-width: 20cqw;
+    max-width: 28cqw;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cert-sign-name {
+    border-bottom: 0.12cqw solid #111;
+    padding-bottom: 0.3cqw;
+    font-size: 1.3cqw;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.cert-sign-pos {
+    margin-top: 0.3cqw;
+    font-size: 1.05cqw;
+    color: #333;
+}
+.cert-sign-acc {
+    font-size: 0.95cqw;
+    color: #444;
+}
+.cert-foot {
+    margin-top: 1.6cqw;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2cqw;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.95cqw;
+    color: #444;
+    text-align: left;
+}
+.cert-qr {
+    width: 8cqw;
+    height: 8cqw;
+    flex-shrink: 0;
+}
+.cert-qr svg {
+    width: 100%;
+    height: 100%;
+}
+.cert-void {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    font: 700 9cqw/1 Arial, Helvetica, sans-serif;
+    color: rgb(190 18 60 / 0.18);
+    transform: rotate(-18deg);
+    letter-spacing: 0.1em;
+}
+body.dp-printing #dp-print-area:has(.cert-paper) {
+    width: 297mm !important;
+}
+body.dp-printing .cert-paper {
+    width: 297mm !important;
+    max-width: none !important;
+    height: 210mm !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+/* Download PDF only: one row short of the page, so no blank second page
+   (the same rounding as the portrait paper's 296mm above). */
+body.dp-printing .html2pdf__container .cert-paper {
+    height: 209.5mm !important;
+}
+@media print {
+    @page cert-landscape {
+        size: A4 landscape;
+        margin: 0;
+    }
+    html:has(body.dp-printing .cert-paper),
+    html:has(body.dp-printing .cert-paper) body {
+        width: 297mm !important;
+        min-width: 297mm !important;
+    }
+    body.dp-printing #dp-print-area:has(.cert-paper) {
+        width: 297mm !important;
+    }
+    body.dp-printing .cert-paper {
+        page: cert-landscape;
+        break-inside: avoid-page;
+    }
+}
+
+/* The connection notice (scope round 2026-10-15): fixed at the top of every
+   page while the browser is offline, green for a moment when it is back. */
+.offline-bar {
+    position: fixed;
+    left: 50%;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    transform: translateX(-50%);
+    z-index: 200;
+    max-width: calc(100vw - 24px);
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: #b42318;
+    color: #fff;
+    font: 600 13px/1.35 system-ui, sans-serif;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+    text-align: center;
+}
+.offline-bar[data-state="online"] {
+    background: #157f3d;
+}
+body.dp-printing .offline-bar {
+    display: none !important;
+}
+
+/* Editable blanks on a generated Dokyu paper while Edit Document is active
+   (see doc-field.blade.php) — sized to their own typed content rather than
+   a fixed input width (a wide empty box would look nothing like a filled-in
+   certificate blank), with only a bottom rule so it still reads as "a line
+   on a form" rather than an obvious <input>. field-sizing is a newer CSS
+   property (Chromium 123+, this admin's only supported browser); browsers
+   without it just fall back to min-width, which still works fine. */
+.doc-field-input {
+    field-sizing: content;
+    min-width: 3rem;
+    max-width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dotted #94a3b8;
+    outline: none;
+    font: inherit;
+    color: inherit;
+    padding: 0 2px;
+}
+.doc-field-input:focus {
+    border-bottom-style: solid;
+    border-bottom-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.06);
+    border-radius: 2px 2px 0 0;
+}
+/* Printing/downloading always commits and exits edit mode first (see
+   printDocument()/downloadDocument() in admin/document-requests.blade.php —
+   editing is admin-only, the citizen portal never sets dp-editing state),
+   but this is a defensive backstop — an editable-looking input (dotted
+   rule, focus ring) must never end up on the actual paper either way. */
+body.dp-printing .doc-field-input {
+    display: none !important;
+}
+
+/* "Edit Document" rich-text editor chrome (see document-editor-toolbar.blade.php
+   / document-editor-background-panel.blade.php) — always dp-no-print, so no
+   extra print-specific hiding rule is needed for these beyond the existing
+   .dp-no-print one above. Sizing here (padding/font-size/min-height) is
+   deliberately a bit more generous than a typical compact toolbar — the
+   intended users include older municipal/barangay staff, and a 12px
+   icon-only button is a genuinely small target to click reliably. This is
+   an accessibility pass on the CONTROLS, not the document itself — the A4
+   paper's own size is untouched; Zoom/Fit Page/Full View (Milestone 3)
+   already cover "I want the document bigger." */
+.doc-toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0.4rem 0.55rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #475569;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    line-height: 1;
+}
+.doc-toolbar-btn:hover {
+    background: #e2e8f0;
+}
+.doc-toolbar-select {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.5rem;
+    min-height: 30px;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #334155;
+}
+.doc-toolbar-sep {
+    width: 1px;
+    align-self: stretch;
+    background: #e2e8f0;
+    margin: 0 0.125rem;
+    flex-shrink: 0;
+}
+
+/* The watermark is always a sibling of .doc-content (never a descendant),
+   so a contenteditable text edit can never select/drag/delete it — this is
+   a backstop in case that inline style (set in resources/js/dokyu-editor.js
+   watermarkStyle()) is ever overridden. */
+.doc-watermark {
+    pointer-events: none;
+}
+
+/* Document Templates (document-editor-template-sidebar.blade.php /
+   applyTemplate() in document-requests.blade.php). Calongay's official
+   letterhead is a real full-page composition (dark/bright blue corner
+   geometry, a diagonal grid-line accent, mirrored top-right/bottom-left) —
+   traced from the actual reference document and rendered as a plain <img>
+   (document-template-artwork.blade.php), not recreated as CSS shapes here.
+   Mercedes has no real full-page reference available yet, so it deliberately
+   stays plain paper rather than shipping another fabricated approximation.
+   (.doc-paper's own print-color-adjust, set further up in this file,
+   exists only for the one thing here that's still a genuine CSS
+   background — a custom paperColor from the Background panel; this
+   artwork <img> and the watermark <img> don't need it, images always
+   print regardless.) */
+.doc-content {
+    z-index: 1;
+}
+.doc-template-artwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* .doc-content itself carries no permanent outline while editable — the
+   admin asked for a clean paper by default, matching the final printed
+   look, with feedback appearing only on the specific block being hovered
+   or selected (below). Only the text cursor communicates "this is
+   editable." */
+.doc-content[contenteditable="true"] {
+    cursor: text;
+}
+
+/* Hover/selected affordance for section spacing & positioning
+   (document-editor-spacing-panel.blade.php) — applied to exactly one
+   element at a time via JS delegation on mouseover/click (see
+   hoverSection()/selectSection() in document-requests.blade.php), never
+   via a plain CSS :hover selector: a bare `:hover { outline }` rule would
+   fire on every ancestor of whatever's under the cursor simultaneously
+   (hover state propagates up the whole ancestor chain), which is exactly
+   the "outlines on nearly every block at once" look this replaces. outline
+   (not border) so neither state ever shifts the A4 box model/pagination,
+   and both are suppressed below so print/PDF never shows them. */
+.doc-section-hover {
+    outline: 1px dashed #cbd5e1 !important;
+    outline-offset: 2px;
+}
+.doc-section-selected {
+    outline: 1.5px dashed #3b82f6 !important;
+    outline-offset: 2px;
+}
+body.dp-printing .doc-section-hover,
+body.dp-printing .doc-section-selected {
+    outline: none !important;
+}
+
+/* Applied by reconcileEmptyBlocks() (document-requests.blade.php) to a leaf
+   text block only once it's been observed non-empty and THEN fully cleared
+   by the admin — never to a paragraph Enter just created blank, and never
+   to a container (letterhead row, signature row, a field grid) that merely
+   has empty children, since those never match this class at all (see that
+   method's own comment for the full "how do you tell these apart" story).
+   Zeroes out exactly the box-model contribution a template's own utility
+   classes (space-y-*, mb-*, pt-*, etc.) would otherwise add so a cleared
+   block stops reserving its old height, while staying a real element at
+   its original position — still one click away, still contenteditable —
+   rather than being removed outright. !important beats space-y's own
+   :where() sibling-margin rule regardless of specificity, since :where()
+   is always zero-specificity by definition. */
+.doc-block-collapsed {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+    line-height: 1.2 !important;
+}
+/* Merely hovering a collapsed sliver isn't a meaningful affordance the way
+   hovering real text is — only the stronger "actively selected" outline
+   still shows, so an emptied block doesn't read as a permanent, always-lit
+   blue-ish box while the admin is simply moving the mouse across the page. */
+.doc-block-collapsed.doc-section-hover {
+    outline: none !important;
+}
+
+/* Active-drag state (document-requests.blade.php onDragHandlePointerDown())
+   — a stronger, solid version of the selected outline plus a soft shadow so
+   a grabbed section reads clearly as "currently being moved," distinct from
+   merely being selected. Suppressed during print/PDF the same way as the
+   hover/selected outlines above; the drag handle itself is already
+   dp-no-print (see createDragHandleElement() in resources/js/dokyu-editor.js). */
+.doc-section-dragging {
+    outline: 1.5px solid #3b82f6 !important;
+    outline-offset: 2px;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
+    cursor: grabbing;
+}
+body.dp-printing .doc-section-dragging {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Root cause of the "cursor/handle disappears while dragging" bug: the
+   cursor CSS above only takes effect while the pointer is physically over
+   the dragged element itself. A real drag routinely moves the pointer past
+   that element's own edges — dragging fast, dragging near a boundary the
+   section is clamped at (so the section stops following but the pointer
+   keeps going), or dragging toward the modal's own backdrop — and the
+   moment it does, the cursor falls back to whatever's actually underneath:
+   text (.doc-content[contenteditable] below) over the rest of the paper,
+   or the plain arrow over the backdrop/modal chrome. The drag itself never
+   actually breaks (pointer capture — see onDragHandlePointerDown() in
+   document-requests.blade.php — keeps tracking correctly the whole time),
+   but the cursor silently reverting away from the grabbing hand reads as
+   "I lost it." dp-dragging-section is added to <body> for exactly the
+   pointerdown-to-pointerup lifetime of a section drag, forcing the same
+   cursor everywhere on the page regardless of what's underneath, and
+   suppressing text selection so dragging across the editable paper never
+   also highlights a block of text as a side effect. */
+body.dp-dragging-section,
+body.dp-dragging-section * {
+    cursor: grabbing !important;
+    user-select: none !important;
+}
+
+/* Drag handle — only ever attached to a major section (a direct child of
+   .doc-content; see attachDragHandle() in document-requests.blade.php),
+   never to a nested paragraph, so it's clear only structural blocks are
+   draggable. Floats in the paper's own padding gutter (left: -30px) so it
+   never overlaps the section's own content. contenteditable="false" (set
+   when it's created) keeps its own glyph from being edited as text;
+   touch-action:none stops touch/pen gestures from being hijacked by the
+   browser's default scroll/zoom handling mid-drag (see requirement for
+   pointer/touch support). */
+.doc-drag-handle {
+    position: absolute;
+    top: 50%;
+    left: -32px;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 20;
+}
+.doc-drag-handle:hover {
+    background: #2563eb;
+}
+.doc-drag-handle:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+.doc-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Shared floating-inspector chrome for every Dokyu Edit Document palette —
+   Position & Spacing (document-editor-spacing-panel.blade.php), Header
+   Seals (document-editor-header-seal-panel.blade.php), and Background
+   (document-editor-background-panel.blade.php) all use this same class
+   family rather than each rolling its own window, so drag/collapse/close
+   behave identically everywhere and any future floating panel gets them
+   for free. position:fixed takes each one completely out of document flow,
+   so it can never push the A4 paper down or otherwise affect layout, and
+   it sits outside .doc-zoom-scale entirely so paper zoom never resizes it.
+   z-index above the modal's own (90, see components/ui/modal.blade.php) so
+   it floats above the paper as intended. dp-no-print (already on the root
+   element in each Blade file) keeps it out of Print/PDF like every other
+   editor-only piece. Compact by design — no full-width sliders, just a
+   label + a short numeric input + a pair of small +/- buttons per row
+   (Position & Spacing's own convention; Header Seals/Background keep their
+   existing internal control styling, only the outer window chrome here is
+   shared). */
+.doc-floating-panel {
+    position: fixed;
+    z-index: 110;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+}
+.doc-floating-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: grab;
+    touch-action: none;
+}
+.doc-floating-panel-header:active {
+    cursor: grabbing;
+}
+.doc-floating-panel-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 0.375rem;
+    color: #64748b;
+}
+.doc-floating-panel-icon-btn:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+.doc-floating-panel-icon-btn i {
+    transition: transform 120ms ease;
+}
+.doc-floating-panel-body {
+    padding: 0.625rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+.doc-spacing-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.125rem;
+}
+.doc-spacing-row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.doc-spacing-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    font-size: 12px;
+    padding: 0.3rem 0.45rem;
+    border-radius: 0.375rem;
+    border: 1px solid #e2e8f0;
+    text-align: right;
+}
+.doc-spacing-value {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+    color: #334155;
+}
+.doc-spacing-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 28px;
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.375rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+    font-size: 11.5px;
+    line-height: 1;
+    white-space: nowrap;
+}
+.doc-spacing-mini-btn:hover {
+    background: #f1f5f9;
+}
+.doc-spacing-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 0.125rem 0;
+}
+.doc-spacing-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    padding: 0.5rem 0.625rem;
+    margin-top: 0.5rem;
+}
+
+/* Expanded mode for every floating inspector (Position & Spacing, Header
+   Seals, Background) — an accessibility affordance for older municipal/
+   barangay staff who find the default 300px compact window too small to
+   read comfortably. Deliberately a real layout change (wider panel, larger
+   padding/fonts/controls on the actual elements), never a CSS transform:
+   scale() on the whole panel — a scaled-up panel would still have
+   thumbnail-sized hit targets underneath a magnified image of them, which
+   does nothing for someone who actually has trouble clicking a small
+   button. max-width still applies (inherited from .doc-floating-panel) so
+   it can never overflow a narrow viewport. */
+.doc-floating-panel--expanded {
+    width: 560px;
+}
+.doc-floating-panel--expanded .doc-floating-panel-header span {
+    font-size: 13px;
+}
+.doc-floating-panel--expanded .doc-floating-panel-icon-btn {
+    width: 28px;
+    height: 28px;
+}
+.doc-floating-panel--expanded .doc-floating-panel-body {
+    padding: 1.125rem 1.25rem;
+}
+.doc-floating-panel--expanded .doc-spacing-label {
+    font-size: 12px;
+}
+.doc-floating-panel--expanded .doc-spacing-row {
+    gap: 0.5rem;
+}
+.doc-floating-panel--expanded .doc-spacing-input {
+    font-size: 14px;
+    padding: 0.5rem 0.625rem;
+}
+.doc-floating-panel--expanded .doc-spacing-value {
+    font-size: 14px;
+}
+.doc-floating-panel--expanded .doc-spacing-mini-btn {
+    font-size: 13px;
+    padding: 0.5rem 0.75rem;
+    gap: 0.375rem;
+}
+.doc-floating-panel--expanded .doc-spacing-divider {
+    margin: 0.375rem 0;
+}
+.doc-floating-panel--expanded .doc-toolbar-btn {
+    font-size: 13px;
+    padding: 0.5rem 0.75rem;
+    gap: 0.375rem;
+}
+
+/* Viewer zoom (document-editor-zoom-controls.blade.php) — a pure display
+   feature, see the header comment on the zoom exports in
+   resources/js/dokyu-editor.js for the full transform/hit-testing
+   reasoning. .doc-zoom-scale carries the actual transform:scale() (set
+   inline, since it changes with the zoom level); .doc-zoom-sizer's inline
+   width/height (also set from JS) reserves exactly that much scrollable
+   space in .doc-zoom-viewport, since a transformed element never expands
+   its own ancestors' scrollable area on its own. Neutralized during
+   print/PDF so the exported page is always the real, unscaled A4 size —
+   .doc-zoom-scale's transform is the only one reset here; a moved section's
+   or a repositioned seal's own transform lives on a different element and
+   is untouched. */
+/* Centers .doc-zoom-sizer (and the paper inside it) like Google Docs —
+   nothing upstream of this ever did: .doc-zoom-scale is a fixed 210mm
+   with no auto-margins, and .doc-zoom-sizer's own width/height are only
+   ever set (recomputeZoomSizer() in document-requests.blade.php) to the
+   scaled paper's own footprint, never the workspace's full width, so
+   .doc-paper's mx-auto had no spare room to center into — everything in
+   this chain defaulted to plain left-aligned block flow. `safe center`
+   (not plain center) is what makes this survive high zoom: it centers
+   whenever the sizer is narrower than the viewport, and automatically
+   falls back to start-alignment — scrollable, nothing clipped off the
+   left — the moment the sizer becomes wider than the viewport, which is
+   exactly "center when possible, scroll when genuinely necessary."
+
+   background-color + padding here are the Google Docs-style neutral
+   workspace behind the page — deliberately on THIS element, not on
+   .doc-paper: .doc-paper's own background comes entirely from
+   paperStyle()/the Paper Color control (see documentBackground.paperColor
+   in dokyu-editor.js), which must stay independent of the editor's own
+   chrome. Padding gives the paper visible breathing room against the
+   gray on every side instead of touching the workspace's own edges,
+   which is what actually makes the page read as "a sheet sitting on a
+   surface" rather than just a color change. Reset to transparent/zero
+   padding under body.dp-printing below — this is editor UI, never part
+   of the exported document. */
+.doc-zoom-viewport {
+    overflow: auto;
+    display: flex;
+    justify-content: safe center;
+    align-items: flex-start;
+    background-color: #f1f5f9; /* slate-100 — matches the slate-200 border/slate-50 chrome already used across the toolbar and floating panels */
+    padding: 1rem;
+}
+/* .doc-paper's own width is min(210mm, 100%) — a percentage relative to
+   THIS element. Left at the default auto (fill whatever width
+   .doc-zoom-sizer's own inline style currently sets, which is itself
+   computed FROM this element's offsetWidth in recomputeZoomSizer()), that
+   percentage closes a feedback loop: each zoom change would read a width
+   already skewed by the previous zoom level's sizer, so the paper's real
+   rendered size (and therefore the A4 overflow check, which must stay
+   zoom-independent) would drift with the zoom level instead of staying
+   constant. A fixed 210mm here breaks the loop — min(210mm, 100%) then
+   always resolves to the same 210mm regardless of zoom, so this element's
+   own offsetWidth is a true constant recomputeZoomSizer() can safely scale
+   from every time. */
+.doc-zoom-scale {
+    width: 210mm;
+    transform-origin: top left;
+}
+body.dp-printing .doc-zoom-viewport {
+    overflow: visible !important;
+    display: block !important;
+    /* max-h-[60vh] (Tailwind) is a separate constraint from overflow —
+       overflow:visible only stops CONTENT from being clipped, it doesn't
+       grow this element's own reported box height past its max-height.
+       Real browser Print never notices because paginated layout doesn't
+       "capture a box," it just keeps flowing content past whatever
+       nominal box size an ancestor has — but html2pdf/html2canvas
+       measures this element's actual bounding box to decide what to
+       capture, so without this it silently captured only the first
+       ~60vh of the document and left the rest out of the downloaded
+       PDF entirely (confirmed via direct measurement: overflow/display
+       were already correctly reset here, but getBoundingClientRect()
+       still reported the pre-print clipped height). */
+    max-height: none !important;
+    /* The gray workspace surface (see the base .doc-zoom-viewport rule
+       above) is editor-only chrome — Print and Download PDF must contain
+       nothing but the paper itself. */
+    background: transparent !important;
+    padding: 0 !important;
+}
+body.dp-printing .doc-zoom-sizer {
+    width: auto !important;
+    height: auto !important;
+}
+body.dp-printing .doc-zoom-scale {
+    width: auto !important;
+    transform: none !important;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+/* Dropdowns (owner, 2026-10-08: the arrow sat against the right edge). Every
+   plain <select> gets one chevron 14px in from its edge and the room for it.
+   A select that draws its own chevron (.appearance-none + an icon) and the
+   document toolbar's keep theirs. Unlayered, so a utility's px-3 cannot take
+   the room back. */
+select:not([multiple]):not([size]):not(.appearance-none):not(.doc-toolbar-select) {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23545f7d' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .875rem center;
+    background-size: .95rem .95rem;
+    padding-right: 2.5rem;
+}
+/* Sakuna Reports' one-row filters (2026-11-02): the chevron stays 14px in;
+   only the spare room after it is given back, so the labels fit. */
+.sk .sk-toolbar-row select.sk-sel:not([multiple]):not([size]) {
+    padding-right: 2.125rem;
+}
+
+/* The FACED card (Sakuna > Evacuees, owner 2026-11-03): on screen a sheet as
+   tall as its content inside a scrolling viewer, not a fixed A4 with blank
+   space below; printed, the shared .doc-paper rules make it the A4 page,
+   and a large family carries on to a second page instead of being cut. */
+.doc-paper.faced-sheet {
+    width: 100%;
+    max-width: 940px;
+    min-height: 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgb(0 27 68 / .12), 0 0 0 1px rgb(0 27 68 / .05);
+}
+.faced-sheet .faced-h {
+    margin-top: 14px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: .92em;
+}
+.faced-sheet .faced-kv { width: 100%; margin-top: 4px; table-layout: fixed; }
+.faced-sheet .faced-kv td { padding: 3px 8px 3px 0; vertical-align: top; }
+.faced-sheet .faced-kv td:nth-child(odd) { width: 19%; color: #374151; }
+.faced-sheet .faced-kv td:nth-child(even) { width: 31%; border-bottom: 1px solid #cbd5e1; }
+.faced-sheet .faced-kv td[colspan] { width: auto; }
+.faced-sheet .faced-grid { width: 100%; margin-top: 6px; border-collapse: collapse; }
+.faced-sheet .faced-grid th, .faced-sheet .faced-grid td { border: 1px solid #000; padding: 3px 5px; vertical-align: top; }
+.faced-sheet .faced-grid th { background: #f1f5f9; font-weight: 700; font-size: .92em; line-height: 1.2; }
+.faced-sheet .faced-grid thead { display: table-header-group; }
+.faced-sheet .faced-grid tr { break-inside: avoid; }
+.faced-sheet .faced-signs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 44px;
+    text-align: center;
+    break-inside: avoid;
+}
+.faced-sheet .faced-signs p { border-top: 1px solid #000; padding-top: 4px; font-size: .92em; }
+@media (max-width: 640px) {
+    .faced-sheet .faced-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+body.dp-printing .doc-paper.faced-sheet {
+    font-size: 11px !important;
+    max-width: none !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+}
+/* Printed on the reports' named page: a 12mm margin on every sheet, so a
+   long card's second page does not start at the paper's edge, and "Page x of y". */
+@media print {
+    body.dp-printing #dp-print-area.faced-sheet {
+        page: rep-portrait;
+        position: static !important;
+        width: auto !important;
+        min-height: 0 !important;
+    }
+}
+
+/* A banner with a photo (owner, 2026-11-17: "insert a real picture ... make the
+   look of it not plain"): the colour overlay stays strong behind the title, on
+   the left, and fades out toward the right, so the photo shows. Without a photo
+   the overlay is the whole banner, as before. */
+.banner-photo-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 32%, rgba(0, 0, 0, 0.25) 72%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 32%, rgba(0, 0, 0, 0.25) 72%, transparent 100%);
+}
+
+/* A full-window layer (dialog backdrop) must not take the margin a parent's
+   space-y-* gives its children: inside a space-y-3 page the Sakuna dialogs'
+   backdrop stopped 12 px above the bottom of the window, leaving a light strip
+   (screen sweep, 2026-11-18). Unlayered, so it wins over the utility. */
+.fixed.inset-0 {
+    margin: 0;
+}
+
+/* Pilar seal stripe: the seal's bands in order (sky, sea, palm, rice, red). */
+.seal-stripe {
+    background: linear-gradient(90deg,
+        var(--color-seal-sky) 0 18%, var(--color-seal-sea) 18% 40%,
+        var(--color-seal-green) 40% 62%, var(--color-seal-gold) 62% 82%,
+        var(--color-seal-red) 82% 100%);
+}

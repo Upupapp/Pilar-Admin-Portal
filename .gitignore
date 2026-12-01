@@ -1,0 +1,33 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.netlify
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/dist
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/storage/render-snapshot.json
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Impeccable design-review notes: kept on this computer, never in the public repo (owner, 2026-11-03).
+/.impeccable/
+
+# Local browser-automation output
+/.playwright-mcp

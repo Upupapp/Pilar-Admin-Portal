@@ -1,0 +1,87 @@
+/* Sakuna maps (2026-10-26): the pins Leaflet draws, in the site's own colours.
+   Loaded with the map chunk only, on the Sakuna and Emergency pages. */
+
+.sakuna-map {
+    position: relative;
+    z-index: 0; /* Leaflet's panes sit under the site's modals and toasts */
+    isolation: isolate;
+    background: #e2e8f0;
+    font: inherit;
+}
+.sakuna-map .leaflet-control-attribution {
+    font-size: 12px;
+}
+.sakuna-map .leaflet-popup-content-wrapper {
+    border-radius: 16px;
+}
+.sakuna-map .leaflet-popup-content {
+    margin: 12px 14px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.sakuna-dot {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgb(0 27 68 / .35);
+}
+.sakuna-dot--selected {
+    outline: 3px solid rgb(0 27 68 / .55);
+    outline-offset: 1px;
+}
+
+.sakuna-centre {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    color: #fff;
+    box-shadow: 0 1px 4px rgb(0 27 68 / .35);
+}
+.sakuna-centre svg {
+    width: 15px;
+    height: 15px;
+}
+
+.sakuna-cluster {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 3px solid #fff;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 1px 6px rgb(0 27 68 / .4);
+}
+
+.sakuna-pin {
+    display: block;
+    width: 34px;
+    height: 44px;
+    filter: drop-shadow(0 2px 3px rgb(0 27 68 / .35));
+}
+
+.sakuna-here {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #2563eb;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 6px rgb(37 99 235 / .25);
+}
+
+/* Critical carries a ring as well as its colour (critique 2026-11-03, eighth run). */
+.sakuna-critical {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #BE123C, 0 1px 6px rgb(0 27 68 / .4);
+}
+.sakuna-cluster.sakuna-cluster-dark {
+    color: #0F172A;
+}

@@ -1,0 +1,343 @@
+/*
+  Sakuna redesign (owner's "Sakuna Redesign" design canvas, 2026-11-02).
+  A flat, dense operations look for the Sakuna module only: white cards on a
+  hairline border, a stat strip, a toolbar per list, small 32px controls and
+  uppercase table heads. Every class is prefixed sk- so nothing leaks into the
+  rest of the portal, and it sits in the components layer so a Tailwind
+  utility on the same element still wins. Status badges keep the universal
+  status colours (statusBadge / badge.blade.php); sk-pill only shapes them.
+*/
+@layer components {
+    .sk {
+        --sk-line: #E3E8F1;
+        --sk-line-soft: #EEF2F7;
+        --sk-text: #0F172A;
+        --sk-muted: #4B5568;
+        --sk-faint: #5F6B80;
+        --sk-blue: #2563EB;
+        --sk-blue-d: #1D4ED8;
+        --sk-blue-50: #EFF4FF;
+        --sk-blue-100: #DBE6FE;
+        color: var(--sk-text);
+    }
+
+    /* buttons */
+    .sk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sk-line); background: #fff; color: #1E293B; font-size: 12.5px; font-weight: 500; line-height: 1; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
+    .sk-btn:hover { background: #F4F7FC; }
+    .sk-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .sk-btn svg, .sk-btn i { width: 14px; height: 14px; flex-shrink: 0; }
+    .sk-btn-p { background: var(--sk-blue); border-color: var(--sk-blue); color: #fff; }
+    .sk-btn-p:hover { background: var(--sk-blue-d); }
+    .sk-btn-red { background: #DC2626; border-color: #DC2626; color: #fff; }
+    .sk-btn-red:hover { background: #B91C1C; }
+    .sk-btn-amber { background: #FFF8E6; border-color: #F6D58A; color: #92400E; }
+    .sk-btn-amber:hover { background: #FEF0C7; }
+    .sk-btn-soft { background: var(--sk-blue-50); border-color: var(--sk-blue-100); color: var(--sk-blue-d); }
+    .sk-btn-soft:hover { background: var(--sk-blue-100); }
+    .sk-btn-ghost { border-color: transparent; background: transparent; color: var(--sk-blue-d); }
+    .sk-btn-ghost:hover { background: var(--sk-blue-50); }
+    .sk-btn-ok { color: #15803D; border-color: #BBF7D0; background: #F0FDF4; }
+    .sk-btn-ok:hover { background: #DCFCE7; }
+    .sk-btn-danger { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
+    .sk-btn-danger:hover { background: #FEE2E2; }
+    .sk-btn-sm { height: 28px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .sk-btngrp { display: inline-flex; }
+    .sk-btngrp > .sk-btn { border-radius: 0; }
+    .sk-btngrp > .sk-btn:first-child { border-radius: 8px 0 0 8px; }
+    .sk-btngrp > .sk-btn:last-child { border-radius: 0 8px 8px 0; }
+    .sk-btngrp > .sk-btn + .sk-btn { border-left: 0; }
+    .sk-btngrp > .sk-btn:only-child { border-radius: 8px; }
+    .sk-iconbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--sk-line); background: #fff; color: #475569; cursor: pointer; flex-shrink: 0; transition: background-color .15s, color .15s; }
+    .sk-iconbtn:hover { background: #F4F7FC; color: var(--sk-text); }
+    .sk-iconbtn svg, .sk-iconbtn i { width: 16px; height: 16px; }
+    .sk-iconbtn-bare { border-color: transparent; background: transparent; }
+    .sk-iconbtn-on { background: var(--sk-blue-50); border-color: var(--sk-blue-100); color: var(--sk-blue-d); }
+
+    /* inputs */
+    .sk-sel { height: 32px; border: 1px solid var(--sk-line); border-radius: 8px; background-color: #fff; font-size: 12.5px; font-weight: 500; color: #1E293B; padding: 0 28px 0 8px; max-width: 100%; }
+    .sk-sel:disabled { background-color: #F4F6FA; color: #64748B; }
+    input.sk-sel { padding: 0 8px; }
+    .sk-search { position: relative; display: flex; align-items: center; flex: 1 1 200px; min-width: 160px; max-width: 320px; }
+    .sk-search > svg, .sk-search > i { position: absolute; left: 10px; width: 14px; height: 14px; color: #64748B; pointer-events: none; }
+    .sk-search input { width: 100%; height: 32px; border: 1px solid var(--sk-line); border-radius: 8px; background: #F8FAFD; padding: 0 10px 0 32px; font-size: 12.5px; color: var(--sk-text); }
+    .sk-search input::placeholder { color: #64748B; }
+    .sk-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #1E293B; white-space: nowrap; }
+    .sk-chk input { accent-color: var(--sk-blue); width: 15px; height: 15px; margin: 0; }
+    .sk-clear { border: 0; background: none; font-size: 12.5px; font-weight: 600; color: var(--sk-blue-d); cursor: pointer; padding: 4px 6px; white-space: nowrap; }
+    .sk-clear:hover { text-decoration: underline; }
+    .sk-daterange { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--sk-line); border-radius: 8px; background: #fff; font-size: 12.5px; font-weight: 500; color: #1E293B; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .sk-daterange:hover { background: #F4F7FC; }
+    .sk-daterange svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .sk-popover { position: absolute; z-index: 30; width: 300px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(15, 23, 42, .16); }
+
+    /* surfaces */
+    .sk-card { background: #fff; border: 1px solid var(--sk-line); border-radius: 12px; box-shadow: 0 1px 2px rgb(15 23 42 / .04); min-width: 0; }
+    .sk-chead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--sk-line-soft); flex-wrap: wrap; }
+    .sk-ctitle { margin: 0; font-size: 14px; font-weight: 600; color: var(--sk-text); }
+    .sk-csub { font-size: 12px; color: var(--sk-faint); font-weight: 400; }
+    .sk-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--sk-line-soft); }
+    /* The Reports filter row (its only user): it wraps at every width, so the
+       export buttons drop to a second line rather than being clipped (QA
+       2026-11-05: with the case-kind select it was 1101px in 1078px at 1440). */
+    .sk-toolbar-row { flex-wrap: wrap; overflow-x: visible; border-bottom: 0; gap: 6px; }
+    .sk-spacer { flex: 1 1 auto; }
+    .sk-pagebar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+    .sk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+
+    /* stat strip */
+    .sk-stats { flex: 1 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: #fff; border: 1px solid var(--sk-line); border-radius: 12px; overflow: hidden; min-width: 0; }
+    .sk-stat { padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--sk-line-soft); min-width: 0; text-align: left; }
+    .sk-stat:last-child { border-right: 0; }
+    button.sk-stat { background: none; border-top: 0; border-bottom: 0; border-left: 0; cursor: pointer; transition: background-color .15s; }
+    button.sk-stat:hover { background: #F8FAFE; }
+    .sk-stat-on { background: var(--sk-blue-50); box-shadow: inset 0 -2px 0 var(--sk-blue); }
+    .sk-slab { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; font-weight: 500; line-height: 1.35; color: var(--sk-muted); }
+    .sk-slab > .sk-dot { margin-top: 4px; }
+    .sk-sval { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--sk-text); }
+    .sk-ssub { font-size: 11px; color: var(--sk-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sk-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: currentColor; display: inline-block; }
+    .sk-t-red { color: #DC2626; } .sk-t-blue { color: #2563EB; } .sk-t-teal { color: #0E7490; } .sk-t-indigo { color: #4F46E5; }
+    .sk-t-amber { color: #B45309; } .sk-t-orange { color: #C2410C; } .sk-t-navy { color: #1E3A8A; } .sk-t-green { color: #15803D; }
+    .sk-t-slate { color: #64748B; } .sk-t-purple { color: #7C3AED; } .sk-t-yellow { color: #CA8A04; }
+
+    /* tables */
+    .sk-tbl { width: 100%; border-collapse: collapse; }
+    .sk-tbl > thead > tr > th, .sk-th { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--sk-faint); text-align: left; padding: 8px 14px; background: #F8FAFD; border-bottom: 1px solid var(--sk-line-soft); white-space: nowrap; }
+    .sk-tbl > tbody > tr > td, .sk-td { font-size: 12.5px; padding: 9px 14px; border-bottom: 1px solid var(--sk-line-soft); color: #1E293B; vertical-align: middle; }
+    .sk-tbl > tbody > tr:hover { background: #F8FAFE; }
+    .sk-tbl > tbody > tr:last-child > td { border-bottom: 0; }
+    .sk-tbl-tight > thead > tr > th, .sk-tbl-tight > tbody > tr > td { padding-left: 10px; padding-right: 10px; }
+    .sk-tbl-tight > thead > tr > th:first-child, .sk-tbl-tight > tbody > tr > td:first-child { padding-left: 14px; }
+    .sk-r { text-align: right !important; }
+    .sk-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #334155; }
+    .sk-b { font-weight: 600; color: var(--sk-text); }
+    .sk-sub { font-size: 11.5px; color: var(--sk-faint); margin-top: 1px; }
+    .sk-muted { color: var(--sk-faint); }
+    .sk-tfoot { padding: 9px 14px; font-size: 12px; color: var(--sk-faint); border-top: 1px solid var(--sk-line-soft); }
+    .sk-empty { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 28px 16px; font-size: 12.5px; color: var(--sk-faint); text-align: center; }
+    .sk-empty svg, .sk-empty i { width: 18px; height: 18px; flex-shrink: 0; }
+    .sk-scroll { overflow-x: auto; }
+
+    /* pills: shape only, unless a tone is given */
+    .sk-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.5; border-width: 0; }
+    .sk-p-red { background: #FEE2E2; color: #B91C1C; }
+    .sk-p-orange { background: #FFEDD5; color: #9A3412; }
+    .sk-p-amber { background: #FEF3C7; color: #92400E; }
+    .sk-p-blue { background: #DBEAFE; color: #1D4ED8; }
+    .sk-p-green { background: #DCFCE7; color: #166534; }
+    .sk-p-teal { background: #CCFBF1; color: #115E59; }
+    .sk-p-slate { background: #EEF2F7; color: #334155; }
+    .sk-p-navy { background: #E0E7FF; color: #1E3A8A; }
+    .sk-tag { display: inline-flex; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 6px; background: #F1F4F9; color: #475569; white-space: nowrap; }
+
+    /* tabs */
+    .sk-tab { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 6px; border-bottom: 2px solid transparent; font-size: 12.5px; font-weight: 500; color: var(--sk-muted); white-space: nowrap; text-decoration: none; transition: color .15s, border-color .15s; }
+    .sk-tab:hover { color: var(--sk-text); }
+    .sk-tab-on { color: var(--sk-blue-d); border-bottom-color: var(--sk-blue); font-weight: 600; }
+    /* Equal space between the tabs (owner, 2026-11-02): when all twelve fit on
+       one row the spare width goes between them, not after the last; just
+       short of that the padding tightens so they still fit; narrower than
+       that they wrap, left-aligned (NAV-4: never off screen). */
+    .sk-tabhost { container: sktabs / inline-size; }
+    @container sktabs (min-width: 1036px) { .sk-tabhost > nav { justify-content: space-between; } }
+    @container sktabs (min-width: 960px) and (max-width: 1035.98px) {
+        .sk-tabhost > nav { justify-content: space-between; }
+        .sk-tabhost .sk-tab { padding: 0 4px; }
+    }
+    .sk-seg { height: 28px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; font-size: 12.5px; font-weight: 500; color: var(--sk-muted); cursor: pointer; white-space: nowrap; }
+    .sk-seg:hover { color: var(--sk-text); }
+    .sk-seg-on { background: #fff; color: var(--sk-blue-d); font-weight: 600; box-shadow: 0 1px 3px rgb(15 23 42 / .12); }
+    .sk-segwrap { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 9px; background: #E9EEF6; }
+
+    .sk-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--sk-blue-d); text-decoration: none; white-space: nowrap; background: none; border: 0; cursor: pointer; padding: 0; }
+    .sk-link:hover { text-decoration: underline; }
+    .sk-link svg, .sk-link i { width: 14px; height: 14px; }
+    details.sk-about { border-top: 1px solid var(--sk-line-soft); }
+    details.sk-about > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; padding: 9px 14px; font-size: 12px; font-weight: 600; color: var(--sk-blue-d); }
+    details.sk-about > summary::-webkit-details-marker { display: none; }
+    details.sk-about > summary svg, details.sk-about > summary i { width: 14px; height: 14px; }
+    details.sk-about ul { margin: 0; padding: 0 14px 12px 32px; font-size: 12px; color: var(--sk-muted); line-height: 1.7; list-style: disc; }
+
+    /* even grids that step down on small screens */
+    .sk-g6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 -1px -1px 0; }
+    .sk-g6 > .sk-stat { border-bottom: 1px solid var(--sk-line-soft); }
+    .sk-g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .sk-g4 > .sk-span2 { grid-column: span 2; }
+    @media (max-width: 1000px) { .sk-g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sk-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .sk-g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sk-g4 { grid-template-columns: minmax(0, 1fr); } .sk-g4 > .sk-span2 { grid-column: auto; } }
+
+    .sk button:focus-visible, .sk a:focus-visible, .sk select:focus-visible, .sk input:focus-visible, .sk summary:focus-visible { outline: 2px solid var(--sk-blue); outline-offset: 2px; }
+
+    /* ── The Tulong look (owner, 2026-11-03) ─────────────────────────────
+       Sakuna takes its fonts, table and tab colours, and hover and click
+       behaviour from the Tulong page (admin/assistance-requests): glass
+       cards, a pale-blue header row, blue hairlines between rows, rows that
+       lighten and turn their name blue under the cursor, and tabs as white
+       pills on a pressed track. Kept as one block so it can be tuned. */
+    .sk {
+        --sk-line: rgb(23 102 196 / .10);
+        --sk-line-soft: rgb(23 102 196 / .08);
+        --sk-text: var(--color-ink);
+        --sk-muted: var(--color-ink-muted);
+        --sk-faint: var(--color-ink-muted);
+        --sk-blue: var(--color-brand-600);
+        --sk-blue-d: var(--color-brand-700);
+        --sk-blue-50: var(--color-brand-50);
+        --sk-blue-100: var(--color-brand-100);
+        --sk-well: var(--color-well);
+    }
+
+    /* Surfaces: the glass the Tulong toolbar and table sit on. */
+    .sk-card, .sk-stats { background: rgb(255 255 255 / .62); backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgb(255 255 255 / .85); box-shadow: var(--shadow-glass); }
+    .sk-popover { background: #fff; border-color: rgb(23 102 196 / .10); }
+    /* Glass makes each card its own layer: lift the one whose pop-over is open above the next. */
+    .sk-card:has(> .sk-popover) { z-index: 20; }
+    button.sk-stat { transition: background-color .16s; }
+    button.sk-stat:hover { background: rgb(255 255 255 / .6); }
+    .sk-stat-on { background: rgb(255 255 255 / .75); box-shadow: inset 0 -2px 0 var(--sk-blue); }
+
+    /* Tables: Tulong's header band, type and hairlines. */
+    .sk-tbl > thead > tr > th, .sk-th { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; color: var(--sk-muted); padding: 10px 16px; background: rgb(225 233 249 / .7); border-bottom: 0; }
+    .sk-tbl > tbody > tr > td, .sk-td { font-size: 14px; padding: 12px 16px; color: var(--sk-muted); border-bottom: 1px solid var(--sk-line-soft); }
+    .sk-tbl > tbody > tr { transition: background-color .15s; }
+    .sk-tbl > tbody > tr:hover { background: rgb(255 255 255 / .6); }
+    .sk-tbl > tbody > tr[tabindex] { cursor: pointer; }
+    .sk-tbl > tbody > tr[tabindex]:focus-visible { outline: 2px solid var(--sk-blue); outline-offset: -2px; }
+    .sk-tbl .sk-b { font-weight: 500; color: #334155; transition: color .15s; }
+    .sk-tbl > tbody > tr[tabindex]:hover .sk-b { color: var(--sk-blue); }
+    /* Dense tables (Incidents) keep every column on screen: a step smaller. */
+    .sk-tbl-tight > thead > tr > th, .sk-tbl-tight > tbody > tr > td { padding-left: 10px; padding-right: 10px; }
+    .sk-tbl-tight > tbody > tr > td { font-size: 13px; }
+    .sk-tbl-tight > thead > tr > th:first-child, .sk-tbl-tight > tbody > tr > td:first-child { padding-left: 16px; }
+    .sk-g4 .sk-tbl > tbody > tr > td { font-size: 13px; }
+    .sk-mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 12px; color: var(--sk-muted); }
+    .sk-sub { font-size: 11px; color: var(--sk-muted); margin-top: 2px; }
+    .sk-chead { border-bottom-color: var(--sk-line-soft); }
+    .sk-ctitle { color: var(--sk-text); }
+
+    /* Tabs: a pressed track with the open one as a white pill. */
+    .sk-segwrap { gap: 6px; padding: 4px; border-radius: 12px; background: var(--sk-well); box-shadow: var(--shadow-pressed); }
+    .sk-seg { height: auto; padding: 6px 12px; border-radius: 12px; font-size: 11px; font-weight: 500; color: var(--sk-muted); transition: color .15s, background-color .15s; }
+    .sk-seg:hover { color: #334155; }
+    .sk-seg-on, .sk-seg-on:hover { background: #fff; color: var(--sk-text); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+    .sk-tabhost { padding: 0 12px 12px; }
+    .sk-tabhost > nav { gap: 4px; padding-top: 4px; padding-bottom: 4px; border-radius: 16px; background: var(--sk-well); box-shadow: var(--shadow-pressed); }
+    .sk-tab { height: auto; padding: 6px 12px; border-bottom: 0; border-radius: 12px; font-size: 12px; font-weight: 600; color: var(--sk-muted); transition: color .15s, background-color .15s; }
+    .sk-tab:hover { color: var(--sk-text); }
+    .sk-tab-on, .sk-tab-on:hover { background: #fff; color: var(--sk-blue-d); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+    @container sktabs (min-width: 1036px) { .sk-tabhost > nav { justify-content: normal; } .sk-tabhost .sk-tab { flex: 1 1 auto; padding: 6px 4px; } }
+    @container sktabs (min-width: 960px) and (max-width: 1035.98px) { .sk-tabhost > nav { justify-content: normal; gap: 2px; } .sk-tabhost .sk-tab { flex: 1 1 auto; padding: 6px 2px; font-size: 12px; } }
+
+    /* Fields: pressed wells that turn white with a soft ring when in use. */
+    .sk-sel, .sk-search input, .sk-daterange { border-color: transparent; border-radius: 16px; background-color: var(--sk-well); box-shadow: var(--shadow-pressed-sm); font-size: 12px; transition: background-color .16s, box-shadow .16s; }
+    .sk-sel:focus, .sk-search input:focus { outline: none; background-color: rgb(255 255 255 / .9); box-shadow: 0 0 0 4px var(--sk-blue-100); }
+    .sk-sel:disabled { background-color: var(--sk-well); opacity: .6; }
+    .sk-daterange:hover { background-color: rgb(255 255 255 / .9); }
+
+    /* Buttons: Tulong's quiet buttons turn blue under the cursor. */
+    .sk-btn { border-radius: 16px; font-size: 12px; transition: background-color .15s, border-color .15s, color .15s, filter .15s; }
+    .sk-btn-sm { border-radius: 12px; }
+    .sk-btn:not(.sk-btn-p):not(.sk-btn-red):not(.sk-btn-amber):not(.sk-btn-soft):not(.sk-btn-ghost):not(.sk-btn-ok):not(.sk-btn-danger) { background: #f8fafc; border-color: #e2e8f0; color: var(--sk-muted); }
+    .sk-btn:not(.sk-btn-p):not(.sk-btn-red):not(.sk-btn-amber):not(.sk-btn-soft):not(.sk-btn-ghost):not(.sk-btn-ok):not(.sk-btn-danger):hover { background: var(--sk-blue-50); border-color: var(--color-brand-200); color: var(--sk-blue); }
+    .sk-btn-p { background: var(--sk-blue); border-color: var(--sk-blue); box-shadow: var(--shadow-clay-blue); font-weight: 600; }
+    .sk-btn-p:hover { background: var(--sk-blue); filter: brightness(.95); }
+    .sk-btngrp > .sk-btn:first-child { border-radius: 16px 0 0 16px; }
+    .sk-btngrp > .sk-btn:last-child { border-radius: 0 16px 16px 0; }
+    .sk-iconbtn { border-radius: 12px; }
+    .sk-iconbtn:hover { background: var(--sk-blue-50); color: var(--sk-blue); }
+    .sk-clear { font-size: 12px; }
+
+    /* Needs action and waiting time (critique 2026-11-03, second run). */
+    .sk-need { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 12px; border: 1px solid transparent; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; transition: filter .15s; }
+    .sk-need:hover { filter: brightness(.96); }
+    .sk-need svg, .sk-need i { width: 15px; height: 15px; flex-shrink: 0; }
+    .sk-need-red { background: #FEE2E2; border-color: #FECACA; color: #991B1B; }
+    .sk-need-amber { background: #FEF3C7; border-color: #FDE68A; color: #78350F; }
+    /* The event band and large figures on the Command Center (third run). */
+    .sk-event-title { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--sk-text); letter-spacing: -.01em; }
+    .sk-sval-lg { font-size: 30px; line-height: 1.15; }
+    /* Figures line up across a strip even when a label wraps, and short notes
+       under a figure wrap instead of being cut off (third run). */
+    .sk-stats > .sk-stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; align-content: start; }
+    .sk-ssub { white-space: normal; overflow: visible; text-overflow: clip; }
+    .sk-mono { white-space: nowrap; }
+    /* Sortable table headings: the heading is the button; the chosen one is ink with a caret. */
+    .sk-sort { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; border-radius: 4px; }
+    .sk-sort:hover { color: var(--sk-text); }
+    .sk-sort:focus-visible { outline: 2px solid var(--sk-blue); outline-offset: 2px; }
+    .sk-sort-on { color: var(--sk-text); }
+    .sk-sort-on::after { content: '▾'; font-size: 10px; }
+    .sk-tbl-wraphead > thead > tr > th { white-space: normal; vertical-align: bottom; line-height: 1.3; min-width: 72px; }
+    #alert-type::-webkit-calendar-picker-indicator { display: none !important; }
+    .sk-asof { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #92400E; background: #FEF3C7; border-radius: 999px; padding: 2px 10px; width: fit-content; }
+    .sk-need-neutral { background: #fff; border-color: var(--sk-line); color: var(--sk-text); }
+    .sk-longest { display: inline-flex; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; vertical-align: 1px; }
+    .sk-wait-amber, .sk-tbl > tbody > tr > td.sk-wait-amber { color: #92400E; font-weight: 600; }
+    .sk-wait-red, .sk-tbl > tbody > tr > td.sk-wait-red { color: #B91C1C; font-weight: 700; }
+
+    /* Accessibility, second pass (critique 2026-11-03): a red that reads at AA
+       on the glass, tiles instead of cards inside cards, and a shadow on the
+       pinned action column so the table visibly scrolls beneath it. */
+    .sk-t-red { color: #B91C1C; }
+    .sk-tile { background: #fff; border: 1px solid var(--sk-line); border-radius: 12px; min-width: 0; }
+    .sk .sk-tbl-act > tbody > tr > td:last-child, .sk .sk-tbl-act > thead > tr > th:last-child { box-shadow: -8px 0 8px -8px rgb(15 23 42 / .22), inset 1px 0 0 var(--sk-line-soft); }
+
+    /* Readability (critique 2026-11-03): a 12px floor for secondary text, and
+       placeholders that pass AA on the pressed wells. */
+    .sk-slab { font-size: 12px; }
+    .sk-ssub, .sk-sub { font-size: 12px; }
+    .sk-tbl > thead > tr > th, .sk-th { font-size: 12px; }
+    .sk-pill, .sk-tag { font-size: 12px; }
+    .sk-seg { font-size: 12px; }
+    .sk-search input::placeholder { color: var(--sk-muted); }
+
+    /* A table's actions stay in view (critique 2026-11-03): when the table is
+       wider than its card it scrolls sideways under a pinned action column. */
+    .sk-tbl-act > thead > tr > th:last-child, .sk-tbl-act > tbody > tr > td:last-child { position: sticky; right: 0; z-index: 1; }
+    .sk-tbl-act > thead > tr > th:last-child { background: rgb(234 240 251); }
+    .sk-tbl-act > tbody > tr > td:last-child { background: #F9FBFE; box-shadow: inset 1px 0 0 var(--sk-line-soft); }
+    .sk-tbl-act > tbody > tr:hover > td:last-child { background: #fff; }
+
+    /* How fresh the live board is (critique 2026-11-03): quiet while live,
+       amber when stale, red when it never loaded. */
+    .sk-updated { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--sk-muted); background: none; border: 0; cursor: pointer; transition: background-color .15s, color .15s; }
+    .sk-updated:hover { background: rgb(255 255 255 / .7); color: var(--sk-text); }
+    .sk-updated:disabled { cursor: progress; }
+    .sk-updated svg, .sk-updated i { width: 14px; height: 14px; }
+    /* Freshness looks like nothing else on the page: a dashed outline on white. */
+    .sk-updated-stale, .sk-updated-failed { background: #fff; color: #1E293B; box-shadow: inset 0 0 0 1.5px #475569; outline: 1px dashed transparent; font-weight: 600; }
+    .sk-updated-stale { box-shadow: none; border: 1.5px dashed #475569; }
+    .sk-updated-failed { box-shadow: none; border: 1.5px dashed #1E293B; font-weight: 700; }
+    .sk-updated-stale:hover, .sk-updated-failed:hover { background: #F1F5F9; }
+}
+
+/* BDRRMC forms as separate cards (owner, 2026-11-03). */
+.sk .sk-form-tile { transition: border-color .15s, box-shadow .15s; }
+.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(23 102 196 / .08); }
+
+/* Approved UI pass (owner, 2026-11-04). Stat strips share one rhythm on every tab:
+   each figure 128-168px, the strip only as wide as its figures, shrinking before it wraps. */
+.sk .sk-pagebar > .sk-stats { flex: 0 1 auto; grid-auto-flow: column; grid-auto-columns: minmax(128px, 168px); grid-template-columns: none; }
+@media (max-width: 900px) { .sk .sk-pagebar > .sk-stats { flex: 1 1 100%; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); } }
+.sk .sk-pagebar > .sk-actions { margin-left: auto; }
+/* A tag reads as a tag on the glass cards. */
+.sk .sk-tag { background: #E8EEF8; box-shadow: inset 0 0 0 1px #D6DFEE; color: #334155; }
+/* Filter selects stay compact; the chosen value still shows. */
+.sk .sk-toolbar .sk-sel { max-width: 190px; }
+/* One window close button on every Sakuna window: 36px, the X at 18px. */
+.sk .sk-mclose { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: var(--sk-muted); flex-shrink: 0; background: transparent; transition: background-color .15s, color .15s; }
+.sk .sk-mclose:hover { background: #F1F5F9; color: var(--sk-text); }
+.sk .sk-mclose svg, .sk .sk-mclose i { width: 18px; height: 18px; }
+/* The confirm button of a cancel or close: navy, since red is kept for Critical and the longest wait. */
+.sk .sk-btn.sk-btn-navy { background: #002456; border-color: #002456; color: #fff; }
+.sk .sk-btn.sk-btn-navy:hover { background: #001b44; }
+.sk .sk-btn.sk-btn-navy:disabled { opacity: .45; }
+/* Placeholders readable on white and on the pressed fields (AA, about 5:1). */
+.sk input::placeholder, .sk textarea::placeholder { color: #556074; opacity: 1; }
+/* Report cards are as tall as what they hold. */
+.sk .sk-g4 { align-items: start; }
+
+/* A text field with suggestions (Casualties: cause, source of data) looks like
+   every other text field: no browser arrow; the suggestions still open as you
+   type (2026-11-15). */
+.sk-sel[list]::-webkit-calendar-picker-indicator { display: none !important; }
