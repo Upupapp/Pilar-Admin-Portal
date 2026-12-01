@@ -37,7 +37,7 @@ class Sweep1118web7Test extends TestCase
 
         $this->assertStringContainsString('<x-notifications.bell portal="admin" />', $topbar);
         $this->assertStringContainsString("<div class=\"{{ \$citizen ? 'relative' : 'sm:relative' }}\" x-data=\"dropdown\" @click.outside=\"close\"", $bell);
-        $this->assertStringContainsString(": 'absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))]' }} surface-glass", $bell);
+        $this->assertStringContainsString(": 'absolute right-0 mt-2 w-[min(24rem,calc(100vw/var(--ui-zoom)-2rem))]' }} surface-glass", $bell);
         // The header the panel hangs from below sm is positioned.
         $this->assertStringContainsString('class="relative z-30 flex items-center gap-4 flex-wrap px-1', $topbar);
     }

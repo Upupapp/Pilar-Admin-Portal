@@ -14,10 +14,12 @@ import icons from './lucide-icons';
 import * as DokyuEditor from './dokyu-editor';
 import { registerLazyPartials } from './lazy-partial';
 import { registerNotifications } from './notifications';
-import { installSelectMenus } from './select-menu';
+import { installSelectMenus, uiZoom } from './select-menu';
 
 // Every <select>'s option list is the portal's own (resources/js/select-menu.js).
 installSelectMenus();
+// The page's CSS zoom, for inline handlers that place popups from a rect.
+window.uiZoom = uiZoom;
 
 // x-trap gives modals a real focus trap and, on close, restores focus to the
 // element that opened them. Both are required for a keyboard-only user to get

@@ -78,10 +78,10 @@
         x-cloak
         role="listbox"
         @if($mobile)
-            class="absolute mt-2 max-h-[70vh] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
-            :class="phoneSearch ? 'left-3 right-3' : 'right-0 w-[min(460px,calc(100vw-2rem))]'"
+            class="absolute mt-2 max-h-[calc(70vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
+            :class="phoneSearch ? 'left-3 right-3' : 'right-0 w-[min(460px,calc(100vw/var(--ui-zoom)-2rem))]'"
         @else
-            class="absolute right-0 mt-2 w-[min(460px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
+            class="absolute right-0 mt-2 w-[min(460px,calc(100vw/var(--ui-zoom)-2rem))] max-h-[calc(70vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
         @endif
     >
         <template x-for="(it, i) in results" :key="it.group + '|' + it.href + '|' + i">

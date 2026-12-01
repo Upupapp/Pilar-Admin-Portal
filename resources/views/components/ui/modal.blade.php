@@ -48,7 +48,7 @@
             <div
                 x-data="{ compact: {{ $startCompact ? 'true' : 'false' }} }"
                 :class="compact
-                    ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[88vh] w-[calc(100vw-2rem)] {{ $w }}'
+                    ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[calc(88vh/var(--ui-zoom))] w-[calc(100vw/var(--ui-zoom)-2rem)] {{ $w }}'
                     : 'fixed inset-3 sm:inset-4'"
             >
                 <div
@@ -125,7 +125,7 @@
                          keyboard pass 2026-10-17). --}}
                     x-effect="if (open) setTimeout(() => { if (open && !$el.contains(document.activeElement)) ($el.querySelector('[autofocus], button:not([disabled]), [href], input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled])'))?.focus({ preventScroll: true }) }, 260)"
                     @if($bare) aria-label="Dialog" @else aria-labelledby="{{ $titleId }}" @endif
-                    style="max-height: 88vh; width: calc(100vw - 2rem);"
+                    style="max-height: calc(88vh / var(--ui-zoom)); width: calc(100vw / var(--ui-zoom) - 2rem);"
                     class="relative modal-panel border border-white rounded-[28px] shadow-float {{ $w }} flex flex-col overflow-hidden"
                 >
                     @if($bare)

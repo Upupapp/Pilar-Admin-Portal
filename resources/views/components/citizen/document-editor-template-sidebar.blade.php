@@ -33,7 +33,7 @@
             <i data-lucide="chevron-left" class="w-3.5 h-3.5 shrink-0 transition-transform" :class="templateSidebarCollapsed ? 'rotate-180' : ''"></i>
         </button>
 
-        <div x-show="!templateSidebarCollapsed" class="p-2 space-y-1.5 max-h-[65vh] overflow-y-auto scrollbar-thin">
+        <div x-show="!templateSidebarCollapsed" class="p-2 space-y-1.5 max-h-[calc(65vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin">
             <template x-for="tpl in dokyuTemplates" :key="tpl.key">
                 <button
                     type="button"

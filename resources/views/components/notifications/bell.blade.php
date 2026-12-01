@@ -39,7 +39,7 @@
         x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
         x-cloak
-        class="{{ $citizen ? 'absolute right-0 mt-2 w-[24rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:right-3 max-sm:mt-0 max-sm:w-auto' : 'absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))]' }} surface-glass rounded-[22px] shadow-float border-white/90 overflow-hidden z-50 origin-top-right"
+        class="{{ $citizen ? 'absolute right-0 mt-2 w-[24rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:right-3 max-sm:mt-0 max-sm:w-auto' : 'absolute right-0 mt-2 w-[min(24rem,calc(100vw/var(--ui-zoom)-2rem))]' }} surface-glass rounded-[22px] shadow-float border-white/90 overflow-hidden z-50 origin-top-right"
     >
         <div class="flex items-center gap-2 pl-4 pr-2 pt-2.5 pb-2">
             <p class="flex-1 text-sm font-bold text-ink">{{ $t('Notifications', 'Mga Abiso') }}</p>
@@ -74,7 +74,7 @@
             </div>
         </div>
 
-        <div class="max-h-[min(26rem,60vh)] overflow-y-auto scrollbar-thin divide-y divide-brand-600/10 bg-white/75">
+        <div class="max-h-[min(26rem,calc(60vh/var(--ui-zoom)))] overflow-y-auto scrollbar-thin divide-y divide-brand-600/10 bg-white/75">
             <template x-for="n in {{ $S }}.bellItems.slice(0, 15)" :key="n.id">
                 <x-notifications.row :portal="$portal" dense />
             </template>

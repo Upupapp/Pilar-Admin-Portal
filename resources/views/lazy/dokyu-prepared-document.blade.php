@@ -57,7 +57,7 @@
                          neutralized during print/PDF (see app.css)
                          so the exported page is always true,
                          unscaled A4. --}}
-                    <div class="doc-zoom-viewport max-h-[60vh]" x-ref="zoomViewport">
+                    <div class="doc-zoom-viewport max-h-[calc(60vh/var(--ui-zoom))]" x-ref="zoomViewport">
                         <div class="doc-zoom-sizer" x-ref="zoomSizer">
                             <div class="doc-zoom-scale" x-ref="zoomScale" :style="'transform: scale(' + (zoomLevel / 100) + ');'">
                                 {{-- Not yet customized — render the live

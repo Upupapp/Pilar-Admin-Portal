@@ -69,7 +69,7 @@
         </div>
 
         {{-- ── MODAL BODY ──────────────────────────────────────────────────── --}}
-        <div class="p-6 space-y-5 overflow-y-auto max-h-[60vh]">
+        <div class="p-6 space-y-5 overflow-y-auto max-h-[calc(60vh/var(--ui-zoom))]">
 
             {{-- ── SECTION 1: Record Context ──────────────────────────────── --}}
             <section>

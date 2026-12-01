@@ -169,7 +169,7 @@
         {{-- ════════════════════════════════════════════════════════
              MODAL BODY
         ════════════════════════════════════════════════════════ --}}
-        <div class="px-6 py-5 space-y-5 overflow-y-auto max-h-[60vh]">
+        <div class="px-6 py-5 space-y-5 overflow-y-auto max-h-[calc(60vh/var(--ui-zoom))]">
 
             {{-- ── Resident context box ── --}}
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center gap-3">

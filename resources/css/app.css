@@ -1364,7 +1364,7 @@ body.dp-printing .html2pdf__container .cert-paper {
     top: calc(env(safe-area-inset-top, 0px) + 10px);
     transform: translateX(-50%);
     z-index: 200;
-    max-width: calc(100vw - 24px);
+    max-width: calc(100vw / var(--ui-zoom) - 24px);
     padding: 9px 16px;
     border-radius: 12px;
     background: #b42318;
@@ -1655,7 +1655,7 @@ body.dp-dragging-section * {
     position: fixed;
     z-index: 110;
     width: 300px;
-    max-width: calc(100vw - 32px);
+    max-width: calc(100vw / var(--ui-zoom) - 32px);
     border-radius: 0.75rem;
     border: 1px solid #e2e8f0;
     background: #fff;
@@ -1694,7 +1694,7 @@ body.dp-dragging-section * {
 }
 .doc-floating-panel-body {
     padding: 0.625rem;
-    max-height: 70vh;
+    max-height: calc(70vh / var(--ui-zoom));
     overflow-y: auto;
 }
 .doc-spacing-label {
@@ -2113,3 +2113,13 @@ select[aria-expanded="true"] ~ .lucide-chevron-down, select[aria-expanded="true"
     .action-list.xl\:row-span-2, .fit-row { contain: size; }
     .fit-row { min-height: 340px; }
 }
+
+/* The portal's default scale (owner, 2026-12-02): the whole interface at 90%,
+   like the browser's own 90% zoom. Screen-relative lengths divide by it
+   (calc(100vh/var(--ui-zoom))), and scripts that place popups from
+   getBoundingClientRect() divide by uiZoom() (resources/js/select-menu.js).
+   Printing and PDF capture (html2pdf's container) run at 100%. */
+:root { --ui-zoom: .9; }
+html { zoom: var(--ui-zoom); }
+html:has(.html2pdf__container) { --ui-zoom: 1; }
+@media print { :root { --ui-zoom: 1; } }

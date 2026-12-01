@@ -607,7 +607,7 @@
                     <p class="text-xs text-ink-muted mt-1" x-text="(decision?.s.form || '') + (decision?.s.step ? ' · Step ' + decision.s.step.number + (decision.s.step.label ? ': ' + decision.s.step.label : '') : '')"></p>
                 </div>
                 <div x-show="decisionLoading" class="space-y-2"><x-ui.skeleton class="h-10" /></div>
-                <div x-show="!decisionLoading && decisionFields.length" x-cloak class="space-y-3 max-h-[46vh] overflow-y-auto scrollbar-thin pr-1" data-step-part>
+                <div x-show="!decisionLoading && decisionFields.length" x-cloak class="space-y-3 max-h-[calc(46vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin pr-1" data-step-part>
                     <p class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted">This step’s part of the form</p>
                     <div class="grid grid-cols-1 gap-3">
                         <template x-for="f in decisionFields" :key="f.key">
@@ -634,7 +634,7 @@
         <div x-show="viewing" x-cloak class="fixed inset-0 z-40 flex items-start sm:items-center justify-center p-3 sm:p-6 bg-navy-950/60 backdrop-blur-sm"
              @click.self="viewing = null" @keydown.escape.window="!decision && (viewing = null)"
              role="dialog" aria-modal="true" aria-labelledby="if-view-title" data-if-view>
-            <div class="bg-white rounded-2xl shadow-float w-full max-w-3xl max-h-[92vh] flex flex-col">
+            <div class="bg-white rounded-2xl shadow-float w-full max-w-3xl max-h-[calc(92vh/var(--ui-zoom))] flex flex-col">
                 <div class="flex items-center gap-3 px-5 py-3.5 border-b border-brand-600/10">
                     <div class="min-w-0">
                         <h3 id="if-view-title" class="text-sm font-semibold text-ink truncate" x-text="viewing ? viewing.form + ' · ' + viewing.ref : ''"></h3>
@@ -713,7 +713,7 @@
                             </template>
                         </nav>
 
-                        <div class="max-h-[52vh] overflow-y-auto scrollbar-thin pr-1 space-y-4">
+                        <div class="max-h-[calc(52vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin pr-1 space-y-4">
 
                             {{-- Fields step --}}
                             <div x-show="currentFormStep.type === 'fields'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

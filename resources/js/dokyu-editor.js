@@ -1,3 +1,5 @@
+import { uiZoom } from './select-menu';
+
 // Shared engine for the Dokyu "Edit Document" rich-text editor (see
 // resources/views/admin/document-requests.blade.php, document-editor-toolbar.blade.php,
 // document-editor-background-panel.blade.php). Plain DOM helpers rather than
@@ -341,7 +343,7 @@ function writeOffsetTransform(el, x, y) {
 // bounds are identical regardless of the zoom level they were computed at.
 export function computeOffsetBounds(el, containerEl, zoomFactor) {
     if (!el || !containerEl) return { min: VERTICAL_OFFSET_MIN, max: VERTICAL_OFFSET_MAX };
-    const factor = zoomFactor || 1;
+    const factor = (zoomFactor || 1) * uiZoom(); // the editor's zoom times the page's (app.css --ui-zoom)
     const currentOffset = readVerticalOffset(el);
     const elRect = el.getBoundingClientRect();
     const containerRect = containerEl.getBoundingClientRect();
@@ -377,7 +379,7 @@ export function computeOffsetBounds(el, containerEl, zoomFactor) {
 // pushed toward.
 export function computeHorizontalBounds(el, containerEl, zoomFactor) {
     if (!el || !containerEl) return { min: HORIZONTAL_OFFSET_MIN, max: HORIZONTAL_OFFSET_MAX };
-    const factor = zoomFactor || 1;
+    const factor = (zoomFactor || 1) * uiZoom(); // the editor's zoom times the page's (app.css --ui-zoom)
     const currentOffset = readHorizontalOffset(el);
     const elRect = el.getBoundingClientRect();
     const containerRect = containerEl.getBoundingClientRect();
@@ -449,8 +451,8 @@ export function updateSectionDrag(pointerEvent) {
     if (!activeDrag) return null;
     const deltaXScreen = pointerEvent.clientX - activeDrag.startClientX;
     const deltaYScreen = pointerEvent.clientY - activeDrag.startClientY;
-    const nextX = clamp(Math.round(activeDrag.startOffsetX + deltaXScreen / activeDrag.zoomFactor), activeDrag.boundsX.min, activeDrag.boundsX.max);
-    const nextY = clamp(Math.round(activeDrag.startOffsetY + deltaYScreen / activeDrag.zoomFactor), activeDrag.boundsY.min, activeDrag.boundsY.max);
+    const nextX = clamp(Math.round(activeDrag.startOffsetX + deltaXScreen / (activeDrag.zoomFactor * uiZoom())), activeDrag.boundsX.min, activeDrag.boundsX.max);
+    const nextY = clamp(Math.round(activeDrag.startOffsetY + deltaYScreen / (activeDrag.zoomFactor * uiZoom())), activeDrag.boundsY.min, activeDrag.boundsY.max);
     writeOffsetTransform(activeDrag.el, nextX, nextY);
     return { x: nextX, y: nextY };
 }

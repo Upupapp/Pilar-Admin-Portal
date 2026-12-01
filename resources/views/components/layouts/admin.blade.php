@@ -17,7 +17,7 @@
          background curves behind everything (redesign 2026-12). <main> reaches
          back over the shell's padding so the cards' shadows have a gutter
          inside the scroll area instead of being cut at its edges. --}}
-    <div class="relative isolate flex h-screen overflow-hidden canvas-washed gap-5 p-4 lg:p-5" x-data="{ collapsed: false, mobileOpen: false }">
+    <div class="relative isolate flex h-[calc(100vh/var(--ui-zoom))] overflow-hidden canvas-washed gap-5 p-4 lg:p-5" x-data="{ collapsed: false, mobileOpen: false }">
         <x-ui.canvas-sheets />
         <x-admin.sidebar :active="$active" />
         <x-admin.my-profile />

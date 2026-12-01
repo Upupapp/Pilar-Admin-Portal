@@ -69,7 +69,7 @@
     <template x-teleport="body">
         <div x-show="open" x-cloak data-modal-layer style="position: fixed; inset: 0; z-index: 95;" @keydown.escape.window="close()">
             <div class="absolute inset-0 bg-navy-950/60 backdrop-blur-sm" @click="close()"></div>
-            <div class="relative mx-auto mt-[8vh] w-[min(34rem,calc(100%-2rem))] max-h-[84vh] overflow-y-auto rounded-2xl bg-white shadow-float"
+            <div class="relative mx-auto mt-[calc(8vh/var(--ui-zoom))] w-[min(34rem,calc(100%-2rem))] max-h-[calc(84vh/var(--ui-zoom))] overflow-y-auto rounded-2xl bg-white shadow-float"
                  role="dialog" aria-modal="true" aria-labelledby="my-profile-title">
                 <div class="flex items-start justify-between gap-3 px-6 pt-5 pb-4 border-b border-brand-600/10">
                     <div>

@@ -267,7 +267,7 @@
     <div x-transition:enter="transition duration-[200ms] ease-emphasized"
         x-transition:enter-start="opacity-0 scale-95"
         x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl max-h-[90vh] overflow-y-auto">
+        class="bg-white rounded-[28px] shadow-float w-full max-w-xl max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto">
 
         <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-brand-600/10">
             <div class="flex items-center gap-3">

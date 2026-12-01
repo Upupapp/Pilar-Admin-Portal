@@ -169,7 +169,7 @@
         {{-- ════════════════════════════════════════════════════════
              FORM BODY
         ════════════════════════════════════════════════════════ --}}
-        <div class="px-6 py-6 overflow-y-auto max-h-[55vh] bg-slate-50/30">
+        <div class="px-6 py-6 overflow-y-auto max-h-[calc(55vh/var(--ui-zoom))] bg-slate-50/30">
 
             {{-- ── STEP 1: Personal Information ── --}}
             <div x-show="addIndividualStep === 1" class="space-y-5">

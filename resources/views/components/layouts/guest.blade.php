@@ -20,7 +20,7 @@
          photo on the left and a light panel on the right with the form, the
          seal's flag stripe and the layered background curves. --}}
     <x-ui.splash />
-    <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
+    <div class="{{ $fullscreen ? 'h-[calc(100vh/var(--ui-zoom))] overflow-hidden' : 'min-h-[calc(100vh/var(--ui-zoom))]' }} flex">
         <div class="hidden lg:flex flex-1 relative overflow-hidden">
             <img
                 src="{{ asset('images/pilar/' . $image) }}"
@@ -44,7 +44,7 @@
             </div>
         </div>
 
-        <div class="signin relative isolate w-full lg:w-[min(560px,42vw)] lg:min-w-[440px] shrink-0 flex flex-col justify-between gap-8 px-6 py-10 sm:px-14 bg-[#f5f8fc] {{ $fullscreen ? 'h-full overflow-y-auto scrollbar-thin' : '' }}">
+        <div class="signin relative isolate w-full lg:w-[min(560px,calc(42vw/var(--ui-zoom)))] lg:min-w-[440px] shrink-0 flex flex-col justify-between gap-8 px-6 py-10 sm:px-14 bg-[#f5f8fc] {{ $fullscreen ? 'h-full overflow-y-auto scrollbar-thin' : '' }}">
             <x-ui.canvas-sheets variant="panel" />
             <div class="absolute inset-x-0 top-0 h-1 seal-stripe" aria-hidden="true"></div>
 
@@ -64,7 +64,7 @@
         </div>
     </div>
     @else
-    <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex" x-data="{ time: '' }" x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000)">
+    <div class="{{ $fullscreen ? 'h-[calc(100vh/var(--ui-zoom))] overflow-hidden' : 'min-h-[calc(100vh/var(--ui-zoom))]' }} flex" x-data="{ time: '' }" x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000)">
         <div class="hidden lg:flex lg:w-[46%] relative overflow-hidden shrink-0">
             <img
                 src="{{ asset('images/pilar/' . $image) }}"

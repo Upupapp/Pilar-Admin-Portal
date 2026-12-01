@@ -175,7 +175,7 @@
             </div>
         </div>
 
-        <div id="occ-wizard-body" class="flex-1 min-h-0 sm:min-h-[min(34rem,62vh)] overflow-y-auto scrollbar-thin px-4 py-4 sm:px-5 space-y-3">
+        <div id="occ-wizard-body" class="flex-1 min-h-0 sm:min-h-[min(34rem,calc(62vh/var(--ui-zoom)))] overflow-y-auto scrollbar-thin px-4 py-4 sm:px-5 space-y-3">
             <p x-show="editing && editing.state === 'paused'" x-cloak class="rounded-2xl bg-amber-50 border border-amber-100 px-3.5 py-2 text-xs text-amber-900">This occasion is paused. Your changes apply when it is resumed.</p>
             <div>
                 <h4 id="occ-step-title" tabindex="-1" class="text-sm font-bold text-ink outline-none" x-text="stepInfo.label">Details</h4>

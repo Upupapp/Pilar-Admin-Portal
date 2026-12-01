@@ -94,7 +94,7 @@
         </div>
 
         {{-- ── MODAL BODY ──────────────────────────────────────────────────── --}}
-        <div class="p-6 space-y-6 overflow-y-auto max-h-[65vh]"
+        <div class="p-6 space-y-6 overflow-y-auto max-h-[calc(65vh/var(--ui-zoom))]"
              x-init="$watch('showMerge', v => { if (v) { reset(); loadRecords(); } })"
         >
 

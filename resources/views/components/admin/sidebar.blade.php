@@ -27,7 +27,7 @@
 @endphp
 <aside
     x-init="$store.queueCounts.load('admin', @js($needsAction))"
-    class="fixed lg:static inset-y-0 left-0 z-50 flex flex-col sidebar-glass lg:rounded-[28px] lg:my-0 lg:h-[calc(100vh-2.5rem)] text-ink shrink-0 w-64 px-3.5 py-3.5 transition-transform duration-[260ms] ease-standard -translate-x-full lg:translate-x-0"
+    class="fixed lg:static inset-y-0 left-0 z-50 flex flex-col sidebar-glass lg:rounded-[28px] lg:my-0 lg:h-[calc(100vh/var(--ui-zoom)-2.5rem)] text-ink shrink-0 w-64 px-3.5 py-3.5 transition-transform duration-[260ms] ease-standard -translate-x-full lg:translate-x-0"
     :class="[collapsed ? 'lg:w-[76px]' : 'lg:w-64', mobileOpen ? 'translate-x-0' : '-translate-x-full']"
 >
     <div class="flex items-center gap-3 px-0.5 pb-2 shrink-0">

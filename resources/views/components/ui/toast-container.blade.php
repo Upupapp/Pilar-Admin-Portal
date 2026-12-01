@@ -3,7 +3,7 @@
 <div
     x-data="toast"
     x-on:toast.window="push($event.detail.message, $event.detail.variant)"
-    class="fixed top-5 right-5 z-[100] flex flex-col gap-2 w-[22rem] max-w-[calc(100vw-2.5rem)]"
+    class="fixed top-5 right-5 z-[100] flex flex-col gap-2 w-[22rem] max-w-[calc(100vw/var(--ui-zoom)-2.5rem)]"
     role="status"
     aria-live="polite"
 >

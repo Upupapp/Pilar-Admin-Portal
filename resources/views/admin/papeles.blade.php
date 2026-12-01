@@ -371,7 +371,7 @@
         {{-- ═══════════════ Level 3: Citizen document profile (modal — leaf action) ═══════════════ --}}
         <x-ui.modal maxWidth="3xl" :bare="true">
             <template x-if="selectedCitizen">
-                <div class="flex flex-col min-h-0" style="max-height: 88vh;">
+                <div class="flex flex-col min-h-0" style="max-height: calc(88vh / var(--ui-zoom));">
                     <div class="relative shrink-0 photo-hero text-white px-6 py-5 rounded-t-2xl overflow-hidden">
                         <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
                         <button aria-label="Close" @click="open = false" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-20"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -459,7 +459,7 @@
             <template x-if="previewDoc">
                 <div
                     x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                    class="bg-white rounded-2xl shadow-float w-full max-w-2xl max-h-[92vh] overflow-y-auto"
+                    class="bg-white rounded-2xl shadow-float w-full max-w-2xl max-h-[calc(92vh/var(--ui-zoom))] overflow-y-auto"
                 >
                     <div class="flex items-center justify-between px-5 py-4 border-b border-brand-600/10">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -474,7 +474,7 @@
                             <button type="button" @click="openView(previewDoc, 'front')" :aria-pressed="viewSide === 'front'" class="px-3 py-1.5 rounded-lg transition-colors" :class="viewSide === 'front' ? 'bg-white text-ink shadow-card' : 'text-ink-muted hover:text-ink'">Front</button>
                             <button type="button" @click="openView(previewDoc, 'back')" :aria-pressed="viewSide === 'back'" class="px-3 py-1.5 rounded-lg transition-colors" :class="viewSide === 'back' ? 'bg-white text-ink shadow-card' : 'text-ink-muted hover:text-ink'">Back</button>
                         </div>
-                        <div x-data="pdfPreview" x-effect="show(viewingImage || viewingPdf ? viewing.url : null, (viewing?.mime || '') + ' ' + (viewing?.name || ''))" x-show="viewingImage || viewingPdf" x-cloak class="max-h-[60vh] overflow-y-auto rounded-xl border border-slate-200 bg-slate-100 p-2">
+                        <div x-data="pdfPreview" x-effect="show(viewingImage || viewingPdf ? viewing.url : null, (viewing?.mime || '') + ' ' + (viewing?.name || ''))" x-show="viewingImage || viewingPdf" x-cloak class="max-h-[calc(60vh/var(--ui-zoom))] overflow-y-auto rounded-xl border border-slate-200 bg-slate-100 p-2">
                             <p x-show="loading" class="text-xs text-ink-muted text-center py-8">Opening the document…</p>
                             <p x-show="failed" x-cloak class="text-xs text-rose-600 text-center py-8">This file could not be shown here. Use Download.</p>
                             <img x-show="image" x-cloak :src="image" :alt="previewDoc.type" class="block w-full h-auto rounded-lg bg-white">

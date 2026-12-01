@@ -172,7 +172,7 @@
                                             @keydown.arrow-down.prevent="const items = [...$el.querySelectorAll('[role=menuitem]')].filter(i => i.offsetParent); items[(items.indexOf(document.activeElement) + 1) % items.length]?.focus()"
                                             @keydown.arrow-up.prevent="const items = [...$el.querySelectorAll('[role=menuitem]')].filter(i => i.offsetParent); items[(items.indexOf(document.activeElement) - 1 + items.length) % items.length]?.focus()"
                                             class="fixed z-50 min-w-[11rem] rounded-2xl bg-white border border-slate-200 shadow-float p-1 text-left"
-                                            :style="menu ? 'top:' + menu.top + 'px; right:' + menu.right + 'px' : ''">
+                                            :style="menu ? 'top:' + menu.top / uiZoom() + 'px; right:' + menu.right / uiZoom() + 'px' : ''">
                                             <button type="button" role="menuitem" x-show="can('sakuna_evacuees','transfer')"
                                                 @click="menu = null; selectedEvacuee = ev; transferToCenter = ''; showTransferForm = true; $nextTick(() => window.renderIcons?.())"
                                                 class="w-full flex items-center gap-2 px-3 py-2 text-sm text-ink-body rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">
@@ -448,7 +448,7 @@
             <button aria-label="Close window" @click="showEvacueeReg = false" class="sk-mclose"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div class="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+        <div class="p-6 space-y-4 max-h-[calc(65vh/var(--ui-zoom))] overflow-y-auto">
             <div class="rounded-2xl border border-brand-600/10 p-3 space-y-2" data-registry-search>
                 <label class="text-xs font-semibold text-ink-body flex items-center gap-1.5" for="checkin-registry"><i data-lucide="search" class="w-3.5 h-3.5 text-brand-600"></i> Find the family in the resident registry <span class="font-normal text-ink-muted">(optional)</span></label>
                 <div x-show="!registryPicked">

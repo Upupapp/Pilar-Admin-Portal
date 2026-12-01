@@ -12,6 +12,11 @@
  * size > 1, disabled selects, and anything marked data-native.
  */
 
+/** The page's CSS zoom (app.css --ui-zoom): rects are in zoomed pixels, styles in CSS pixels. */
+export function uiZoom() {
+    return parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+}
+
 let current = null;
 let seq = 0;
 let typed = '';
@@ -58,14 +63,20 @@ function addOption(panel, items, option) {
 }
 
 function position(select, panel) {
-    const r = select.getBoundingClientRect();
+    // Everything in CSS pixels: the rect and the window are zoomed, the
+    // panel's own sizes and its style are not.
+    const z = uiZoom();
+    const b = select.getBoundingClientRect();
+    const r = { top: b.top / z, bottom: b.bottom / z, left: b.left / z, width: b.width / z };
+    const vw = window.innerWidth / z;
+    const vh = window.innerHeight / z;
     const gap = 6;
     const margin = 8;
     const width = Math.max(r.width, 180);
     panel.style.minWidth = `${width}px`;
-    panel.style.maxWidth = `${Math.max(width, Math.min(360, window.innerWidth - margin * 2))}px`;
+    panel.style.maxWidth = `${Math.max(width, Math.min(360, vw - margin * 2))}px`;
 
-    const below = window.innerHeight - r.bottom - gap - margin;
+    const below = vh - r.bottom - gap - margin;
     const above = r.top - gap - margin;
     const wanted = Math.min(panel.scrollHeight, 440);
     const up = below < wanted && above > below;
@@ -73,12 +84,12 @@ function position(select, panel) {
     panel.style.maxHeight = `${Math.max(120, Math.min(440, up ? above : below))}px`;
     if (up) {
         panel.style.top = '';
-        panel.style.bottom = `${window.innerHeight - r.top + gap}px`;
+        panel.style.bottom = `${vh - r.top + gap}px`;
     } else {
         panel.style.bottom = '';
         panel.style.top = `${r.bottom + gap}px`;
     }
-    const left = Math.min(r.left, window.innerWidth - panel.offsetWidth - margin);
+    const left = Math.min(r.left, vw - panel.offsetWidth - margin);
     panel.style.left = `${Math.max(margin, left)}px`;
 }
 

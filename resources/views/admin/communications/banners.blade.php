@@ -105,7 +105,7 @@
             <h3 class="text-base font-extrabold text-ink" x-text="mode === 'add' ? 'New banner' : 'Edit banner'"></h3>
             <button aria-label="Close" type="button" @click="requestClose()" class="w-9 h-9 -mr-1.5 rounded-xl grid place-items-center text-ink-muted hover:text-ink hover:bg-brand-50 transition-all shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-        <div class="px-5 py-4 max-h-[72vh] overflow-y-auto scrollbar-thin">
+        <div class="px-5 py-4 max-h-[calc(72vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin">
         <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-start">
             <div class="space-y-4 min-w-0">
                 <div>

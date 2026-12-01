@@ -56,7 +56,7 @@
 }" x-init="$watch('open', v => { if (!v) addFamilyStep = 1; })">
 <x-ui.modal maxWidth="xl" :fullscreen="true">
 
-    <div class="flex flex-col h-full max-h-[85vh]">
+    <div class="flex flex-col h-full max-h-[calc(85vh/var(--ui-zoom))]">
 
         {{-- ── Modal Header ── --}}
         <div class="flex-shrink-0 px-6 pt-6 pb-4 border-b border-slate-200">

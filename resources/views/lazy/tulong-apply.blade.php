@@ -103,7 +103,7 @@
             <input type="search" x-model="apSearch" aria-label="Search Tulong types" placeholder="Search Tulong types" class="{{ $apUi['input'] }} pl-9">
         </div>
         <p x-show="!apGroups().length" class="text-xs text-ink-muted">No Tulong type matches, or you may not file any.</p>
-        <div class="space-y-4 max-h-[48vh] overflow-y-auto pr-1">
+        <div class="space-y-4 max-h-[calc(48vh/var(--ui-zoom))] overflow-y-auto pr-1">
             <template x-for="g in apGroups()" :key="g.category">
                 <fieldset>
                     <legend class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5" x-text="g.category"></legend>

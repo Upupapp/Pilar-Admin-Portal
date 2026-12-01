@@ -251,7 +251,7 @@
                 <h3 class="text-sm font-semibold text-ink" x-text="contentTab === 'privacy' ? 'Preview — Privacy Policy' : 'Preview — Terms &amp; Conditions'"></h3>
                 <button aria-label="Close" @click="previewOpen = false" class="text-ink-muted hover:text-slate-600 transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <div class="p-5 max-h-[65vh] overflow-y-auto scrollbar-thin">
+            <div class="p-5 max-h-[calc(65vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin">
                 <h2 class="text-base font-bold text-ink" x-text="doc.title"></h2>
                 <p class="text-xs text-ink-muted mt-0.5 mb-4" x-text="'Effective ' + doc.effective_date"></p>
                 <p class="text-sm text-slate-600 leading-relaxed pb-4 border-b border-brand-600/10" x-text="doc.intro"></p>
