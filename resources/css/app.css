@@ -385,9 +385,14 @@
     /* The greeting banner (design handoff README "Greeting banner"): a deep blue
        sweep with a top sheen, a blue glow at the top and the seal's yellow glow
        at the bottom right. Its children sit above the two glows. */
-    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 32px; color: #fff; border: 1px solid rgb(255 255 255 / .18); background: radial-gradient(260px 260px at 50% -12%, rgb(86 135 255 / .28), transparent 70%), linear-gradient(118deg, #001b44 0%, #13509d 52%, #2a82e0 100%); box-shadow: 0 10px 28px rgb(24 54 168 / .22); }
+    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 32px; color: #fff; border: 1px solid rgb(255 255 255 / .18); background-color: var(--color-navy-900); background-image: var(--photo-hero-layers); background-size: cover; background-position: center 58%; background-blend-mode: normal, color, normal; box-shadow: 0 10px 28px rgb(24 54 168 / .22); }
     .hero-banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: none; pointer-events: none; }
-    .hero-banner::after { content: ''; position: absolute; right: -90px; bottom: -170px; width: 360px; height: 360px; z-index: -1; border-radius: 9999px; background: radial-gradient(circle, rgb(255 225 26 / .3), transparent 68%); pointer-events: none; }
+    .hero-banner::after { content: ''; position: absolute; right: -90px; bottom: -170px; width: 360px; height: 360px; z-index: -1; border-radius: 9999px; background: radial-gradient(circle, rgb(249 178 51 / .16), transparent 68%); pointer-events: none; }
+    /* Pilar town photo (the church and Mayon), toned to the seal blues:
+       a navy fade from the left keeps white text readable, a "color" layer
+       turns the sunset blue while keeping the photo's detail. Used by the
+       dashboard banner and the dark headers of windows and panels. */
+    .photo-hero { position: relative; overflow: hidden; color: #fff; background-color: var(--color-navy-900); background-image: var(--photo-hero-layers); background-size: cover; background-position: center 58%; background-blend-mode: normal, color, normal; }
     /* No blur support, or the person prefers less transparency: solid. */
     @supports not (backdrop-filter: blur(1px)) {
         .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton { background: #f3f6fc; }
@@ -1970,4 +1975,11 @@ body.dp-printing .doc-paper.faced-sheet {
         var(--color-seal-sky) 0 18%, var(--color-seal-sea) 18% 40%,
         var(--color-seal-green) 40% 62%, var(--color-seal-gold) 62% 82%,
         var(--color-seal-red) 82% 100%);
+}
+
+:root {
+    --photo-hero-layers:
+        linear-gradient(100deg, rgb(0 18 46 / .92) 0%, rgb(0 27 68 / .80) 34%, rgb(0 41 103 / .48) 68%, rgb(23 102 196 / .22) 100%),
+        linear-gradient(rgb(23 102 196), rgb(0 41 103)),
+        url('/images/pilar/pilar-town-mayon.jpg');
 }

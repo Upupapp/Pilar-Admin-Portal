@@ -303,13 +303,13 @@
                 <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Citizen Documents
             </button>
 
-            <div class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 text-white px-6 py-5 rounded-2xl overflow-hidden mb-4">
+            <div class="relative photo-hero text-white px-6 py-5 rounded-2xl overflow-hidden mb-4">
                 <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
                 <div class="flex items-center gap-4 relative z-10">
                     <span class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center shrink-0"><i data-lucide="folder-open" class="w-7 h-7"></i></span>
                     <div class="min-w-0">
                         <h2 class="text-xl font-bold leading-tight truncate" x-text="'Brgy. ' + selectedBarangay"></h2>
-                        <p class="text-sm text-white/60 mt-0.5" x-text="filteredCitizens.length + ' citizens · ' + documents.filter(d => d.citizen_barangay === selectedBarangay).length + ' documents'"></p>
+                        <p class="text-sm text-white/75 mt-0.5" x-text="((n, m) => n + (n === 1 ? ' citizen' : ' citizens') + ' · ' + m + (m === 1 ? ' document' : ' documents'))(filteredCitizens.length, documents.filter(d => d.citizen_barangay === selectedBarangay).length)"></p>
                     </div>
                 </div>
             </div>
@@ -372,7 +372,7 @@
         <x-ui.modal maxWidth="3xl" :bare="true">
             <template x-if="selectedCitizen">
                 <div class="flex flex-col min-h-0" style="max-height: 88vh;">
-                    <div class="relative shrink-0 bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 text-white px-6 py-5 rounded-t-2xl overflow-hidden">
+                    <div class="relative shrink-0 photo-hero text-white px-6 py-5 rounded-t-2xl overflow-hidden">
                         <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
                         <button aria-label="Close" @click="open = false" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-20"><i data-lucide="x" class="w-4 h-4"></i></button>
                         <div class="flex items-center gap-1.5 text-xs text-white/60 mb-3 relative z-10 pr-12">
