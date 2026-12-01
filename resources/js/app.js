@@ -14,6 +14,10 @@ import icons from './lucide-icons';
 import * as DokyuEditor from './dokyu-editor';
 import { registerLazyPartials } from './lazy-partial';
 import { registerNotifications } from './notifications';
+import { installSelectMenus } from './select-menu';
+
+// Every <select>'s option list is the portal's own (resources/js/select-menu.js).
+installSelectMenus();
 
 // x-trap gives modals a real focus trap and, on close, restores focus to the
 // element that opened them. Both are required for a keyboard-only user to get

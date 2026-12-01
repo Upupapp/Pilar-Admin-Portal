@@ -37,5 +37,4 @@
             class="shrink-0 self-center w-9 h-9 rounded-full grid place-items-center hover:bg-brand-100 outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors">
         <span class="w-2.5 h-2.5 rounded-full bg-brand-600" aria-hidden="true"></span>
     </button>
-    <span x-show="!n.unread" class="w-9 shrink-0" aria-hidden="true"></span>
 </div>
