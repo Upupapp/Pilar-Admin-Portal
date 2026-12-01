@@ -196,15 +196,15 @@
                         {{-- Residents already on file by that name (QA sweep 2026-11-18:
                              a typed name always made a second record of the same person). --}}
                         <div x-show="heads.length && !headPicked" x-cloak class="mt-1 rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-48 overflow-y-auto">
-                            <p class="px-3 pt-2 pb-1 text-[10.5px] font-semibold text-ink-muted">Already on file — pick to link them</p>
+                            <p class="px-3 pt-2 pb-1 text-[10px] font-semibold text-ink-muted">Already on file — pick to link them</p>
                             <template x-for="r in heads" :key="r.ref">
                                 <button type="button" @click="pickHead(r)" class="w-full text-left px-3 py-2 hover:bg-blue-50 transition-colors">
                                     <span class="block text-xs font-semibold text-ink truncate" x-text="r.name"></span>
-                                    <span class="block text-[10.5px] text-ink-muted font-mono truncate" x-text="r.ref + (r.age != null ? ' · ' + r.age + ' yrs' : '')"></span>
+                                    <span class="block text-[10px] text-ink-muted font-mono truncate" x-text="r.ref + (r.age != null ? ' · ' + r.age + ' yrs' : '')"></span>
                                 </button>
                             </template>
                         </div>
-                        <p class="text-[10.5px] mt-1" :class="headPicked ? 'text-emerald-700' : 'text-ink-muted'"
+                        <p class="text-[10px] mt-1" :class="headPicked ? 'text-emerald-700' : 'text-ink-muted'"
                            x-text="headPicked ? ('Linked to ' + head.ref + ', already a resident on file.') : 'Pick them from the list if they are already a resident on file; a name not picked is added as a new resident.'"></p>
                     </div>
                     <div>
@@ -254,7 +254,7 @@
 
                 {{-- Summary preview --}}
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                    <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-2.5">Summary</h4>
+                    <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-2.5">Summary</h4>
                     <dl class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                         <div><dt class="text-ink-muted">Surname</dt><dd class="font-semibold text-ink truncate" x-text="form.surname || '—'"></dd></div>
                         <div><dt class="text-ink-muted">Type</dt><dd class="font-semibold text-ink" x-text="form.family_type"></dd></div>

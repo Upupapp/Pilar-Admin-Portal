@@ -158,7 +158,7 @@
             <div class="px-6 py-4 space-y-4">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5">Person</p>
-                    <dl class="grid gap-3 sm:grid-cols-2 text-[12.5px]">
+                    <dl class="grid gap-3 sm:grid-cols-2 text-[12px]">
                         <div><dt class="sk-ssub">Lives in</dt><dd x-text="open ? (open.lives.label || livesLine(open)) : ''"></dd></div>
                         <div><dt class="sk-ssub">Registry record</dt><dd x-text="open?.registry_ref || 'Not in the registry'"></dd></div>
                         <div><dt class="sk-ssub">Sex and age</dt><dd x-text="open ? ageSex(open) : ''"></dd></div>
@@ -169,7 +169,7 @@
 
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5">What happened</p>
-                    <dl class="grid gap-3 sm:grid-cols-2 text-[12.5px]">
+                    <dl class="grid gap-3 sm:grid-cols-2 text-[12px]">
                         <div><dt class="sk-ssub">Where</dt><dd x-text="open ? placeLine(open, true) : ''"></dd></div>
                         <div><dt class="sk-ssub">When</dt><dd x-text="open ? when(whenOf(open)) : ''"></dd></div>
                         <div><dt class="sk-ssub">Cause</dt><dd x-text="open?.cause || '—'"></dd></div>
@@ -278,8 +278,8 @@
                         <template x-for="k in kindChoices" :key="k[0]">
                             <button type="button" @click="form.kind = k[0]" :aria-pressed="form.kind === k[0]"
                                     class="flex flex-col justify-start text-left rounded-2xl border px-3 py-2 transition-colors" :class="form.kind === k[0] ? 'border-brand-600 bg-brand-50' : 'border-[#E3E8F1] bg-white hover:bg-slate-50'">
-                                <span class="block text-[13px] font-semibold text-ink" x-text="k[1]"></span>
-                                <span class="block text-[11.5px] text-ink-muted" x-text="k[2]"></span>
+                                <span class="block text-[12.5px] font-semibold text-ink" x-text="k[1]"></span>
+                                <span class="block text-[11px] text-ink-muted" x-text="k[2]"></span>
                             </button>
                         </template>
                     </div>
@@ -333,7 +333,7 @@
                             <input type="text" x-model="form.home_province" maxlength="120" placeholder="e.g. Sorsogon" class="sk-sel w-full">
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1 sm:col-span-2" x-show="form.kind === 'unidentified' || form.kind === 'missing'">Identifying description (internal, not for publication)
-                            <textarea x-model="form.description" rows="2" maxlength="2000" placeholder="Clothing, marks, height…" class="w-full text-[12.5px] border border-[#E3E8F1] rounded-lg px-2 py-1.5"></textarea>
+                            <textarea x-model="form.description" rows="2" maxlength="2000" placeholder="Clothing, marks, height…" class="w-full text-[12px] border border-[#E3E8F1] rounded-lg px-2 py-1.5"></textarea>
                         </label>
                     </div>
                 </fieldset>

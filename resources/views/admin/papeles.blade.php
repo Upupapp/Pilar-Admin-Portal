@@ -253,7 +253,7 @@
                            placeholder="Find a resident in any barangay: name or account number..." class="w-full pl-9 pr-3 py-2 text-xs rounded-2xl focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                 </div>
                 <div x-show="globalSearch.trim().length >= 2" x-cloak class="mt-2.5">
-                    <p class="text-[11px] text-ink-muted mb-1.5" x-text="globalResults.length ? (globalResults.length === 20 ? 'The first 20 residents found. Type more to narrow it.' : globalResults.length + ' resident' + (globalResults.length === 1 ? '' : 's') + ' found') : 'No resident with documents matches this, in the barangays in your scope.'"></p>
+                    <p class="text-[10.5px] text-ink-muted mb-1.5" x-text="globalResults.length ? (globalResults.length === 20 ? 'The first 20 residents found. Type more to narrow it.' : globalResults.length + ' resident' + (globalResults.length === 1 ? '' : 's') + ' found') : 'No resident with documents matches this, in the barangays in your scope.'"></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                         <template x-for="c in globalResults" :key="c.id">
                             <button
@@ -265,7 +265,7 @@
                                     <p class="text-sm font-medium text-slate-700 truncate" x-text="c.name"></p>
                                     <p class="text-xs text-ink-muted truncate"><span class="font-mono" x-text="c.id"></span> · <span x-text="'Brgy. ' + c.barangay"></span></p>
                                 </div>
-                                <span class="text-[11px] font-semibold text-ink-muted shrink-0" x-text="c.docs + ' doc' + (c.docs === 1 ? '' : 's')"></span>
+                                <span class="text-[10.5px] font-semibold text-ink-muted shrink-0" x-text="c.docs + ' doc' + (c.docs === 1 ? '' : 's')"></span>
                             </button>
                         </template>
                     </div>
@@ -357,7 +357,7 @@
                             <p class="text-sm font-medium text-slate-700 truncate" x-text="c.name"></p>
                             <p class="text-xs text-ink-muted font-mono" x-text="c.id"></p>
                         </div>
-                        <span class="text-[11px] font-semibold text-ink-muted shrink-0" x-text="citizenDocs(c.id).length + ' docs'"></span>
+                        <span class="text-[10.5px] font-semibold text-ink-muted shrink-0" x-text="citizenDocs(c.id).length + ' docs'"></span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-ink-faint shrink-0"></i>
                     </button>
                 </template>
@@ -399,7 +399,7 @@
 
                     <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin p-6 bg-slate-50/50 space-y-4">
                         <div class="surface-glass rounded-[26px] p-4">
-                            <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Citizen Information</h4>
+                            <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Citizen Information</h4>
                             <dl class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-3">
                                 <div><dt class="text-xs text-ink-muted">Full Name</dt><dd class="text-sm font-semibold text-ink" x-text="selectedCitizen.name"></dd></div>
                                 <div><dt class="text-xs text-ink-muted">Account No.</dt><dd class="text-sm font-mono font-semibold text-ink" x-text="selectedCitizen.id"></dd></div>
@@ -410,7 +410,7 @@
                         </div>
 
                         <div class="surface-glass rounded-[26px] overflow-hidden">
-                            <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] p-4 pb-0">Stored Documents</h4>
+                            <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] p-4 pb-0">Stored Documents</h4>
                             <ul class="divide-y divide-brand-600/[.08] mt-3">
                                 <template x-for="doc in selectedCitizenDocs" :key="doc.id">
                                     <li class="flex items-center gap-3 px-4 py-3">
@@ -483,9 +483,9 @@
                         <div x-show="!viewingImage && !viewingPdf" class="rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 flex flex-col items-center justify-center py-14">
                             <span class="w-14 h-14 rounded-2xl bg-white text-ink-muted flex items-center justify-center mb-3 shadow-card"><i :data-lucide="fileIcons[previewDoc.file_type] || 'file'" class="w-6 h-6"></i></span>
                             <p class="text-xs text-ink-muted" x-text="previewDoc.name"></p>
-                            <p class="text-[11px] text-ink-muted mt-1" x-show="previewDoc.has_file && !viewing && !viewFailed">Opening…</p>
-                            <p class="text-[11px] text-ink-muted mt-1" x-show="previewDoc.has_file && (viewFailed || viewing)">This file cannot be shown here. Use Download.</p>
-                            <p class="text-[11px] text-rose-400 mt-1" x-show="!previewDoc.has_file">No file was uploaded for this document.</p>
+                            <p class="text-[10.5px] text-ink-muted mt-1" x-show="previewDoc.has_file && !viewing && !viewFailed">Opening…</p>
+                            <p class="text-[10.5px] text-ink-muted mt-1" x-show="previewDoc.has_file && (viewFailed || viewing)">This file cannot be shown here. Use Download.</p>
+                            <p class="text-[10.5px] text-rose-400 mt-1" x-show="!previewDoc.has_file">No file was uploaded for this document.</p>
                         </div>
                         <dl class="grid grid-cols-2 gap-x-6 gap-y-2.5">
                             <div class="min-w-0"><dt class="text-xs text-ink-muted">Citizen</dt><dd class="text-sm font-semibold text-ink break-words" x-text="selectedCitizen?.name"></dd></div>

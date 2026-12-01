@@ -74,8 +74,8 @@
                                 <div class="min-w-0">
                                     <p class="text-sm font-semibold text-ink" :id="'sa-' + s.step" x-text="s.label"></p>
                                     <p class="text-xs text-ink-muted mt-0.5" x-text="s.description"></p>
-                                    <p x-show="!s.available" class="text-[11px] text-amber-700 mt-1">Your own role does not hold this step, so Staff cannot be given it.</p>
-                                    <p x-show="s.updated_by" class="text-[11px] text-ink-faint mt-1" x-text="'Last changed by ' + s.updated_by + (s.updated_at ? ', ' + when(s.updated_at) : '')"></p>
+                                    <p x-show="!s.available" class="text-[10.5px] text-amber-700 mt-1">Your own role does not hold this step, so Staff cannot be given it.</p>
+                                    <p x-show="s.updated_by" class="text-[10.5px] text-ink-faint mt-1" x-text="'Last changed by ' + s.updated_by + (s.updated_at ? ', ' + when(s.updated_at) : '')"></p>
                                 </div>
                                 <button type="button" role="switch" :aria-labelledby="'sa-' + s.step" :aria-checked="s.enabled ? 'true' : 'false'"
                                         :disabled="saving === s.step || (!s.enabled && !s.available)" @click="toggle(s)"

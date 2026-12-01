@@ -6,7 +6,7 @@
      POST /admin/announcements/{id}/facebook posts now or again (approvers).
      $post: the Alpine expression of the post (a, selected). --}}
 <template x-for="fc in [fbChip({{ $post }})].filter(Boolean)" :key="fc.kind">
-    <div class="{{ $class ?? '' }} flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]" data-testid="balita-facebook-status">
+    <div class="{{ $class ?? '' }} flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px]" data-testid="balita-facebook-status">
         <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset" :class="fc.tone">
             <x-balita.fb-mark class="w-3.5 h-3.5" /><span x-text="fc.label"></span>
         </span>

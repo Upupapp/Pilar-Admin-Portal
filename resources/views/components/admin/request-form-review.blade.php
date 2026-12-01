@@ -77,7 +77,7 @@
             <template x-for="step in selected.form_steps" :key="step.label">
                 <div class="px-4 pb-3.5">
                     <p class="text-xs font-semibold text-ink mb-0.5" x-text="step.label"></p>
-                    <p class="text-[11px] text-ink-muted mb-2" x-show="step.description" x-text="step.description"></p>
+                    <p class="text-[10.5px] text-ink-muted mb-2" x-show="step.description" x-text="step.description"></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <template x-for="field in step.fields" :key="field.key">
                             <div class="flex items-start gap-2.5" :class="field.type === 'textarea' ? 'sm:col-span-2' : ''">

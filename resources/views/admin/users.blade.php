@@ -39,7 +39,7 @@
         'input' => 'w-full rounded-2xl border-0 surface-pressed py-2.5 px-4 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard disabled:opacity-60 disabled:cursor-not-allowed',
         'search' => 'w-full rounded-2xl border-0 surface-pressed-sm py-2 pl-9 pr-3 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard',
         'select' => 'text-xs rounded-2xl py-2 pl-3 pr-8 border-0 surface-pressed-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none',
-        'th' => 'px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted',
+        'th' => 'px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted',
         'note' => 'flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600',
         'warn' => 'flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800',
         'error' => 'text-xs text-rose-600 mt-1',
@@ -238,7 +238,7 @@
                     <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input aria-label="Search personnel" type="text" x-model="search" placeholder="Search personnel..." class="w-full pl-9 pr-3 py-2 text-xs rounded-2xl focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                 </div>
-                <p class="text-[11px] text-ink-muted shrink-0" x-text="filteredUsers.length + ' of ' + users.length + ' personnel'"></p>
+                <p class="text-[10.5px] text-ink-muted shrink-0" x-text="filteredUsers.length + ' of ' + users.length + ' personnel'"></p>
                 <div class="w-px h-6 bg-slate-200 hidden sm:block"></div>
                 <x-ui.button @click="open = true" icon="user-plus" size="sm" class="shrink-0">Add personnel</x-ui.button>
             </div>
@@ -250,13 +250,13 @@
             <x-ui.table>
                 <thead>
                     <tr class="bg-well/70">
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Personnel</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Employee ID</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Personnel</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Employee ID</th>
                         {{-- Role and Department share one two-line cell, so the Actions column fits at 1366 (design critique 2026-11-04). --}}
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Role / Department</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Access Scope</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Actions</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Role / Department</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Access Scope</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-600/[.08]">
@@ -273,7 +273,7 @@
                             </td>
                             <td class="px-4 py-3 hidden md:table-cell">
                                 <span
-                                    class="inline-flex items-center gap-1.5 text-[11px] font-medium rounded-full px-2.5 py-1 whitespace-nowrap border"
+                                    class="inline-flex items-center gap-1.5 text-[10.5px] font-medium rounded-full px-2.5 py-1 whitespace-nowrap border"
                                     :class="u.scope === 'Municipal' ? 'text-brand-700 bg-brand-50 border-brand-100' : 'text-purple-700 bg-purple-50 border-purple-100'"
                                 >
                                     <i :data-lucide="u.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-3 h-3"></i>
@@ -472,13 +472,13 @@
                                 <div class="flex items-center gap-2 flex-1">
                                     <div class="flex items-center gap-2 flex-1">
                                         <span
-                                            class="w-6 h-6 rounded-full flex items-center justify-center text-[10.5px] font-semibold shrink-0 transition-colors duration-[160ms] ease-standard"
+                                            class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0 transition-colors duration-[160ms] ease-standard"
                                             :class="step > i + 1 ? 'bg-emerald-500 text-white' : (step === i + 1 ? 'clay-blue' : 'bg-slate-100 text-ink-muted')"
                                         >
                                             <i data-lucide="check" class="w-3 h-3" x-show="step > i + 1"></i>
                                             <span x-show="step <= i + 1" x-text="i + 1"></span>
                                         </span>
-                                        <span class="text-[11px] font-medium hidden sm:inline" :class="step === i + 1 ? 'text-ink' : 'text-ink-muted'" x-text="label"></span>
+                                        <span class="text-[10.5px] font-medium hidden sm:inline" :class="step === i + 1 ? 'text-ink' : 'text-ink-muted'" x-text="label"></span>
                                     </div>
                                     <div class="h-px flex-1 bg-slate-100" x-show="i < 3"></div>
                                 </div>
@@ -519,7 +519,7 @@
                                             </span>
                                             <p class="text-xs font-semibold text-ink" x-text="role.name"></p>
                                         </div>
-                                        <p class="text-[11px] text-ink-muted leading-snug line-clamp-2" x-text="role.desc"></p>
+                                        <p class="text-[10.5px] text-ink-muted leading-snug line-clamp-2" x-text="role.desc"></p>
                                     </button>
                                 </template>
                             </div>
@@ -536,7 +536,7 @@
                                 >
                                     <span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-2"><i data-lucide="landmark" class="w-4.5 h-4.5"></i></span>
                                     <p class="text-xs font-semibold text-ink">Municipal</p>
-                                    <p class="text-[11px] text-ink-muted mt-0.5 leading-snug">Municipality-wide access across all 49 barangays.</p>
+                                    <p class="text-[10.5px] text-ink-muted mt-0.5 leading-snug">Municipality-wide access across all 49 barangays.</p>
                                 </button>
                                 <button
                                     type="button" @click="form.scope = 'barangay'"
@@ -545,7 +545,7 @@
                                 >
                                     <span class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center mb-2"><i data-lucide="map-pin" class="w-4.5 h-4.5"></i></span>
                                     <p class="text-xs font-semibold text-ink">Barangay</p>
-                                    <p class="text-[11px] text-ink-muted mt-0.5 leading-snug">Restricted to the data of one specific barangay.</p>
+                                    <p class="text-[10.5px] text-ink-muted mt-0.5 leading-snug">Restricted to the data of one specific barangay.</p>
                                 </button>
                             </div>
 
@@ -557,7 +557,7 @@
                                         <option :value="b" x-text="'Brgy. ' + b"></option>
                                     </template>
                                 </select>
-                                <p class="text-[11px] text-ink-muted mt-1.5">This account will only be able to view and manage data belonging to Brgy. <span x-text="form.barangay" class="font-medium text-slate-600"></span>.</p>
+                                <p class="text-[10.5px] text-ink-muted mt-1.5">This account will only be able to view and manage data belonging to Brgy. <span x-text="form.barangay" class="font-medium text-slate-600"></span>.</p>
                             </div>
                         </div>
 
@@ -581,10 +581,10 @@
                             </div>
 
                             <div>
-                                <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-2">Accessible Modules</p>
+                                <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-2">Accessible Modules</p>
                                 <div class="flex flex-wrap gap-1.5 mb-3.5">
                                     <template x-for="mod in (selectedRole ? accessedModules(selectedRole) : [])" :key="mod.key">
-                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-medium">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-[10.5px] font-medium">
                                             <i :data-lucide="mod.icon" class="w-3 h-3"></i>
                                             <span x-text="mod.name"></span>
                                         </span>
@@ -714,7 +714,7 @@
                         </div>
                         <p class="text-xs text-ink-muted mt-3.5 leading-relaxed line-clamp-3" x-text="role.description"></p>
                         <div class="mt-3.5 pt-3.5 border-t border-brand-600/10 flex items-center justify-between">
-                            <span class="text-[11px] text-ink-muted"><span class="font-semibold text-slate-600" x-text="moduleCount(role)"></span><span x-text="moduleCount(role) === 1 ? ' module' : ' modules'"></span> · <span class="font-semibold text-slate-600" x-text="grantedCount(role)"></span><span x-text="grantedCount(role) === 1 ? ' permission' : ' permissions'"></span></span>
+                            <span class="text-[10.5px] text-ink-muted"><span class="font-semibold text-slate-600" x-text="moduleCount(role)"></span><span x-text="moduleCount(role) === 1 ? ' module' : ' modules'"></span> · <span class="font-semibold text-slate-600" x-text="grantedCount(role)"></span><span x-text="grantedCount(role) === 1 ? ' permission' : ' permissions'"></span></span>
                             <div class="flex items-center gap-3">
                                 <button
                                     type="button"
@@ -844,7 +844,7 @@
 
             <!-- Sticky role sidebar -->
             <div class="lg:col-span-3 lg:sticky lg:top-4 space-y-1.5" x-show="!loading && !failed">
-                <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted px-1 mb-2">System Roles</p>
+                <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted px-1 mb-2">System Roles</p>
                 <template x-for="role in roles" :key="role.key">
                     <button
                         type="button" @click="selectRole(role.key)"
@@ -856,7 +856,7 @@
                         </span>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-semibold truncate" :class="selectedRoleKey === role.key ? 'text-brand-700' : 'text-ink'" x-text="role.name"></p>
-                            <p class="text-[10.5px] text-ink-muted" x-text="(role.accounts || 0) + ' personnel'"></p>
+                            <p class="text-[10px] text-ink-muted" x-text="(role.accounts || 0) + ' personnel'"></p>
                         </div>
                         <i data-lucide="lock" class="w-3 h-3 text-ink-faint shrink-0" x-show="!role.editable"></i>
                     </button>
@@ -901,7 +901,7 @@
                 <div class="surface-glass rounded-[26px] p-4">
                     <div class="flex items-center justify-between mb-3">
                         <p class="text-xs font-semibold text-ink">Module Permissions</p>
-                        <p class="text-[11px] text-ink-muted" x-show="!selectedRole?.editable">Read-only — system role</p>
+                        <p class="text-[10.5px] text-ink-muted" x-show="!selectedRole?.editable">Read-only — system role</p>
                     </div>
                     <x-admin.permission-tree modules="modules" bind="workingPerms" locked="!selectedRole?.editable" />
                 </div>
@@ -910,7 +910,7 @@
             <!-- Sticky permission summary -->
             <div class="lg:col-span-3 lg:sticky lg:top-4 space-y-4" x-show="!loading && !failed && selectedRole">
                 <div class="surface-glass rounded-[26px] p-4">
-                    <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-3">Permission Summary</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-3">Permission Summary</p>
                     <div class="flex items-end gap-1.5 mb-1">
                         <span class="text-2xl font-semibold text-ink" x-text="totalGranted()"></span>
                         <span class="text-xs text-ink-muted mb-1">/ <span x-text="totalAvailable()"></span> granted</span>
@@ -922,7 +922,7 @@
                     <div class="space-y-2.5">
                         <template x-for="mod in modules" :key="mod.key">
                             <div>
-                                <div class="flex items-center justify-between text-[11px] mb-1">
+                                <div class="flex items-center justify-between text-[10.5px] mb-1">
                                     <span class="text-slate-600 flex items-center gap-1.5 truncate"><i :data-lucide="mod.icon" class="w-3 h-3 text-ink-muted shrink-0"></i><span class="truncate" x-text="mod.name"></span></span>
                                     <span class="text-ink-muted shrink-0 ml-2" x-text="moduleGranted(mod) + '/' + moduleTotal(mod)"></span>
                                 </div>
@@ -935,16 +935,16 @@
                 </div>
 
                 <div class="surface-glass rounded-[26px] p-4">
-                    <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-3">Accessible Modules</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-3">Accessible Modules</p>
                     <div class="flex flex-wrap gap-1.5" x-show="accessedModules().length > 0">
                         <template x-for="mod in accessedModules()" :key="mod.key">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-[10.5px] font-medium">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-[10px] font-medium">
                                 <i :data-lucide="mod.icon" class="w-3 h-3"></i>
                                 <span x-text="mod.name"></span>
                             </span>
                         </template>
                     </div>
-                    <p class="text-[11px] text-ink-muted" x-show="accessedModules().length === 0">No module access granted.</p>
+                    <p class="text-[10.5px] text-ink-muted" x-show="accessedModules().length === 0">No module access granted.</p>
                 </div>
             </div>
         </div>
@@ -1000,15 +1000,15 @@
                 <x-ui.table>
                     <thead>
                         <tr class="bg-well/70">
-                            <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Role</th>
-                            <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Dokyu / Tulong services</th>
-                            <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Scope</th>
-                            <th class="px-4 py-2.5 text-center text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Assign</th>
-                            <th class="px-4 py-2.5 text-center text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Review</th>
-                            <th class="px-4 py-2.5 text-center text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Approve</th>
-                            <th class="px-4 py-2.5 text-center text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Reject</th>
-                            <th class="px-4 py-2.5 text-center text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Release</th>
-                            <th class="px-4 py-2.5 text-center text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Reports</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Role</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Dokyu / Tulong services</th>
+                            <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Scope</th>
+                            <th class="px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Assign</th>
+                            <th class="px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Review</th>
+                            <th class="px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Approve</th>
+                            <th class="px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Reject</th>
+                            <th class="px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Release</th>
+                            <th class="px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Reports</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-brand-600/[.08]">

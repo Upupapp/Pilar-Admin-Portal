@@ -139,7 +139,7 @@
                     ]" :key="tab.id">
                         <button
                             @click="familyTab = tab.id"
-                            class="shrink-0 sm:w-full flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl text-[13px] font-medium transition-colors whitespace-nowrap sm:whitespace-normal text-left"
+                            class="shrink-0 sm:w-full flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl text-[12.5px] font-medium transition-colors whitespace-nowrap sm:whitespace-normal text-left"
                             :class="familyTab === tab.id ? 'bg-white text-brand-700 shadow-sm ring-1 ring-slate-200' : 'text-ink-muted hover:bg-white/70 hover:text-slate-700'"
                         >
                             <i :data-lucide="tab.icon" class="w-4 h-4 shrink-0" :class="familyTab === tab.id ? 'text-brand-600' : 'text-ink-muted'"></i>
@@ -164,7 +164,7 @@
                         {{-- Left column --}}
                         <div class="space-y-3">
                             <x-ui.card class="p-4">
-                                <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Family Details</h4>
+                                <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Family Details</h4>
                                 <dl class="space-y-2.5">
                                     <div class="flex justify-between items-start gap-2">
                                         <dt class="text-xs text-ink-muted">Family Type</dt>
@@ -197,7 +197,7 @@
                         {{-- Right column --}}
                         <div class="space-y-3">
                             <x-ui.card class="p-4">
-                                <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Status & Verification</h4>
+                                <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Status & Verification</h4>
                                 <dl class="space-y-2.5">
                                     <div class="flex justify-between items-center gap-2">
                                         <dt class="text-xs text-ink-muted">Record Status</dt>
@@ -220,7 +220,7 @@
 
                             {{-- Programs chips --}}
                             <x-ui.card class="p-4">
-                                <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Enrolled Programs</h4>
+                                <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Enrolled Programs</h4>
                                 <div class="flex flex-wrap gap-1.5">
                                     <template x-if="!selectedFamily.programs || selectedFamily.programs.length === 0">
                                         <span class="text-xs text-ink-muted italic">No enrolled programs</span>
@@ -233,7 +233,7 @@
 
                             {{-- Notes --}}
                             <x-ui.card class="p-4">
-                                <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-2">Notes / Remarks</h4>
+                                <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-2">Notes / Remarks</h4>
                                 <p class="text-xs text-slate-600 leading-relaxed" x-text="selectedFamily.notes || 'No notes recorded.'"></p>
                             </x-ui.card>
                         </div>
@@ -259,15 +259,15 @@
                                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="fam-edit-head">Head of Family</label>
                                 <input id="fam-edit-head" type="text" x-model="edit.head_name" @input.debounce.300ms="lookHead()" autocomplete="off" class="w-full rounded-2xl py-2.5 px-4 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all border-0 surface-pressed-sm">
                                 <div x-show="heads.length && !headPicked" x-cloak class="mt-1.5 rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-48 overflow-y-auto">
-                                    <p class="px-3 pt-2 pb-1 text-[10.5px] font-semibold text-ink-muted">Already on file — pick to link them</p>
+                                    <p class="px-3 pt-2 pb-1 text-[10px] font-semibold text-ink-muted">Already on file — pick to link them</p>
                                     <template x-for="r in heads" :key="r.ref">
                                         <button type="button" @click="pickHead(r)" class="w-full text-left px-3 py-2 hover:bg-blue-50 transition-colors">
                                             <span class="block text-xs font-semibold text-ink truncate" x-text="r.name"></span>
-                                            <span class="block text-[10.5px] text-ink-muted font-mono truncate" x-text="r.ref + (r.age != null ? ' · ' + r.age + ' yrs' : '')"></span>
+                                            <span class="block text-[10px] text-ink-muted font-mono truncate" x-text="r.ref + (r.age != null ? ' · ' + r.age + ' yrs' : '')"></span>
                                         </button>
                                     </template>
                                 </div>
-                                <p x-show="headPicked" x-cloak class="text-[10.5px] text-emerald-700 mt-1" x-text="headPicked ? ('Linked to ' + head.ref + ', already a resident on file.') : ''"></p>
+                                <p x-show="headPicked" x-cloak class="text-[10px] text-emerald-700 mt-1" x-text="headPicked ? ('Linked to ' + head.ref + ', already a resident on file.') : ''"></p>
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="fam-edit-notes">Notes</label>

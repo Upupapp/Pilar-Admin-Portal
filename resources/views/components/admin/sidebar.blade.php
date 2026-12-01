@@ -39,7 +39,7 @@
             >
         </span>
         <div x-show="!collapsed" x-transition.opacity.duration.150ms class="min-w-0">
-            <p class="text-[15px] font-extrabold leading-tight text-ink truncate" data-brand-name>Pilar LGU</p>
+            <p class="text-[14px] font-extrabold leading-tight text-ink truncate" data-brand-name>Pilar LGU</p>
             <p class="text-xs text-ink-muted truncate">Administrative Portal</p>
         </div>
         <button aria-label="Close" @click="mobileOpen = false" class="ml-auto lg:hidden w-11 h-11 rounded-xl grid place-items-center text-ink-muted hover:bg-brand-50 hover:text-ink">
@@ -50,11 +50,11 @@
     <div class="h-1 mx-1 mb-1.5 rounded-full seal-stripe shrink-0" aria-hidden="true"></div>
 
     <nav aria-label="Main" class="flex-1 overflow-y-auto scrollbar-thin -mx-1 px-1 pb-2 space-y-[2px]">
-        <p x-show="!collapsed && (true)" x-cloak class="px-2.5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Home</p>
+        <p x-show="!collapsed && (true)" x-cloak class="px-2.5 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Home</p>
         <div x-show="collapsed && (true)" x-cloak class="h-px mx-3 my-2 bg-brand-600/15" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.dashboard')" icon="layout-dashboard" label="Dashboard" :active="$active === 'dashboard'" />
 
-        <p x-show="!collapsed && (($store.session.can('dokyu')) || ($store.session.can('tulong')) || ($store.session.canPerm('appt_bookings', 'view') || $store.session.canPerm('appt_schedules', 'view')) || ($store.session.can('payments')))" x-cloak class="px-2.5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Services</p>
+        <p x-show="!collapsed && (($store.session.can('dokyu')) || ($store.session.can('tulong')) || ($store.session.canPerm('appt_bookings', 'view') || $store.session.canPerm('appt_schedules', 'view')) || ($store.session.can('payments')))" x-cloak class="px-2.5 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Services</p>
         <div x-show="collapsed && (($store.session.can('dokyu')) || ($store.session.can('tulong')) || ($store.session.canPerm('appt_bookings', 'view') || $store.session.canPerm('appt_schedules', 'view')) || ($store.session.can('payments')))" x-cloak class="h-px mx-3 my-2 bg-brand-600/15" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.document-requests')" icon="file-text" label="Dokyu" badgeBind="$store.queueCounts.dokyu" badgeTitle="$store.queueCounts.needsAction($store.queueCounts.dokyu)" :active="$active === 'document-requests'" moduleKey="dokyu" />
         <x-ui.nav-item dense :href="route('admin.assistance-requests')" icon="hand-heart" label="Tulong" badgeBind="$store.queueCounts.tulong" badgeTitle="$store.queueCounts.needsAction($store.queueCounts.tulong)" :active="$active === 'assistance-requests'" moduleKey="tulong" />
@@ -63,12 +63,12 @@
             showIf="$store.session.canPerm('appt_bookings', 'view') || $store.session.canPerm('appt_schedules', 'view')" />
         <x-ui.nav-item dense :href="route('admin.payments')" icon="receipt" label="Payments" :active="$active === 'payments'" moduleKey="payments" />
 
-        <p x-show="!collapsed && (($store.session.can('constituents')) || ($store.session.can('papeles')))" x-cloak class="px-2.5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Records</p>
+        <p x-show="!collapsed && (($store.session.can('constituents')) || ($store.session.can('papeles')))" x-cloak class="px-2.5 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Records</p>
         <div x-show="collapsed && (($store.session.can('constituents')) || ($store.session.can('papeles')))" x-cloak class="h-px mx-3 my-2 bg-brand-600/15" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.constituents')" icon="users" label="Constituents" :active="$active === 'constituents'" moduleKey="constituents" />
         <x-ui.nav-item dense :href="route('admin.papeles')" icon="folder-open" label="Papeles" :active="$active === 'papeles'" moduleKey="papeles" />
 
-        <p x-show="!collapsed && (($store.session.can('sakuna')) || ($store.session.can('communications') && ['comm_news','comm_banners','comm_events','comm_directory'].some((s) => $store.session.canPerm(s, 'view'))))" x-cloak class="px-2.5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Response &amp; news</p>
+        <p x-show="!collapsed && (($store.session.can('sakuna')) || ($store.session.can('communications') && ['comm_news','comm_banners','comm_events','comm_directory'].some((s) => $store.session.canPerm(s, 'view'))))" x-cloak class="px-2.5 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Response &amp; news</p>
         <div x-show="collapsed && (($store.session.can('sakuna')) || ($store.session.can('communications') && ['comm_news','comm_banners','comm_events','comm_directory'].some((s) => $store.session.canPerm(s, 'view'))))" x-cloak class="h-px mx-3 my-2 bg-brand-600/15" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.sakuna')" icon="shield-alert" label="Sakuna" :active="$active === 'sakuna'" moduleKey="sakuna" />
         {{-- One entry: the Blotter is a tab of Balita (the directory is
@@ -78,7 +78,7 @@
         <x-ui.nav-item dense :href="route('admin.communications')" icon="megaphone" label="Balita" :active="$active === 'communications'"
             showIf="$store.session.can('communications') && ['comm_news','comm_banners','comm_events','comm_directory'].some((s) => $store.session.canPerm(s, 'view'))" />
 
-        <p x-show="!collapsed && (true)" x-cloak class="px-2.5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Office</p>
+        <p x-show="!collapsed && (true)" x-cloak class="px-2.5 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Office</p>
         <div x-show="collapsed && (true)" x-cloak class="h-px mx-3 my-2 bg-brand-600/15" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.reports')" icon="file-chart-column" label="Reports & Analytics" :active="$active === 'reports'" moduleKey="reports" />
         <x-ui.nav-item dense :href="route('admin.users')" icon="user-cog" label="User Management" :active="$active === 'users'" moduleKey="user_management" />
@@ -94,7 +94,7 @@
             type="button"
             @click="collapsed = !collapsed"
             :aria-label="collapsed ? 'Expand the menu' : 'Collapse the menu'"
-            class="w-full h-11 hidden lg:flex items-center justify-center gap-2 rounded-2xl bg-white border border-brand-600/12 text-[13.5px] font-semibold text-ink-body hover:text-ink hover:bg-brand-50 shadow-[0_1px_2px_rgb(0_27_68/.04)] transition-colors"
+            class="w-full h-11 hidden lg:flex items-center justify-center gap-2 rounded-2xl bg-white border border-brand-600/12 text-[13px] font-semibold text-ink-body hover:text-ink hover:bg-brand-50 shadow-[0_1px_2px_rgb(0_27_68/.04)] transition-colors"
         >
             <i data-lucide="panel-left-close" class="w-4 h-4 transition-transform duration-[160ms] ease-standard" :class="collapsed && 'rotate-180'"></i>
             <span x-show="!collapsed">Collapse</span>

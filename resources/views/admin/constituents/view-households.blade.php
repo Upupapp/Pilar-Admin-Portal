@@ -24,14 +24,14 @@
     <x-ui.table>
         <thead>
             <tr class="bg-well/70">
-                <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Household</th>
-                <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Barangay / Sitio</th>
-                <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Head</th>
-                <th class="px-4 py-3 text-center text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Members</th>
-                <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Dwelling</th>
-                <th class="px-4 py-3 text-center text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Amenities</th>
-                <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
-                <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
+                <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Household</th>
+                <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Barangay / Sitio</th>
+                <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Head</th>
+                <th class="px-4 py-3 text-center text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Members</th>
+                <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Dwelling</th>
+                <th class="px-4 py-3 text-center text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Amenities</th>
+                <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
+                <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-brand-600/[.08]">

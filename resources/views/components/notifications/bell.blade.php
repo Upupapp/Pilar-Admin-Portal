@@ -25,7 +25,7 @@
     <button @click="toggle" aria-label="Notifications" :aria-expanded="open" @if($citizen) :aria-label="{{ $S }}.unreadCount ? 'Notifications, ' + {{ $S }}.unreadCount + ' unread' : 'Notifications'" @endif class="relative w-11 h-11 rounded-2xl surface-glass-sm grid place-items-center text-ink-body hover:text-brand-600 transition-colors">
         <i data-lucide="bell" class="w-5 h-5"></i>
         @if($citizen)
-            <span class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 inline-flex items-center justify-center rounded-full clay-gold ring-2 ring-white text-[10.5px] font-extrabold leading-none"
+            <span class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 inline-flex items-center justify-center rounded-full clay-gold ring-2 ring-white text-[10px] font-extrabold leading-none"
                   x-show="$store.citizenNotifications.unreadCount > 0"
                   x-text="$store.citizenNotifications.unreadCount > 99 ? '99+' : $store.citizenNotifications.unreadCount"></span>
         @else
@@ -54,17 +54,17 @@
         {{-- One row of filters: All / Unread, and the kinds. --}}
         <div class="flex items-center gap-2 px-3 pb-2.5 border-b border-brand-600/10">
             <div class="flex items-center gap-1 surface-pressed rounded-xl p-1 shrink-0" role="group" @if($citizen) :aria-label="$store.lang.current === 'en' ? 'Show' : 'Ipakita'" @else aria-label="Show" @endif>
-                <button type="button" @click="{{ $S }}.setBell('all')" :aria-pressed="{{ $S }}.bellTab === 'all'" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="{{ $S }}.bellTab === 'all' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'">
+                <button type="button" @click="{{ $S }}.setBell('all')" :aria-pressed="{{ $S }}.bellTab === 'all'" class="px-2.5 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="{{ $S }}.bellTab === 'all' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'">
                     {{ $t('All', 'Lahat') }} <span class="tabular-nums text-ink-faint" x-text="{{ $S }}.allCount"></span>
                 </button>
-                <button type="button" @click="{{ $S }}.setBell('unread')" :aria-pressed="{{ $S }}.bellTab === 'unread'" class="px-2.5 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="{{ $S }}.bellTab === 'unread' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'">
+                <button type="button" @click="{{ $S }}.setBell('unread')" :aria-pressed="{{ $S }}.bellTab === 'unread'" class="px-2.5 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="{{ $S }}.bellTab === 'unread' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'">
                     {{ $t('Unread', 'Di pa nabasa') }} <span class="tabular-nums" :class="{{ $S }}.unreadCount ? 'text-brand-600 font-semibold' : 'text-ink-faint'" x-text="{{ $S }}.unreadCount"></span>
                 </button>
             </div>
             <div class="relative min-w-0 flex-1">
                 <select x-model="{{ $S }}.bellCategory" @change="{{ $S }}.setBell({{ $S }}.bellTab, $event.target.value)"
                         @if($citizen) :aria-label="$store.lang.current === 'en' ? 'Category' : 'Kategorya'" @else aria-label="Category" @endif
-                        class="w-full appearance-none text-[11px] font-medium text-ink-body rounded-xl py-2 pl-2.5 pr-7 border-0 surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-brand-100 truncate">
+                        class="w-full appearance-none text-[10.5px] font-medium text-ink-body rounded-xl py-2 pl-2.5 pr-7 border-0 surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-brand-100 truncate">
                     <option value="" @if($citizen) x-text="$store.lang.current === 'en' ? 'All categories' : 'Lahat ng kategorya'" @endif>{{ $citizen ? 'Lahat ng kategorya' : 'All categories' }}</option>
                     <template x-for="k in {{ $S }}.categories" :key="k.key">
                         <option :value="k.key" :selected="k.key === {{ $S }}.bellCategory" x-text="{{ $S }}.kindName(k.key) + ' (' + ({{ $S }}.bellTab === 'unread' ? k.unread : k.total) + ')'"></option>

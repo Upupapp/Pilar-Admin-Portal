@@ -22,7 +22,7 @@
     <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden sticky top-0">
         <button
             type="button"
-            class="w-full flex items-center gap-1.5 px-2.5 py-2.5 border-b border-slate-100 text-[11px] font-semibold text-navy-900 hover:bg-slate-50"
+            class="w-full flex items-center gap-1.5 px-2.5 py-2.5 border-b border-slate-100 text-[10.5px] font-semibold text-navy-900 hover:bg-slate-50"
             :class="templateSidebarCollapsed ? 'justify-center' : 'justify-between'"
             @click="templateSidebarCollapsed = !templateSidebarCollapsed"
             :title="$store.lang.current === 'en' ? 'Templates' : 'Mga Template'"
@@ -46,7 +46,7 @@
                 >
                     <img :src="tpl.thumbnail" :alt="tpl.name + ' seal'" class="w-9 h-9 rounded-full object-contain bg-white border border-slate-200 shrink-0" loading="lazy">
                     <span class="min-w-0 flex-1">
-                        <span class="block text-[11px] font-semibold text-navy-900 truncate" x-text="tpl.name"></span>
+                        <span class="block text-[10.5px] font-semibold text-navy-900 truncate" x-text="tpl.name"></span>
                         <span class="block text-[10px] text-slate-500 truncate" x-text="tpl.description"></span>
                     </span>
                     <i data-lucide="check" class="w-3.5 h-3.5 text-brand-600 shrink-0" x-show="activeTemplateKey === tpl.key"></i>

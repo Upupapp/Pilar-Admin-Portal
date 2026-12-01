@@ -104,9 +104,9 @@
                                         @change="toggleAllSub(sub)"
                                         class="rounded border-slate-300 text-brand-600 focus:ring-brand-200 disabled:opacity-60"
                                     >
-                                    <span class="text-[11.5px] font-medium text-slate-700" x-text="sub.name"></span>
+                                    <span class="text-[11px] font-medium text-slate-700" x-text="sub.name"></span>
                                 </label>
-                                <span class="text-[11px] text-ink-muted shrink-0" x-text="subCount(sub.key) + '/' + sub.perms.length"></span>
+                                <span class="text-[10.5px] text-ink-muted shrink-0" x-text="subCount(sub.key) + '/' + sub.perms.length"></span>
                             </div>
                             <div class="flex flex-wrap gap-1.5 pl-6">
                                 <template x-for="perm in sub.perms" :key="perm">

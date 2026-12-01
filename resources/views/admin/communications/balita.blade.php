@@ -20,51 +20,51 @@
     {{-- Overview: the four counts, each a filter of the feed --}}
     <aside aria-label="Balita overview" class="order-first lg:order-last w-full lg:w-[300px] shrink-0 lg:sticky lg:top-4 space-y-1">
         <div class="flex items-center justify-between gap-2">
-            <h2 class="px-2 py-1 text-[17px] font-semibold text-ink-body">Overview</h2>
+            <h2 class="px-2 py-1 text-[15.5px] font-semibold text-ink-body">Overview</h2>
             {{-- Balita settings: the photo watermark (welfare round 2026-10-29), for anyone who can post
                  (comm_news create; owner: "should apply to anyone who can post"). --}}
-            <button type="button" x-show="$store.session.canPerm('comm_news', 'create')" x-cloak @click="window.dispatchEvent(new CustomEvent('balita-settings'))" class="h-9 px-2.5 rounded-[10px] inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-body hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors"><i data-lucide="settings" class="w-4 h-4"></i>Balita settings</button>
+            <button type="button" x-show="$store.session.canPerm('comm_news', 'create')" x-cloak @click="window.dispatchEvent(new CustomEvent('balita-settings'))" class="h-9 px-2.5 rounded-[10px] inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-body hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors"><i data-lucide="settings" class="w-4 h-4"></i>Balita settings</button>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-1 gap-1">
         <button type="button" @click="showStatus('Released')" :aria-pressed="!scheduledOnly && status === 'Released' ? 'true' : 'false'" class="w-full min-h-14 px-2 rounded-[10px] flex items-center gap-2 lg:gap-3 text-left hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors" :class="!scheduledOnly && status === 'Released' && 'bg-slate-200/60'">
             <span class="w-9 h-9 rounded-[10px] bg-brand-600 text-white grid place-items-center shrink-0"><i data-lucide="megaphone" class="w-[18px] h-[18px]"></i></span>
-            <span class="flex-1 min-w-0 text-[13px] lg:text-[15px] leading-tight font-medium text-ink">Published</span>
+            <span class="flex-1 min-w-0 text-[12.5px] lg:text-[14px] leading-tight font-medium text-ink">Published</span>
             <span class="text-lg font-bold text-ink tabular-nums" x-text="card('published')"></span>
         </button>
         <button type="button" @click="showStatus('Pending Review')" :aria-pressed="!scheduledOnly && status === 'Pending Review' ? 'true' : 'false'" class="w-full min-h-14 px-2 rounded-[10px] flex items-center gap-2 lg:gap-3 text-left hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors" :class="!scheduledOnly && status === 'Pending Review' && 'bg-slate-200/60'">
             <span class="w-9 h-9 rounded-[10px] bg-orange-700 text-white grid place-items-center shrink-0"><i data-lucide="file-clock" class="w-[18px] h-[18px]"></i></span>
-            <span class="flex-1 min-w-0 text-[13px] lg:text-[15px] leading-tight font-medium text-ink">Pending review</span>
+            <span class="flex-1 min-w-0 text-[12.5px] lg:text-[14px] leading-tight font-medium text-ink">Pending review</span>
             <span class="text-lg font-bold text-ink tabular-nums" x-text="card('pending_review')"></span>
         </button>
         <button type="button" @click="showStatus('Draft')" :aria-pressed="!scheduledOnly && status === 'Draft' ? 'true' : 'false'" class="w-full min-h-14 px-2 rounded-[10px] flex items-center gap-2 lg:gap-3 text-left hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors" :class="!scheduledOnly && status === 'Draft' && 'bg-slate-200/60'">
             <span class="w-9 h-9 rounded-[10px] bg-purple-700 text-white grid place-items-center shrink-0"><i data-lucide="pencil-line" class="w-[18px] h-[18px]"></i></span>
-            <span class="flex-1 min-w-0 text-[13px] lg:text-[15px] leading-tight font-medium text-ink">Drafts and sent back</span>
+            <span class="flex-1 min-w-0 text-[12.5px] lg:text-[14px] leading-tight font-medium text-ink">Drafts and sent back</span>
             <span class="text-lg font-bold text-ink tabular-nums" x-text="card('drafts')"></span>
         </button>
         <button type="button" @click="showScheduled()" :aria-pressed="scheduledOnly ? 'true' : 'false'" class="w-full min-h-14 px-2 rounded-[10px] flex items-center gap-2 lg:gap-3 text-left hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors" :class="scheduledOnly && 'bg-slate-200/60'">
             <span class="w-9 h-9 rounded-[10px] bg-teal-700 text-white grid place-items-center shrink-0"><i data-lucide="calendar-clock" class="w-[18px] h-[18px]"></i></span>
-            <span class="flex-1 min-w-0 text-[13px] lg:text-[15px] leading-tight font-medium text-ink">Scheduled</span>
+            <span class="flex-1 min-w-0 text-[12.5px] lg:text-[14px] leading-tight font-medium text-ink">Scheduled</span>
             <span class="text-lg font-bold text-ink tabular-nums" x-text="card('scheduled')"></span>
         </button>
         </div>
 
         <div class="h-px bg-slate-300/70 mx-2 my-2" aria-hidden="true"></div>
-        <h2 class="px-2 py-1 text-[17px] font-semibold text-ink-body">Needs your attention</h2>
+        <h2 class="px-2 py-1 text-[15.5px] font-semibold text-ink-body">Needs your attention</h2>
         <button type="button" x-show="waitingForMe" x-cloak @click="showStatus('Pending Review')" class="w-full px-2 py-2.5 rounded-[10px] flex items-center gap-3 text-left hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors">
             <span class="w-9 h-9 rounded-full bg-orange-50 text-orange-700 grid place-items-center shrink-0"><i data-lucide="file-search" class="w-[18px] h-[18px]"></i></span>
             <span class="min-w-0">
-                <span class="block text-[15px] text-ink"><strong class="font-semibold" x-text="waitingForMe + (waitingForMe === 1 ? ' post' : ' posts')"></strong> <span x-text="waitingForMe === 1 ? 'waits for your review' : 'wait for your review'"></span></span>
-                <span class="block text-[13px] text-ink-muted">Approve it, or send it back with notes</span>
+                <span class="block text-[14px] text-ink"><strong class="font-semibold" x-text="waitingForMe + (waitingForMe === 1 ? ' post' : ' posts')"></strong> <span x-text="waitingForMe === 1 ? 'waits for your review' : 'wait for your review'"></span></span>
+                <span class="block text-[12.5px] text-ink-muted">Approve it, or send it back with notes</span>
             </span>
         </button>
         <button type="button" x-show="sentBackToMe" x-cloak @click="showStatus('Rejected')" class="w-full px-2 py-2.5 rounded-[10px] flex items-center gap-3 text-left hover:bg-slate-200/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors">
             <span class="w-9 h-9 rounded-full bg-rose-50 text-rose-700 grid place-items-center shrink-0"><i data-lucide="undo-2" class="w-[18px] h-[18px]"></i></span>
             <span class="min-w-0">
-                <span class="block text-[15px] text-ink"><strong class="font-semibold" x-text="sentBackToMe + (sentBackToMe === 1 ? ' post' : ' posts')"></strong> <span x-text="sentBackToMe === 1 ? 'was sent back' : 'were sent back'"></span></span>
-                <span class="block text-[13px] text-ink-muted">Read the notes, change it and send it again</span>
+                <span class="block text-[14px] text-ink"><strong class="font-semibold" x-text="sentBackToMe + (sentBackToMe === 1 ? ' post' : ' posts')"></strong> <span x-text="sentBackToMe === 1 ? 'was sent back' : 'were sent back'"></span></span>
+                <span class="block text-[12.5px] text-ink-muted">Read the notes, change it and send it again</span>
             </span>
         </button>
-        <p x-show="!waitingForMe && !sentBackToMe" class="px-2 py-1 text-[13px] text-ink-muted">Nothing waits for you.</p>
+        <p x-show="!waitingForMe && !sentBackToMe" class="px-2 py-1 text-[12.5px] text-ink-muted">Nothing waits for you.</p>
     </aside>
 
     <div class="w-full max-w-[680px] min-w-0 space-y-4">
@@ -92,16 +92,16 @@
                     <span class="sr-only">Search Balita</span>
                     <input aria-label="Search Balita" type="search" x-model="search" placeholder="Search posts" class="flex-1 min-w-0 border-0 bg-transparent p-0 text-sm text-ink placeholder:text-ink-muted focus:ring-0 outline-none">
                 </label>
-                <button type="button" x-show="mineOnly" x-cloak @click="mineOnly = false" class="inline-flex items-center gap-1.5 h-10 rounded-full px-3.5 bg-brand-50 text-brand-700 text-[13px] font-semibold shrink-0 hover:bg-brand-100 focus:ring-4 focus:ring-brand-100 outline-none">Your posts only<i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                <button type="button" x-show="mineOnly" x-cloak @click="mineOnly = false" class="inline-flex items-center gap-1.5 h-10 rounded-full px-3.5 bg-brand-50 text-brand-700 text-[12.5px] font-semibold shrink-0 hover:bg-brand-100 focus:ring-4 focus:ring-brand-100 outline-none">Your posts only<i data-lucide="x" class="w-3.5 h-3.5"></i></button>
                 <span class="relative inline-flex items-center shrink-0">
-                    <select aria-label="Balita category" x-model="category" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[13px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
+                    <select aria-label="Balita category" x-model="category" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[12.5px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                         <option value="All">All categories</option>
                         <template x-for="c in categories" :key="c"><option :value="c" x-text="c"></option></template>
                     </select>
                     <i data-lucide="chevron-down" class="absolute right-2.5 w-3.5 h-3.5 text-ink-body pointer-events-none"></i>
                 </span>
                 <span class="relative inline-flex items-center shrink-0">
-                    <select aria-label="Balita audience" x-model="scope" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[13px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
+                    <select aria-label="Balita audience" x-model="scope" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[12.5px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                         <option value="All">All audiences</option>
                         <option value="Municipal">Municipality-wide</option>
                         <template x-for="b in barangayNames" :key="b"><option :value="b" x-text="'Brgy. ' + b"></option></template>
@@ -111,7 +111,7 @@
                 {{-- Scheduled is not a status but sits with them: approved posts
                      waiting for their time (2026-10-21). --}}
                 <span class="relative inline-flex items-center shrink-0">
-                    <select aria-label="Balita status" x-model="statusChoice" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[13px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
+                    <select aria-label="Balita status" x-model="statusChoice" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[12.5px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                         <option value="All" x-text="'All statuses · ' + posts.length">All statuses</option>
                         <template x-for="s in statuses" :key="s"><option :value="s" x-text="statusLabel(s) + (count(s) ? ' · ' + count(s) : '')"></option></template>
                         <option value="Scheduled" x-text="'Scheduled' + (scheduledCount ? ' · ' + scheduledCount : '')">Scheduled</option>
@@ -128,8 +128,8 @@
                 <div class="px-4 pt-3.5 flex items-start gap-2.5">
                     <span class="w-[42px] h-[42px] rounded-full bg-brand-600 text-white text-sm font-bold grid place-items-center shrink-0" aria-hidden="true" x-text="initials(a.author)"></span>
                     <div class="flex-1 min-w-0">
-                        <p class="text-[15px] font-semibold text-ink truncate" x-text="a.author"></p>
-                        <p class="text-[13px] text-ink-muted flex flex-wrap items-center gap-x-1">
+                        <p class="text-[14px] font-semibold text-ink truncate" x-text="a.author"></p>
+                        <p class="text-[12.5px] text-ink-muted flex flex-wrap items-center gap-x-1">
                             <span x-text="postWhen(a)"></span><span aria-hidden="true">·</span>
                             <span class="inline-flex items-center gap-1" :class="a.barangay && 'text-purple-700 font-medium'"><i :data-lucide="!a.barangay ? 'landmark' : 'map-pin'" class="w-3.5 h-3.5"></i><span x-text="!a.barangay ? 'Municipality-wide' : 'Brgy. ' + a.barangay + ' only'"></span></span><span aria-hidden="true">·</span>
                             <span x-text="a.category"></span>
@@ -139,8 +139,8 @@
                 </div>
                 <div class="px-4 pt-3 pb-3 space-y-1">
                     <h3 class="text-lg font-bold text-ink break-words" x-text="a.title"></h3>
-                    <p class="text-[15px] leading-relaxed text-ink-body whitespace-pre-line break-words line-clamp-6" x-text="a.body"></p>
-                    <p x-show="a.status === 'Rejected' && a.review_remarks" x-cloak class="mt-2 rounded-xl bg-rose-50 border border-rose-100 px-3 py-2 text-[13px] text-rose-800"><span class="font-semibold">Sent back:</span> <span x-text="a.review_remarks"></span></p>
+                    <p class="text-[14px] leading-relaxed text-ink-body whitespace-pre-line break-words line-clamp-6" x-text="a.body"></p>
+                    <p x-show="a.status === 'Rejected' && a.review_remarks" x-cloak class="mt-2 rounded-xl bg-rose-50 border border-rose-100 px-3 py-2 text-[12.5px] text-rose-800"><span class="font-semibold">Sent back:</span> <span x-text="a.review_remarks"></span></p>
                 </div>
                 <x-balita.gallery media="a.media" label="a.title" :english="true" />
                 <div x-show="a.status === 'Released'" class="px-4 py-2.5 flex items-center justify-between text-sm text-ink-muted">
@@ -168,7 +168,7 @@
             <p class="text-sm font-medium text-slate-600">No Balita posts match these filters.</p>
         </div>
         <div x-show="filtered.length" class="flex flex-col items-center gap-2 pt-1">
-            <p class="text-[13px] text-ink-muted" x-text="'Showing ' + shownPosts.length + ' of ' + filtered.length + ' posts'"></p>
+            <p class="text-[12.5px] text-ink-muted" x-text="'Showing ' + shownPosts.length + ' of ' + filtered.length + ' posts'"></p>
             <button type="button" x-show="shownPosts.length < filtered.length" @click="shown += 10" class="h-10 px-4 rounded-full bg-white border border-slate-200 text-sm font-semibold text-ink-body hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100">Show more posts</button>
         </div>
     </div>
@@ -194,12 +194,12 @@
             <div class="flex items-center gap-3">
                 <img src="{{ asset('images/pilar/pilar-seal-128.png') }}" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
                 <div class="min-w-0 flex-1">
-                    <p class="text-[15px] font-semibold text-ink flex items-center gap-1">Pilar LGU <i data-lucide="badge-check" class="w-4 h-4 text-brand-500"></i></p>
+                    <p class="text-[14px] font-semibold text-ink flex items-center gap-1">Pilar LGU <i data-lucide="badge-check" class="w-4 h-4 text-brand-500"></i></p>
                     <div class="mt-1 flex flex-wrap items-center gap-1.5">
-                        <span x-show="ownBarangay" x-cloak class="inline-flex items-center gap-1.5 h-7 rounded-md bg-slate-100 px-2 text-[13px] font-semibold text-ink"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span x-text="'Brgy. ' + ownBarangay"></span></span>
+                        <span x-show="ownBarangay" x-cloak class="inline-flex items-center gap-1.5 h-7 rounded-md bg-slate-100 px-2 text-[12.5px] font-semibold text-ink"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span x-text="'Brgy. ' + ownBarangay"></span></span>
                         <span x-show="!ownBarangay" class="relative inline-flex items-center">
                             <i data-lucide="users" class="absolute left-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
-                            <select aria-label="Who sees it" x-model="form.audience" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[13px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
+                            <select aria-label="Who sees it" x-model="form.audience" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[12.5px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                                 <option value="Municipal">All of Pilar</option>
                                 <option value="Barangay">One barangay</option>
                             </select>
@@ -207,14 +207,14 @@
                         </span>
                         <span x-show="!ownBarangay && form.audience === 'Barangay'" x-cloak class="relative inline-flex items-center">
                             <i data-lucide="map-pin" class="absolute left-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
-                            <select id="balita-barangay" aria-label="Barangay" x-model="form.barangay" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[13px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
+                            <select id="balita-barangay" aria-label="Barangay" x-model="form.barangay" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[12.5px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                                 <template x-for="b in barangayNames" :key="b"><option :value="b" x-text="'Brgy. ' + b" :selected="b === form.barangay"></option></template>
                             </select>
                             <i data-lucide="chevron-down" class="absolute right-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
                         </span>
                         <span class="relative inline-flex items-center">
                             <i data-lucide="tag" class="absolute left-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
-                            <select aria-label="Category" x-model="form.category" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[13px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
+                            <select aria-label="Category" x-model="form.category" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[12.5px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                                 <template x-for="c in categories" :key="c"><option :value="c" x-text="c" :selected="c === form.category"></option></template>
                             </select>
                             <i data-lucide="chevron-down" class="absolute right-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
@@ -225,8 +225,8 @@
 
             <div>
                 <label for="balita-title" class="sr-only">Title</label>
-                <input id="balita-title" type="text" x-model="form.title" maxlength="255" placeholder="Add a title" class="w-full border-0 bg-transparent p-0 py-1 text-[22px] font-bold text-ink placeholder:text-ink-faint focus:ring-0 outline-none">
-                <p x-show="fieldError('title')" x-cloak class="text-[11px] text-rose-700 mt-1" x-text="fieldError('title')"></p>
+                <input id="balita-title" type="text" x-model="form.title" maxlength="255" placeholder="Add a title" class="w-full border-0 bg-transparent p-0 py-1 text-[20px] font-bold text-ink placeholder:text-ink-faint focus:ring-0 outline-none">
+                <p x-show="fieldError('title')" x-cloak class="text-[10.5px] text-rose-700 mt-1" x-text="fieldError('title')"></p>
             </div>
             <div>
                 <label class="sr-only" for="balita-content">What residents need to know</label>
@@ -255,15 +255,15 @@
                     <label for="balita-publish-time" class="sr-only">Time (Pilar)</label>
                     <input id="balita-publish-time" type="time" x-model="form.publish_time" class="rounded-lg border border-brand-200 bg-white py-1.5 px-2.5 text-sm text-ink focus:ring-4 focus:ring-brand-100 outline-none">
                     <button type="button" x-show="!scheduleProblem" @click="scheduleEditing = false" class="h-8 px-3 rounded-md bg-white text-sm font-semibold hover:bg-brand-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200">Done</button>
-                    <p class="w-full text-[11px] text-brand-700/80" x-text="approver ? 'Pilar time (Asia/Manila). It goes out by itself then.' : 'Pilar time (Asia/Manila). Once approved, it goes out by itself then.'"></p>
-                    <p x-show="scheduleProblem" class="w-full text-[11px] text-rose-700" x-text="scheduleProblem"></p>
+                    <p class="w-full text-[10.5px] text-brand-700/80" x-text="approver ? 'Pilar time (Asia/Manila). It goes out by itself then.' : 'Pilar time (Asia/Manila). Once approved, it goes out by itself then.'"></p>
+                    <p x-show="scheduleProblem" class="w-full text-[10.5px] text-rose-700" x-text="scheduleProblem"></p>
                 </fieldset>
             </div>
-            <p x-show="fieldError('publish_at')" x-cloak class="text-[11px] text-rose-700" x-text="fieldError('publish_at')"></p>
+            <p x-show="fieldError('publish_at')" x-cloak class="text-[10.5px] text-rose-700" x-text="fieldError('publish_at')"></p>
 
             {{-- Add to your post: only what the post can carry. --}}
             <div class="flex items-center justify-between gap-2 min-h-[58px] rounded-[10px] border border-slate-200 pl-4 pr-2">
-                <p class="text-[15px] font-semibold text-ink">Add to your post</p>
+                <p class="text-[14px] font-semibold text-ink">Add to your post</p>
                 <div class="flex items-center gap-1">
                     <button type="button" @click="$dispatch('balita-add-media')" :disabled="media.ids.length >= 10" aria-label="Photos or videos" title="Photos or videos" class="w-10 h-10 rounded-full grid place-items-center text-emerald-600 hover:bg-emerald-50 disabled:opacity-40 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 transition-colors" :class="media.ids.length && 'bg-emerald-50'"><i data-lucide="images" class="w-6 h-6"></i></button>
                     <button type="button" @click="form.schedule && !scheduleEditing ? removeSchedule() : addSchedule()" :aria-pressed="form.schedule ? 'true' : 'false'" :aria-label="form.schedule ? 'Remove schedule, post now' : 'Schedule it'" :title="form.schedule ? 'Remove schedule, post now' : 'Schedule it'" class="w-10 h-10 rounded-full grid place-items-center text-brand-600 hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors" :class="form.schedule && 'bg-brand-50'"><i data-lucide="calendar-clock" class="w-6 h-6"></i></button>
@@ -277,7 +277,7 @@
             <label x-show="fbOffered()" x-cloak class="flex items-start gap-3 rounded-[10px] border border-slate-200 px-4 py-3 cursor-pointer hover:bg-slate-50 focus-within:ring-4 focus-within:ring-brand-100">
                 <input type="checkbox" :checked="fbShareChecked()" @change="form.fb_share = $event.target.checked" class="mt-1 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
                 <span class="min-w-0">
-                    <span class="flex items-center gap-1.5 text-[15px] font-semibold text-ink"><x-balita.fb-mark class="w-4 h-4 text-[#1877F2]" />Also post on Facebook when published</span>
+                    <span class="flex items-center gap-1.5 text-[14px] font-semibold text-ink"><x-balita.fb-mark class="w-4 h-4 text-[#1877F2]" />Also post on Facebook when published</span>
                     <span class="block text-xs text-ink-muted" x-text="'On ' + fbPageName() + (fb && fb.status === 'token_problem' ? '. The Facebook connection needs attention; the post goes there once it is fixed.' : ', with a link back to the post on the website.')"></span>
                 </span>
             </label>
@@ -305,19 +305,19 @@
                         <img src="{{ asset('images/pilar/pilar-seal-128.png') }}" alt="" class="w-9 h-9 rounded-full object-cover">
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-semibold text-ink flex items-center gap-1"><span x-text="selected.author"></span><i data-lucide="badge-check" class="w-3.5 h-3.5 text-brand-500"></i></p>
-                            <p class="text-[11px] text-ink-muted" x-text="(!selected.barangay ? 'All barangays' : 'Brgy. ' + selected.barangay + ' only') + ' · ' + selected.category"></p>
+                            <p class="text-[10.5px] text-ink-muted" x-text="(!selected.barangay ? 'All barangays' : 'Brgy. ' + selected.barangay + ' only') + ' · ' + selected.category"></p>
                         </div>
                         <span class="text-[10px] font-semibold text-ink-muted bg-slate-100 rounded-full px-2 py-0.5">Preview</span>
                     </div>
-                    <p class="px-3.5 pb-1 text-[15px] font-bold text-ink" x-text="selected.title"></p>
-                    <p class="px-3.5 pb-3 text-[13px] text-slate-700 leading-relaxed whitespace-pre-line" x-text="selected.body"></p>
+                    <p class="px-3.5 pb-1 text-[14px] font-bold text-ink" x-text="selected.title"></p>
+                    <p class="px-3.5 pb-3 text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line" x-text="selected.body"></p>
                     <x-balita.gallery media="selected.media" label="selected.title" :english="true" />
                 </div>
                 @include('admin.communications.balita-facebook', ['post' => 'selected', 'class' => ''])
                 <p x-show="!hasFutureTime(selected)" class="text-xs text-ink-muted">Residents see it under the writer's name with the official seal. Approving publishes it at once and notifies <span x-text="selected.barangay ? 'the residents of Brgy. ' + selected.barangay : 'every resident'"></span> in the app and on the website.</p>
                 <p x-show="hasFutureTime(selected)" x-cloak class="text-xs text-ink-muted">Residents see it under the writer's name with the official seal. Approving keeps it until <span x-text="when(selected.publish_at)"></span>; it goes out by itself then.</p>
                 <div x-show="canMove(selected, 'Rejected')">
-                    <label for="balita-remarks" class="block text-[11px] font-semibold text-ink-muted uppercase tracking-wide mb-1">Remarks (required to send it back)</label>
+                    <label for="balita-remarks" class="block text-[10.5px] font-semibold text-ink-muted uppercase tracking-wide mb-1">Remarks (required to send it back)</label>
                     <textarea id="balita-remarks" x-model="rejectReason" rows="2" placeholder="What needs to change?" class="w-full text-xs rounded-xl border border-slate-200 px-2.5 py-2 focus:ring-4 focus:ring-brand-100 outline-none"></textarea>
                 </div>
             </div>

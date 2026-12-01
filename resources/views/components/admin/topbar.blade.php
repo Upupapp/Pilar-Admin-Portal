@@ -51,17 +51,17 @@
         </button>
         <div class="min-w-0">
             {{-- data-page-*: a page with tabs may retitle itself (Balita's Feedback tab did, 2026-10-15, until Feedback moved to Settings, 2026-11-18). --}}
-            <h1 data-page-title class="text-[22px] lg:text-[26px] font-extrabold tracking-[-.02em] leading-tight text-ink truncate">{{ $title }}</h1>
+            <h1 data-page-title class="text-[20px] lg:text-[24px] font-extrabold tracking-[-.02em] leading-tight text-ink truncate">{{ $title }}</h1>
             @if($subtitle)
                 {{-- Two lines rather than cut off (2026-11-17: beside the clock, search and
                      profile, most subtitles lost their end, e.g. "the bara..."). --}}
-                <p data-page-subtitle class="text-[13.5px] leading-snug text-ink-muted line-clamp-2">{{ $subtitle }}</p>
+                <p data-page-subtitle class="text-[13px] leading-snug text-ink-muted line-clamp-2">{{ $subtitle }}</p>
             @endif
         </div>
     </div>
 
     <div class="ml-auto flex items-center gap-2.5">
-        <div class="hidden xl:flex items-center gap-2.5 h-11 px-4 rounded-2xl surface-pressed font-mono text-[13px] text-ink-body tabular-nums whitespace-nowrap">
+        <div class="hidden xl:flex items-center gap-2.5 h-11 px-4 rounded-2xl surface-pressed font-mono text-[12.5px] text-ink-body tabular-nums whitespace-nowrap">
             <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_0_3px_rgb(255_225_26/.3)]" aria-hidden="true"></span>
             <span x-text="time"></span>
         </div>
@@ -107,7 +107,7 @@
                         <span
                             x-show="$store.session.account"
                             x-cloak
-                            class="inline-flex items-center gap-1 text-[10.5px] font-semibold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap"
+                            class="inline-flex items-center gap-1 text-[10px] font-semibold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap"
                             :class="$store.session.account?.scope === 'Municipal' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
                         >
                             <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5"></i>

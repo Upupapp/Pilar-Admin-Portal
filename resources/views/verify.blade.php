@@ -53,7 +53,7 @@
                         <span x-show="state === 'revoked'"><i data-lucide="shield-x" class="w-6 h-6"></i></span>
                     </span>
                     <div class="min-w-0">
-                        <p class="text-[11px] font-extrabold uppercase tracking-[.08em]"
+                        <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em]"
                             :class="state === 'valid' ? 'text-emerald-700' : (state === 'expired' ? 'text-amber-700' : 'text-rose-700')"
                             x-text="state === 'valid' ? t('Valid', 'May bisa') : (state === 'expired' ? t('Expired', 'Lipas na') : t('Revoked', 'Binawi'))"></p>
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'valid'"><x-ui.t fil="Tunay at may bisa ang dokumentong ito." en="This document is genuine and valid." /></p>
@@ -67,17 +67,17 @@
 
                 {{-- Issued to: the name to compare with the paper (2026-10-16). --}}
                 <div x-show="result?.holder" class="mt-3 rounded-2xl border-2 border-brand-200 bg-white/80 p-4" data-testid="verify-holder">
-                    <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-brand-700"><x-ui.t fil="Inisyu kay" en="Issued to" /></p>
+                    <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-brand-700"><x-ui.t fil="Inisyu kay" en="Issued to" /></p>
                     <p class="text-xl font-bold text-ink leading-snug break-words mt-0.5" x-text="result?.holder"></p>
                     <p class="text-sm text-ink-body mt-1" x-show="result?.purpose"><span class="text-ink-muted"><x-ui.t fil="Layunin:" en="Purpose:" /></span> <span class="font-semibold" x-text="result?.purpose"></span></p>
                     <p class="text-sm text-ink-body mt-0.5" x-show="issuedBy"><span class="text-ink-muted"><x-ui.t fil="Inilabas ng:" en="Issued by:" /></span> <span class="font-semibold" x-text="issuedBy"></span></p>
                     <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900">
                         <p class="font-bold flex items-center gap-1.5"><i data-lucide="scan-eye" class="w-4 h-4 shrink-0"></i><x-ui.t fil="Ihambing sa papel na hawak mo" en="Compare with the paper in your hands" /></p>
-                        <ul class="mt-1.5 space-y-1 text-[13px]">
+                        <ul class="mt-1.5 space-y-1 text-[12.5px]">
                             <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 shrink-0 mt-[3px]"></i><x-ui.t fil="Pareho ba ang pangalan sa papel at dito?" en="Is the name on the paper the same as here?" /></li>
                             <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 shrink-0 mt-[3px]"></i><x-ui.t fil="Pareho ba ang uri ng dokumento, control number at petsa?" en="Are the document type, control number and dates the same?" /></li>
                         </ul>
-                        <p class="mt-2 text-[13px]"><span class="font-bold"><x-ui.t fil="Kung may hindi tugma, huwag tanggapin ang papel." en="If anything differs, do not accept the paper." /></span> <x-ui.t fil="Maaaring kinopya ang QR o code mula sa dokumento ng ibang tao. Iulat ito sa opisinang naglabas." en="The QR or code may have been copied from someone else's document. Report it to the issuing office." /></p>
+                        <p class="mt-2 text-[12.5px]"><span class="font-bold"><x-ui.t fil="Kung may hindi tugma, huwag tanggapin ang papel." en="If anything differs, do not accept the paper." /></span> <x-ui.t fil="Maaaring kinopya ang QR o code mula sa dokumento ng ibang tao. Iulat ito sa opisinang naglabas." en="The QR or code may have been copied from someone else's document. Report it to the issuing office." /></p>
                     </div>
                 </div>
                 {{-- Checked by the control number only: no name, and how to see it. --}}
@@ -125,7 +125,7 @@
                 <details x-show="result?.content_sha256" class="mt-2 text-xs text-ink-muted">
                     <summary class="cursor-pointer select-none font-medium"><x-ui.t fil="Teknikal na detalye" en="Technical details" /></summary>
                     <p class="mt-1.5"><x-ui.t fil="SHA-256 ng nilalaman ng dokumento:" en="SHA-256 of the document's content:" /></p>
-                    <p class="font-mono break-all text-[11px] text-ink-body mt-0.5" x-text="result?.content_sha256"></p>
+                    <p class="font-mono break-all text-[10.5px] text-ink-body mt-0.5" x-text="result?.content_sha256"></p>
                 </details>
             </div>
 
@@ -133,7 +133,7 @@
             <div x-show="state === 'notfound'" x-cloak class="rounded-2xl border border-slate-200 bg-white/70 p-4 flex items-start gap-3" role="alert">
                 <span class="w-11 h-11 rounded-2xl bg-slate-500 text-white grid place-items-center shrink-0"><i data-lucide="search-x" class="w-6 h-6"></i></span>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-slate-600"><x-ui.t fil="Hindi natagpuan" en="Not found" /></p>
+                    <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-slate-600"><x-ui.t fil="Hindi natagpuan" en="Not found" /></p>
                     <p class="text-base font-bold text-ink leading-snug"><x-ui.t fil="Walang dokumentong tumutugma sa code na ito." en="No document matches this code." /></p>
                     <p class="text-sm text-ink-body mt-1"><x-ui.t fil="Suriin kung tama ang pagkaka-type. Kung galing ito sa QR code, maaaring hindi ito dokumento ng LGU Pilar. Itanong sa opisinang naglabas nito kung may duda." en="Check that it is typed correctly. If it came from a QR code, it may not be an LGU Pilar document. Ask the issuing office if in doubt." /></p>
                     <p x-show="checked && !fromQr" class="text-xs text-ink-muted mt-1.5"><x-ui.t fil="Sinuri:" en="Checked:" /> <span class="font-mono" x-text="checked"></span></p>
@@ -144,7 +144,7 @@
             <div x-show="state === 'toomany'" x-cloak class="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-start gap-3" role="alert">
                 <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white grid place-items-center shrink-0"><i data-lucide="timer" class="w-6 h-6"></i></span>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-amber-700"><x-ui.t fil="Masyadong maraming pagsubok" en="Too many attempts" /></p>
+                    <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-amber-700"><x-ui.t fil="Masyadong maraming pagsubok" en="Too many attempts" /></p>
                     <p class="text-sm text-ink-body mt-1"><x-ui.t fil="Maghintay ng isang minuto, saka subukang muli." en="Please wait a minute, then try again." /></p>
                     <x-ui.button variant="secondary" size="sm" icon="rotate-ccw" class="mt-3" @click="check()"><x-ui.t fil="Subukang muli" en="Try again" /></x-ui.button>
                 </div>
@@ -154,7 +154,7 @@
             <div x-show="state === 'error'" x-cloak class="rounded-2xl border border-rose-200 bg-rose-50 p-4 flex items-start gap-3" role="alert">
                 <span class="w-11 h-11 rounded-2xl bg-rose-500 text-white grid place-items-center shrink-0"><i data-lucide="triangle-alert" class="w-6 h-6"></i></span>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-rose-700"><x-ui.t fil="Hindi masuri ngayon" en="Could not check right now" /></p>
+                    <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-rose-700"><x-ui.t fil="Hindi masuri ngayon" en="Could not check right now" /></p>
                     <p class="text-sm text-ink-body mt-1" x-text="failureText"></p>
                     <x-ui.button variant="secondary" size="sm" icon="rotate-ccw" class="mt-3" @click="check()"><x-ui.t fil="Subukang muli" en="Try again" /></x-ui.button>
                 </div>
@@ -167,15 +167,15 @@
                  reason, and each look is logged. --}}
             <div x-show="officer" x-cloak class="mt-4 rounded-2xl border-2 border-indigo-200 bg-indigo-50/60 p-4 space-y-3" data-testid="verify-officer">
                 <div>
-                    <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-indigo-700 flex items-center gap-1.5"><i data-lucide="shield-user" class="w-3.5 h-3.5"></i><x-ui.t fil="Para sa mga opisyal" en="For officers" /></p>
+                    <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-indigo-700 flex items-center gap-1.5"><i data-lucide="shield-user" class="w-3.5 h-3.5"></i><x-ui.t fil="Para sa mga opisyal" en="For officers" /></p>
                     <p class="text-xs text-ink-muted mt-0.5"><x-ui.t fil="Nakikita mo ito dahil naka-sign in ka bilang opisyal ng LGU. Hindi ito nakikita ng publiko." en="You see this because you are signed in as an LGU officer. The public does not see it." /></p>
                 </div>
                 <div>
                     <p class="text-base font-bold text-ink break-words" x-text="ofHolder?.name"></p>
                     <p class="text-sm text-ink-body" x-show="ofFacts" x-text="ofFacts"></p>
                     <div class="mt-1 flex flex-wrap gap-1.5">
-                        <span x-show="ofHolder?.is_minor" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-violet-50 text-violet-800 ring-1 ring-inset ring-violet-200"><i data-lucide="baby" class="w-3 h-3"></i><x-ui.t fil="Menor de edad" en="Minor" /></span>
-                        <span x-show="ofPwd" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-200"><i data-lucide="accessibility" class="w-3 h-3"></i>PWD</span>
+                        <span x-show="ofHolder?.is_minor" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold bg-violet-50 text-violet-800 ring-1 ring-inset ring-violet-200"><i data-lucide="baby" class="w-3 h-3"></i><x-ui.t fil="Menor de edad" en="Minor" /></span>
+                        <span x-show="ofPwd" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-200"><i data-lucide="accessibility" class="w-3 h-3"></i>PWD</span>
                     </div>
                     <a x-show="ofHolder?.individual_ref" :href="ofRecordHref(ofHolder?.individual_ref)" class="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"><i data-lucide="user-round-search" class="w-3.5 h-3.5"></i><x-ui.t fil="Buksan ang record ng residente" en="Open the resident record" /></a>
                 </div>
@@ -193,7 +193,7 @@
                                 <span class="font-mono text-base font-semibold text-ink select-all" x-text="ofGuardian.contact"></span>
                             </div>
                             <p x-show="ofGuardian.address" class="text-sm text-ink-body break-words" x-text="ofGuardian.address"></p>
-                            <p class="text-[11px] text-ink-muted" x-text="ofSource(ofGuardian.source)"></p>
+                            <p class="text-[10.5px] text-ink-muted" x-text="ofSource(ofGuardian.source)"></p>
                         </div>
                     </template>
 
@@ -215,7 +215,7 @@
                                 <x-ui.button size="sm" variant="secondary" @click="ofReset()"><x-ui.t fil="Kanselahin" en="Cancel" /></x-ui.button>
                             </div>
                         </div>
-                        <p class="text-[11px] text-ink-muted"><x-ui.t fil="Itinatala ang bawat pagtingin ng contact ng guardian, kasama ang iyong pangalan at dahilan." en="Each view of a guardian's contact is logged with your name and the reason." /></p>
+                        <p class="text-[10.5px] text-ink-muted"><x-ui.t fil="Itinatala ang bawat pagtingin ng contact ng guardian, kasama ang iyong pangalan at dahilan." en="Each view of a guardian's contact is logged with your name and the reason." /></p>
                     </div>
 
                     <div x-show="!officer?.guardian_available && !officer?.guardian_withheld" class="mt-1 text-sm text-ink-body">
@@ -232,7 +232,7 @@
 
         <details class="mt-6 rounded-2xl border border-slate-200 bg-white/60 p-3.5 text-sm text-ink-body" data-testid="verify-safety">
             <summary class="cursor-pointer select-none font-semibold text-ink flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-brand-600"></i><x-ui.t fil="Paano makaiwas sa pekeng dokumento" en="How to avoid a fake document" /></summary>
-            <ul class="mt-2 space-y-1.5 text-[13px] list-disc pl-5">
+            <ul class="mt-2 space-y-1.5 text-[12.5px] list-disc pl-5">
                 <li><x-ui.t fil="Laging ihambing ang pangalan, layunin at petsa rito sa nakasulat sa papel. Ang isang code ay para sa iisang tao at iisang dokumento lang." en="Always compare the name, purpose and dates here with what is on the paper. One code belongs to one person and one document only." /></li>
                 <li><x-ui.t fil="Tingnan ang address sa itaas ng browser: dapat ito ang opisyal na website ng LGU Pilar, hindi kahawig lang." en="Check the address at the top of the browser: it must be LGU Pilar's official website, not a look-alike." /></li>
                 <li><x-ui.t fil="Kung ang may-ari mismo ang nagbigay ng link, i-type mo na lang ang code dito sa halip na buksan ang link." en="If the holder sent you a link, type the code here yourself instead of opening the link." /></li>

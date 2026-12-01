@@ -46,7 +46,7 @@
                                 <p class="text-xs text-rose-700 break-words" x-show="!c.ok && c.detail" x-text="c.detail"></p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
-                                <span class="text-[11px] text-ink-muted tabular-nums" x-text="c.latency"></span>
+                                <span class="text-[10.5px] text-ink-muted tabular-nums" x-text="c.latency"></span>
                                 <span class="{{ $pill }}" :class="c.ok ? @js($tones['emerald']) : @js($tones['rose'])" x-text="c.ok ? 'OK' : 'Failing'"></span>
                             </div>
                         </li>
@@ -75,12 +75,12 @@
                 </div>
                 <p class="text-xs text-slate-600" x-text="scheduler.text"></p>
                 <dl class="mt-2 grid grid-cols-2 gap-2 text-sm">
-                    <div class="rounded-xl bg-slate-50 px-3 py-2"><dt class="text-[11px] text-ink-muted">Jobs waiting</dt><dd class="font-semibold text-slate-700 tabular-nums" x-text="scheduler.queued ?? '—'"></dd></div>
-                    <div class="rounded-xl px-3 py-2" :class="scheduler.failed > 0 ? 'bg-rose-50' : 'bg-slate-50'"><dt class="text-[11px] text-ink-muted">Jobs failed</dt><dd class="font-semibold tabular-nums" :class="scheduler.failed > 0 ? 'text-rose-700' : 'text-slate-700'" x-text="scheduler.failed ?? '—'"></dd></div>
+                    <div class="rounded-xl bg-slate-50 px-3 py-2"><dt class="text-[10.5px] text-ink-muted">Jobs waiting</dt><dd class="font-semibold text-slate-700 tabular-nums" x-text="scheduler.queued ?? '—'"></dd></div>
+                    <div class="rounded-xl px-3 py-2" :class="scheduler.failed > 0 ? 'bg-rose-50' : 'bg-slate-50'"><dt class="text-[10.5px] text-ink-muted">Jobs failed</dt><dd class="font-semibold tabular-nums" :class="scheduler.failed > 0 ? 'text-rose-700' : 'text-slate-700'" x-text="scheduler.failed ?? '—'"></dd></div>
                 </dl>
                 {{-- What the scheduler runs, as it last recorded it (background.scheduled). --}}
-                <p class="text-[11px] font-semibold text-ink-muted mt-3 mb-1">Runs on the schedule</p>
-                <ul class="text-[11px] text-ink-muted space-y-0.5">
+                <p class="text-[10.5px] font-semibold text-ink-muted mt-3 mb-1">Runs on the schedule</p>
+                <ul class="text-[10.5px] text-ink-muted space-y-0.5">
                     <template x-for="j in scheduledJobs" :key="j.key">
                         <li><span class="font-medium text-slate-600" x-text="j.when"></span>: <span x-text="j.label"></span><span x-show="j.next" x-text="' (next: ' + j.next + ')'"></span></li>
                     </template>

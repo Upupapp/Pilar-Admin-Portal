@@ -111,7 +111,7 @@
                     <span :class="statusBadge(a.status)" x-text="a.status"></span>
                     <span x-show="a.expired && a.status === 'Released'" class="sk-pill sk-p-slate">Expired: residents no longer see it</span>
                     <span class="sk-tag" x-text="a.type"></span>
-                    <span class="sk-b text-[13px] ml-1 truncate" x-text="a.title?.en"></span>
+                    <span class="sk-b text-[12.5px] ml-1 truncate" x-text="a.title?.en"></span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 text-xs sk-muted">
                     <span class="inline-flex items-center gap-1">
@@ -227,7 +227,7 @@
         <template x-for="h in hotlines" :key="h.id">
             <li class="flex flex-wrap items-center gap-2.5 px-3.5 py-2 border-b border-[#EEF2F7] last:border-b-0 hover:bg-[#F8FAFE]">
                 <div class="flex-grow min-w-0">
-                    <p class="sk-b text-[12.5px]" x-text="h.office"></p>
+                    <p class="sk-b text-[12px]" x-text="h.office"></p>
                     <p class="sk-sub"><span x-text="h.position" x-show="h.position"></span><span x-show="h.position"> · </span><span class="sk-mono" style="color: #1D4ED8;" x-text="h.contact"></span></p>
                 </div>
                 <button type="button" x-show="can('sakuna_alerts', 'edit') && archivingHotline !== h.id" @click="startHotline(h)" class="sk-iconbtn sk-iconbtn-bare" :aria-label="'Edit ' + h.office" title="Edit"><i data-lucide="pencil"></i></button>

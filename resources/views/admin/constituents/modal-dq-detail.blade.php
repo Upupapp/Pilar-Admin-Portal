@@ -22,7 +22,7 @@
 
                     {{-- Type chip --}}
                     <span
-                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ring-1"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-medium ring-1"
                         :class="{
                             'text-rose-700 bg-rose-50 ring-rose-200':       selectedDQIssue?.type === 'Duplicate Suspected',
                             'text-orange-700 bg-orange-50 ring-orange-200': selectedDQIssue?.type === 'Orphaned Record',
@@ -33,7 +33,7 @@
 
                     {{-- Severity badge --}}
                     <span
-                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1"
                         :class="selectedDQIssue ? severityBadge(selectedDQIssue.severity) : ''"
                         x-text="selectedDQIssue?.severity"
                     ></span>
@@ -73,7 +73,7 @@
 
             {{-- ── SECTION 1: Record Context ──────────────────────────────── --}}
             <section>
-                <h3 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
+                <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
                     <i data-lucide="file-user" class="w-3.5 h-3.5"></i>
                     Record Context
                 </h3>
@@ -82,15 +82,15 @@
                 <div class="rounded-xl bg-navy-900/[0.03] border border-navy-900/10 p-4 space-y-3">
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-ink-muted font-medium">Record ID</span>
+                            <span class="text-[10.5px] text-ink-muted font-medium">Record ID</span>
                             <code
-                                class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-mono font-semibold text-ink"
+                                class="px-2 py-0.5 rounded bg-slate-100 text-[10.5px] font-mono font-semibold text-ink"
                                 x-text="selectedDQIssue?.record"
                             ></code>
                         </div>
                         <span class="text-ink-faint">·</span>
                         <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-ink-muted font-medium">Record Name</span>
+                            <span class="text-[10.5px] text-ink-muted font-medium">Record Name</span>
                             <span
                                 class="text-sm font-semibold text-ink"
                                 x-text="dqRecordName(selectedDQIssue?.record) || '—'"
@@ -100,7 +100,7 @@
 
                     {{-- Description --}}
                     <div class="pt-3 border-t border-slate-200/60">
-                        <p class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-1.5">Description</p>
+                        <p class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-1.5">Description</p>
                         <p
                             class="text-sm text-slate-700 leading-relaxed"
                             x-text="selectedDQIssue?.description || 'No description provided.'"
@@ -111,7 +111,7 @@
 
             {{-- ── SECTION 2: Issue Details ────────────────────────────────── --}}
             <section>
-                <h3 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
+                <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
                     <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
                     Issue Details
                 </h3>
@@ -132,7 +132,7 @@
                         <dt class="text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Severity</dt>
                         <dd>
                             <span
-                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1"
+                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1"
                                 :class="selectedDQIssue ? severityBadge(selectedDQIssue.severity) : ''"
                                 x-text="selectedDQIssue?.severity"
                             ></span>
@@ -163,7 +163,7 @@
                         </dd>
                         <div x-show="can('const_data_quality','assign') && selectedDQIssue?.status !== 'Resolved'" class="flex items-center gap-1.5">
                             <select aria-label="Assign to encoder" x-model="assignEncoderId"
-                                class="min-w-0 flex-1 text-[11px] rounded-xl py-1 px-1.5 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
+                                class="min-w-0 flex-1 text-[10.5px] rounded-xl py-1 px-1.5 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                                 <option value="">Assign to…</option>
                                 <template x-for="e in encoders" :key="e.id">
                                     <option :value="e.id" x-text="e.name + ' (' + e.employee_id + ')'"></option>
@@ -172,7 +172,7 @@
                             <button
                                 @click="assignDQIssue(selectedDQIssue, assignEncoderId); assignEncoderId = ''"
                                 :disabled="!assignEncoderId"
-                                class="shrink-0 px-2 py-1 rounded-xl text-[11px] font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 ring-1 ring-brand-200 transition disabled:opacity-40 disabled:pointer-events-none"
+                                class="shrink-0 px-2 py-1 rounded-xl text-[10.5px] font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 ring-1 ring-brand-200 transition disabled:opacity-40 disabled:pointer-events-none"
                             >Go</button>
                         </div>
                     </div>
@@ -191,7 +191,7 @@
                         <dt class="text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Status</dt>
                         <dd>
                             <span
-                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ring-1"
+                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium ring-1"
                                 :class="{
                                     'text-rose-700 bg-rose-50 ring-rose-200':           selectedDQIssue?.status === 'Open',
                                     'text-amber-700 bg-amber-50 ring-amber-200':        selectedDQIssue?.status === 'In Review',
@@ -207,7 +207,7 @@
 
             {{-- ── SECTION 3: Merge Candidate (only if present) ────────────── --}}
             <section x-show="selectedDQIssue?.merge_candidate" x-cloak>
-                <h3 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
+                <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
                     <i data-lucide="git-merge" class="w-3.5 h-3.5 text-rose-500"></i>
                     Possible Duplicate Found
                 </h3>
@@ -217,7 +217,7 @@
                     {{-- Candidate card --}}
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div>
-                            <p class="text-[11px] text-rose-600 font-semibold uppercase tracking-wider mb-1">
+                            <p class="text-[10.5px] text-rose-600 font-semibold uppercase tracking-wider mb-1">
                                 {{-- The older record this one repeats (#15). --}}
                                 Original Record (older)
                             </p>
@@ -247,7 +247,7 @@
 
             {{-- ── SECTION 4: Resolve ───────────────────────────────────────── --}}
             <section x-show="can('const_data_quality','resolve') && selectedDQIssue?.status !== 'Resolved'" x-cloak>
-                <h3 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
+                <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
                     <i data-lucide="circle-check" class="w-3.5 h-3.5 text-emerald-500"></i>
                     Resolve This Issue
                 </h3>

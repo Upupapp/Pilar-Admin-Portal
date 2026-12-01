@@ -31,14 +31,14 @@
         'inputSm' => 'w-full rounded-2xl border-0 surface-pressed-sm py-2 px-3.5 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard',
         'search' => 'w-full rounded-2xl border-0 surface-pressed-sm py-2 pl-9 pr-3 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard',
         'select' => 'text-xs rounded-2xl py-2 pl-3 pr-8 border-0 surface-pressed-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none',
-        'th' => 'px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted',
+        'th' => 'px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted',
         'iconBtn' => 'p-1.5 rounded-xl text-ink-muted hover:text-navy-700 hover:bg-slate-100 disabled:opacity-25 disabled:pointer-events-none transition-colors',
         'iconBtnDanger' => 'p-1.5 rounded-xl text-ink-faint hover:text-rose-600 hover:bg-rose-50 transition-colors',
         'note' => 'flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600',
         'lock' => 'flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-ink-muted',
         'warn' => 'flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800',
         'error' => 'text-xs text-rose-600 mt-1',
-        'pill' => 'inline-flex items-center gap-1.5 text-[11px] font-semibold rounded-full px-2.5 py-0.5 ring-1 ring-inset whitespace-nowrap',
+        'pill' => 'inline-flex items-center gap-1.5 text-[10.5px] font-semibold rounded-full px-2.5 py-0.5 ring-1 ring-inset whitespace-nowrap',
     ];
     // Status pill colours by tone; the words beside them carry the meaning.
     $tones = [
@@ -349,7 +349,7 @@
                             <div>
                                 <p class="text-sm text-slate-600">pilar-seal.png</p>
                                 <p class="text-xs text-ink-muted mt-0.5">512×512px · PNG · Used across both portals</p>
-                                <p class="text-[11px] text-ink-muted mt-2">To change the seal, send the new image to the ICT Office: it is part of the site, not a setting.</p>
+                                <p class="text-[10.5px] text-ink-muted mt-2">To change the seal, send the new image to the ICT Office: it is part of the site, not a setting.</p>
                             </div>
                         </div>
                     </x-ui.card>
@@ -368,7 +368,7 @@
                                 </select>
                             </div>
                             <x-ui.input name="municipality_name" label="Municipality Name" placeholder="Pilar" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Pilar." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
-                            <p class="text-[11px] text-ink-muted" x-show="current?.version">Current version <span x-text="current?.version"></span><span x-show="current?.effective_date"> · effective <span x-text="current?.effective_date"></span></span></p>
+                            <p class="text-[10.5px] text-ink-muted" x-show="current?.version">Current version <span x-text="current?.version"></span><span x-show="current?.effective_date"> · effective <span x-text="current?.effective_date"></span></span></p>
                             <x-ui.button icon="check" x-bind:disabled="saving" @click="save()" x-show="can('set_branding','edit')" x-text="saving ? 'Publishing…' : 'Publish new version'"></x-ui.button>
                         </div>
                     </x-ui.card>

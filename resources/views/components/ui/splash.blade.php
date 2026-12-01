@@ -36,16 +36,16 @@
     </div>
 
     <div class="splash-rise relative -mt-[22px] flex flex-col items-center text-center" style="animation-delay: .25s">
-        <p class="text-[26px] font-extrabold tracking-[-.01em] text-ink">Pilar Admin Portal</p>
-        <p class="mt-1.5 text-[14.5px] text-ink-muted">Municipality of Pilar · Province of Sorsogon</p>
+        <p class="text-[24px] font-extrabold tracking-[-.01em] text-ink">Pilar Admin Portal</p>
+        <p class="mt-1.5 text-[13.5px] text-ink-muted">Municipality of Pilar · Province of Sorsogon</p>
     </div>
 
     <div class="splash-rise relative mt-9 flex flex-col items-center gap-3" style="animation-delay: .45s">
         <div role="progressbar" aria-label="Loading" class="relative w-60 h-1 rounded-full overflow-hidden bg-well">
             <div class="splash-bar absolute inset-y-0 left-0 w-2/5 rounded-full bg-[linear-gradient(90deg,#1766c4,#2e8b3a,#f9b233,#d90102)]"></div>
         </div>
-        <p class="text-[13px] font-medium text-ink-muted">Loading the portal…</p>
+        <p class="text-[12.5px] font-medium text-ink-muted">Loading the portal…</p>
     </div>
 
-    <p class="splash-rise absolute inset-x-0 bottom-8 text-center text-[12.5px] text-ink-muted" style="animation-delay: .6s">LGU Digital Platform · for LGU personnel</p>
+    <p class="splash-rise absolute inset-x-0 bottom-8 text-center text-[12px] text-ink-muted" style="animation-delay: .6s">LGU Digital Platform · for LGU personnel</p>
 </div>

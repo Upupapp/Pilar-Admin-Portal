@@ -15,7 +15,7 @@
         class="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed px-4 py-6 text-center cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-brand-100"
         :class="dragging ? 'border-brand-400 bg-brand-50' : 'border-brand-600/20 hover:bg-white/70'">
         <span class="flex items-center gap-2 text-sm font-semibold text-brand-700"><i data-lucide="image-plus" class="w-4 h-4"></i>Choose or drop a picture</span>
-        <span class="text-[11px] text-ink-muted" x-text="hint()"></span>
+        <span class="text-[10.5px] text-ink-muted" x-text="hint()"></span>
         <input type="file" class="sr-only" :accept="accept" aria-labelledby="{{ $fieldId }}-label" @change="pick($event.target.files); $event.target.value = ''">
     </label>
 
@@ -37,10 +37,10 @@
                 <input type="file" class="sr-only" :accept="accept" aria-label="Replace the picture" @change="pick($event.target.files); $event.target.value = ''">
             </label>
             <button type="button" @click="remove()" class="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Remove</button>
-            <span x-show="item && item.width && item.height" class="text-[11px] text-ink-muted tabular-nums" x-text="item ? item.width + ' × ' + item.height + ' px' : ''"></span>
+            <span x-show="item && item.width && item.height" class="text-[10.5px] text-ink-muted tabular-nums" x-text="item ? item.width + ' × ' + item.height + ' px' : ''"></span>
         </div>
     </div>
-    <p x-show="item && item.status === 'error' && kept" x-cloak class="text-[11px] text-ink-muted">The picture saved before is kept until a new one is in.</p>
-    <p x-show="notice" x-cloak role="alert" class="text-[11px] text-rose-700" x-text="notice"></p>
-    <p x-show="warning" x-cloak class="text-[11px] text-amber-800" x-text="warning"></p>
+    <p x-show="item && item.status === 'error' && kept" x-cloak class="text-[10.5px] text-ink-muted">The picture saved before is kept until a new one is in.</p>
+    <p x-show="notice" x-cloak role="alert" class="text-[10.5px] text-rose-700" x-text="notice"></p>
+    <p x-show="warning" x-cloak class="text-[10.5px] text-amber-800" x-text="warning"></p>
 </div>

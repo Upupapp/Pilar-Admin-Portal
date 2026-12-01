@@ -140,7 +140,7 @@
 
             {{-- ── FIELD COMPARISON (read-only) ─────────────────────────────── --}}
             <div>
-                <h3 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
+                <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3 flex items-center gap-2">
                     <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
                     Field-by-Field Comparison
                 </h3>
@@ -150,55 +150,55 @@
                     <table class="min-w-full text-sm">
                         <thead class="bg-slate-50 border-b border-slate-200">
                             <tr>
-                                <th class="px-4 py-2.5 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] w-32">Field</th>
-                                <th class="px-4 py-2.5 text-left text-[11px] font-semibold text-brand-600 uppercase tracking-wider">Record A</th>
-                                <th class="px-4 py-2.5 text-left text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Record B</th>
+                                <th class="px-4 py-2.5 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] w-32">Field</th>
+                                <th class="px-4 py-2.5 text-left text-[10.5px] font-semibold text-brand-600 uppercase tracking-wider">Record A</th>
+                                <th class="px-4 py-2.5 text-left text-[10.5px] font-semibold text-rose-600 uppercase tracking-wider">Record B</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-brand-600/[.08] bg-white">
 
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Full Name</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Full Name</td>
                                 <td class="px-4 py-2.5 text-sm font-medium text-ink" x-text="dqRecord(selectedDQIssue?.record)?.name || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm font-medium text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.name || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Barangay</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Barangay</td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.record)?.barangay || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.barangay || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Sex</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Sex</td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.record)?.sex || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.sex || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Date of Birth</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Date of Birth</td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.record)?.dob || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.dob || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Civil Status</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Civil Status</td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.record)?.civil_status || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.civil_status || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Contact No.</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Contact No.</td>
                                 <td class="px-4 py-2.5 text-sm font-mono text-ink" x-text="dqRecord(selectedDQIssue?.record)?.contact || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm font-mono text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.contact || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Household</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Household</td>
                                 <td class="px-4 py-2.5 text-sm font-mono text-ink" x-text="dqRecord(selectedDQIssue?.record)?.household?.ref || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm font-mono text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.household?.ref || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Family</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Family</td>
                                 <td class="px-4 py-2.5 text-sm font-mono text-ink" x-text="dqRecord(selectedDQIssue?.record)?.family?.ref || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm font-mono text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.family?.ref || '—'"></td>
                             </tr>
                             <tr class="even:bg-slate-50/50">
-                                <td class="px-4 py-2.5 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Verification</td>
+                                <td class="px-4 py-2.5 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Verification</td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.record)?.verification || '—'"></td>
                                 <td class="px-4 py-2.5 text-sm text-ink" x-text="dqRecord(selectedDQIssue?.merge_candidate)?.verification || '—'"></td>
                             </tr>
@@ -210,7 +210,7 @@
 
             {{-- ── NOTE ──────────────────────────────────────────────────────── --}}
             <div>
-                <label class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-1.5 block" for="merge-note">Note (optional)</label>
+                <label class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-1.5 block" for="merge-note">Note (optional)</label>
                 <textarea id="merge-note" x-model="note" rows="2"
                     placeholder="Why these are the same person, or anything the next reviewer should know."
                     class="w-full text-sm rounded-xl p-3 placeholder-slate-400 text-ink focus:outline-none transition border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100"
@@ -244,7 +244,7 @@
 
             {{-- Right: Merge confirmation --}}
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-                <p class="text-[11px] text-ink-muted text-center sm:text-right hidden sm:block">
+                <p class="text-[10.5px] text-ink-muted text-center sm:text-right hidden sm:block">
                     Keeping <span class="font-semibold text-ink" x-text="(keep === 'A' ? dqRecordName(selectedDQIssue?.record) : dqRecordName(selectedDQIssue?.merge_candidate)) || 'record'"></span>
                 </p>
                 <button

@@ -24,7 +24,7 @@
         'inputSm' => 'w-full rounded-2xl border-0 surface-pressed-sm py-2 px-3.5 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard',
         'search' => 'w-full rounded-2xl border-0 surface-pressed-sm py-2 pl-9 pr-3 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard',
         'select' => 'text-xs rounded-2xl py-2 pl-3 pr-8 border-0 surface-pressed-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none',
-        'th' => 'px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted',
+        'th' => 'px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted',
         'iconBtn' => 'p-1.5 rounded-xl text-ink-muted hover:text-navy-700 hover:bg-slate-100 disabled:opacity-25 disabled:pointer-events-none transition-colors',
         'iconBtnDanger' => 'p-1.5 rounded-xl text-ink-faint hover:text-rose-600 hover:bg-rose-50 transition-colors',
         'note' => 'flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600',
@@ -86,22 +86,22 @@
                         <tr class="hover:bg-white/60 transition-colors cursor-pointer group" @click="edit(s)">
                             <td class="px-4 py-3 min-w-[11rem]">
                                 <p class="text-slate-700 font-medium group-hover:text-brand-600 transition-colors" x-text="s.name"></p>
-                                <p class="text-[11px] text-ink-muted" x-text="[s.category, s.staff_only ? 'Office only' : '', s.sensitive ? 'Confidential' : ''].filter(Boolean).join(' · ')"></p>
-                                <p class="text-[11px] text-ink-muted md:hidden" x-text="s.office"></p>
-                                <p class="text-[11px] text-ink-muted sm:hidden" x-text="(s.fee || 'No fee set') + (s.days ? ' · ' + s.days : '')"></p>
+                                <p class="text-[10.5px] text-ink-muted" x-text="[s.category, s.staff_only ? 'Office only' : '', s.sensitive ? 'Confidential' : ''].filter(Boolean).join(' · ')"></p>
+                                <p class="text-[10.5px] text-ink-muted md:hidden" x-text="s.office"></p>
+                                <p class="text-[10.5px] text-ink-muted sm:hidden" x-text="(s.fee || 'No fee set') + (s.days ? ' · ' + s.days : '')"></p>
                             </td>
                             <td class="px-4 py-3 text-ink-muted hidden md:table-cell" x-text="s.office"></td>
                             <td class="px-4 py-3 hidden sm:table-cell">
                                 <p class="text-slate-700" x-text="s.fee || '—'"></p>
-                                <p class="text-[11px] text-ink-muted" x-text="s.days || ''"></p>
+                                <p class="text-[10.5px] text-ink-muted" x-text="s.days || ''"></p>
                             </td>
-                            <td class="px-4 py-3 text-[11px] text-ink-muted hidden lg:table-cell" x-text="'v' + (s.version || 1) + ' · ' + plural(s.requirements, 'document', 'documents') + ' · ' + plural(s.steps, 'step', 'steps')"></td>
+                            <td class="px-4 py-3 text-[10.5px] text-ink-muted hidden lg:table-cell" x-text="'v' + (s.version || 1) + ' · ' + plural(s.requirements, 'document', 'documents') + ' · ' + plural(s.steps, 'step', 'steps')"></td>
                             <td class="px-4 py-3">
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset whitespace-nowrap" :class="s.active ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-slate-100 text-slate-600 ring-slate-200'">
+                                <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset whitespace-nowrap" :class="s.active ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-slate-100 text-slate-600 ring-slate-200'">
                                     <span class="w-1.5 h-1.5 rounded-full" :class="s.active ? 'bg-emerald-500' : 'bg-slate-400'"></span>
                                     <span x-text="s.active ? 'Offered' : 'Switched off'"></span>
                                 </span>
-                                <span x-show="s.policy_blocked" class="block mt-1 text-[10.5px] font-medium text-amber-700">Awaiting LGU ruling</span>
+                                <span x-show="s.policy_blocked" class="block mt-1 text-[10px] font-medium text-amber-700">Awaiting LGU ruling</span>
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <button type="button" @click.stop="edit(s)" :aria-label="(canEdit ? 'Edit ' : 'View ') + s.name" class="p-1.5 rounded-lg text-ink-muted hover:text-brand-600 hover:bg-white/70 transition-colors"><i data-lucide="pencil" class="w-4 h-4"></i></button>
@@ -125,15 +125,15 @@
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-base font-bold text-ink break-words" x-text="svc.name"></p>
-                        <p class="text-[11px] text-ink-muted font-mono break-all" x-text="svc.key"></p>
+                        <p class="text-[10.5px] text-ink-muted font-mono break-all" x-text="svc.key"></p>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-slate-100 text-slate-600" x-text="'Version ' + (svc.current?.version || 1)"></span>
+                        <span class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-slate-100 text-slate-600" x-text="'Version ' + (svc.current?.version || 1)"></span>
                         {{-- The welfare round's marks (2026-10-29): filed by officers only, records kept to the office. --}}
-                        <span x-show="svc.staff_only" x-cloak class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-amber-50 text-amber-700" title="Filed only by officers; residents do not see it in their list.">Office only</span>
-                        <span x-show="svc.sensitive" x-cloak class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-rose-50 text-rose-700" title="Its records are shown only to officers of its own office.">Confidential</span>
-                        <span x-show="['counseling', 'session', 'referral'].includes(svc.processing_kind)" x-cloak class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-indigo-50 text-indigo-700" x-text="({ counseling: 'Counseling', session: 'Group session', referral: 'Letter or report' })[svc.processing_kind] || ''"></span>
-                        <span class="text-[11px] font-semibold rounded-full px-2 py-0.5" :class="svc.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'" x-text="svc.active ? 'Offered' : 'Switched off'"></span>
+                        <span x-show="svc.staff_only" x-cloak class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-amber-50 text-amber-700" title="Filed only by officers; residents do not see it in their list.">Office only</span>
+                        <span x-show="svc.sensitive" x-cloak class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-rose-50 text-rose-700" title="Its records are shown only to officers of its own office.">Confidential</span>
+                        <span x-show="['counseling', 'session', 'referral'].includes(svc.processing_kind)" x-cloak class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-indigo-50 text-indigo-700" x-text="({ counseling: 'Counseling', session: 'Group session', referral: 'Letter or report' })[svc.processing_kind] || ''"></span>
+                        <span class="text-[10.5px] font-semibold rounded-full px-2 py-0.5" :class="svc.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'" x-text="svc.active ? 'Offered' : 'Switched off'"></span>
                     </div>
                 </div>
 
@@ -169,7 +169,7 @@
                             <template x-if="isBarangayService">
                                 <p class="text-sm text-slate-700 py-2.5 px-4 rounded-2xl bg-slate-50">Barangay Office (each barangay's own hall)</p>
                             </template>
-                            <p class="text-[11px] text-ink-muted mt-1" x-text="isBarangayService ? 'A barangay certificate stays with the barangays: it cannot move to a municipal office.' : (officeLocked ? 'The office you work in: it stays there.' : 'From the Departments list under User Management.')"></p>
+                            <p class="text-[10.5px] text-ink-muted mt-1" x-text="isBarangayService ? 'A barangay certificate stays with the barangays: it cannot move to a municipal office.' : (officeLocked ? 'The office you work in: it stays there.' : 'From the Departments list under User Management.')"></p>
                         </div>
                         <div>
                             <label for="svc-category" class="{{ $ui['label'] }}">Category</label>
@@ -198,7 +198,7 @@
                         <div>
                             <label for="svc-fee" class="{{ $ui['label'] }}">Fee</label>
                             <input id="svc-fee" type="text" x-model="rules.fee" maxlength="120" :disabled="rulesLocked" :aria-invalid="feeChanged && feeError ? 'true' : 'false'" aria-describedby="svc-fee-hint" class="{{ $ui['input'] }}">
-                            <p id="svc-fee-hint" class="text-[11px] text-ink-muted mt-1">Free, an amount such as ₱155.00, or a rule such as “₱5.00 base + ₱1.00 per ₱1,000 income”.</p>
+                            <p id="svc-fee-hint" class="text-[10.5px] text-ink-muted mt-1">Free, an amount such as ₱155.00, or a rule such as “₱5.00 base + ₱1.00 per ₱1,000 income”.</p>
                             <p x-show="feeChanged && feeError" x-text="feeError" class="{{ $ui['error'] }}"></p>
                         </div>
                         <div>
@@ -215,7 +215,7 @@
                         <ol class="space-y-1.5">
                             <template x-for="(entry, i) in rules.{{ $listKey }}" :key="'{{ $listKey }}-' + i">
                                 <li class="flex items-center gap-2 rounded-xl bg-slate-50 px-2.5 py-1.5 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-100">
-                                    <span class="w-5 shrink-0 text-right text-[11px] font-semibold text-ink-muted" x-text="(i + 1) + '.'"></span>
+                                    <span class="w-5 shrink-0 text-right text-[10.5px] font-semibold text-ink-muted" x-text="(i + 1) + '.'"></span>
                                     <template x-if="typeof entry !== 'object' || entry === null">
                                         <input type="text" x-model="rules.{{ $listKey }}[i]" :disabled="rulesLocked" :aria-label="'{{ ucfirst($listNoun) }} ' + (i + 1)" class="flex-1 min-w-0 bg-transparent border-0 p-0 py-1 text-sm text-slate-700 focus:outline-none focus:ring-0 disabled:opacity-70">
                                     </template>
@@ -223,7 +223,7 @@
                                     <template x-if="entry && typeof entry === 'object'">
                                         <span class="flex-1 min-w-0" data-conditional-requirement>
                                             <input type="text" x-model="entry.label" :disabled="rulesLocked" :aria-label="'{{ ucfirst($listNoun) }} ' + (i + 1)" class="w-full bg-transparent border-0 p-0 py-1 text-sm text-slate-700 focus:outline-none focus:ring-0 disabled:opacity-70">
-                                            <span class="block text-[11px] text-brand-700" x-text="reqCondition(entry)"></span>
+                                            <span class="block text-[10.5px] text-brand-700" x-text="reqCondition(entry)"></span>
                                         </span>
                                     </template>
                                     <span class="flex items-center shrink-0" x-show="!rulesLocked">
@@ -281,7 +281,7 @@
                                         <input :id="'wf-days-' + i" type="number" min="0" max="365" inputmode="numeric" x-model="st.days" :disabled="rulesLocked" placeholder="—" class="{{ $ui['inputSm'] }} w-full">
                                     </div>
                                 </div>
-                                <p class="pl-8 text-[11px] text-ink-muted" x-text="stepKindHelp(st.kind)"></p>
+                                <p class="pl-8 text-[10.5px] text-ink-muted" x-text="stepKindHelp(st.kind)"></p>
                             </li>
                         </template>
                     </ol>
@@ -324,7 +324,7 @@
                                         <textarea :id="'q-opts-' + i" x-model="f.optionsText" rows="3" :disabled="rulesLocked" class="{{ $ui['inputSm'] }} w-full"></textarea>
                                     </div>
                                 </div>
-                                <p class="pl-8 text-[11px] text-ink-muted" x-show="isKept(f)" x-text="'Kept as it is: ' + keptLabel(f) + '. Its wording can change.'"></p>
+                                <p class="pl-8 text-[10.5px] text-ink-muted" x-show="isKept(f)" x-text="'Kept as it is: ' + keptLabel(f) + '. Its wording can change.'"></p>
                             </li>
                         </template>
                     </ol>
@@ -345,9 +345,9 @@
                             <li class="rounded-2xl border border-brand-600/10 bg-white/60 p-3.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <p class="text-sm font-semibold text-ink" x-text="'Version ' + v.version"></p>
-                                    <span x-show="v.current" class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200">Current</span>
+                                    <span x-show="v.current" class="text-[10px] font-semibold rounded-full px-2 py-0.5 bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200">Current</span>
                                 </div>
-                                <p class="text-[11px] text-ink-muted mt-0.5" x-text="'In force from ' + (when(v.published_at) || 'the start') + ' · ' + v.by"></p>
+                                <p class="text-[10.5px] text-ink-muted mt-0.5" x-text="'In force from ' + (when(v.published_at) || 'the start') + ' · ' + v.by"></p>
                                 <ul class="mt-1.5 space-y-0.5 text-xs text-slate-600 list-disc pl-4">
                                     <template x-for="(c, ci) in v.changes" :key="ci"><li x-text="c"></li></template>
                                 </ul>
@@ -364,7 +364,7 @@
                         <ul class="space-y-1.5">
                             <template x-for="entry in log" :key="entry.id">
                                 <li class="rounded-xl bg-slate-50 px-3 py-2">
-                                    <p class="text-[11px] text-ink-muted" x-text="when(entry.time) + ' · ' + entry.user"></p>
+                                    <p class="text-[10.5px] text-ink-muted" x-text="when(entry.time) + ' · ' + entry.user"></p>
                                     <template x-for="fd in entry.fields" :key="fd.field">
                                         <p class="text-xs text-slate-700 break-words"><span class="font-medium" x-text="fd.label + ':'"></span> <span x-text="fd.from"></span> → <span x-text="fd.to"></span></p>
                                     </template>
@@ -377,7 +377,7 @@
         </template>
 
         <x-slot:footer>
-            <p class="mr-auto hidden sm:block text-[11px] font-medium text-amber-700" x-show="detailsDirty || rulesDirty" x-cloak>Unsaved changes</p>
+            <p class="mr-auto hidden sm:block text-[10.5px] font-medium text-amber-700" x-show="detailsDirty || rulesDirty" x-cloak>Unsaved changes</p>
             <x-ui.button variant="secondary" size="sm" @click="open = false">Close</x-ui.button>
             <x-ui.button size="sm" icon="check" x-show="canEdit && svc && section === 'details'" x-bind:disabled="savingDetails || !detailsDirty" @click="saveDetails()"><span x-text="savingDetails ? 'Saving…' : 'Save details'"></span></x-ui.button>
             <x-ui.button size="sm" icon="upload" x-show="svc && !rulesLocked && ['fee', 'documents', 'steps', 'form'].includes(section)" x-bind:disabled="publishing || !rulesDirty" @click="publish()"><span x-text="publishing ? 'Publishing…' : 'Publish version ' + nextVersion"></span></x-ui.button>
@@ -420,7 +420,7 @@
                             <option value="">Choose a {{ $words['one'] }}…</option>
                             <template x-for="r in likeChoices" :key="r.key"><option :value="r.key" x-text="r.name + ' (' + r.office + ')'" :selected="r.key === draft.permissions_like"></option></template>
                         </select>
-                        <p id="new-svc-like-hint" class="text-[11px] text-ink-muted mt-1">Whoever may process that {{ $words['one'] }} may process this one (Roles and permissions).</p>
+                        <p id="new-svc-like-hint" class="text-[10.5px] text-ink-muted mt-1">Whoever may process that {{ $words['one'] }} may process this one (Roles and permissions).</p>
                     </div>
                 </div>
                 <p x-show="createError" x-text="createError" role="alert" class="{{ $ui['error'] }}"></p>

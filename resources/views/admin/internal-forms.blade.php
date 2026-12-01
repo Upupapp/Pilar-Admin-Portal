@@ -438,11 +438,11 @@
                     <x-ui.table>
                         <thead>
                             <tr class="bg-well/70">
-                                <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Barangay</th>
-                                <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">President</th>
-                                <th class="px-4 py-2.5 text-right text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Members</th>
-                                <th class="px-4 py-2.5 text-right text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Activities</th>
-                                <th class="px-4 py-2.5 text-right text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted"><span class="sr-only">Details</span></th>
+                                <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Barangay</th>
+                                <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">President</th>
+                                <th class="px-4 py-2.5 text-right text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Members</th>
+                                <th class="px-4 py-2.5 text-right text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Activities</th>
+                                <th class="px-4 py-2.5 text-right text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted"><span class="sr-only">Details</span></th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-brand-600/[.08]">
@@ -468,7 +468,7 @@
                                         </template>
                                         <div x-show="b.officers.public_relations_officers.length" class="flex justify-between gap-2"><dt class="text-ink-muted">P.R.O.</dt><dd class="text-right" x-text="b.officers.public_relations_officers.join(', ')"></dd></div>
                                         <div x-show="b.officers.peace_courting_officers.length" class="flex justify-between gap-2"><dt class="text-ink-muted">Peace courting</dt><dd class="text-right" x-text="b.officers.peace_courting_officers.join(', ')"></dd></div>
-                                        <p class="text-[11px] text-ink-muted pt-1" x-text="'From ' + b.officers.ref + ' · ' + (b.officers.submitted || '')"></p>
+                                        <p class="text-[10.5px] text-ink-muted pt-1" x-text="'From ' + b.officers.ref + ' · ' + (b.officers.submitted || '')"></p>
                                     </dl>
                                 </template>
                                 <p x-show="!b.officers" class="text-xs text-ink-muted">File the "ERPAT Association Officers" form for this barangay.</p>
@@ -477,7 +477,7 @@
                                 <p class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-2">Members</p>
                                 <ul class="text-sm space-y-1 max-h-56 overflow-y-auto">
                                     <template x-for="m in b.members" :key="m.ref">
-                                        <li class="flex justify-between gap-2"><span class="text-ink-body" x-text="m.name"></span><span class="text-[11px] text-ink-muted" x-text="[m.occupation, m.status].filter(Boolean).join(' · ')"></span></li>
+                                        <li class="flex justify-between gap-2"><span class="text-ink-body" x-text="m.name"></span><span class="text-[10.5px] text-ink-muted" x-text="[m.occupation, m.status].filter(Boolean).join(' · ')"></span></li>
                                     </template>
                                 </ul>
                                 <p x-show="!b.members.length" class="text-xs text-ink-muted">No ERPAT membership registrations from this barangay yet.</p>
@@ -486,7 +486,7 @@
                                 <p class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-2">Activities</p>
                                 <ul class="text-sm space-y-1.5">
                                     <template x-for="a in b.activities" :key="a.ref">
-                                        <li><p class="text-ink-body" x-text="a.activity || a.ref"></p><p class="text-[11px] text-ink-muted" x-text="[a.date, a.venue, a.attendees + ' attended'].filter(Boolean).join(' · ')"></p></li>
+                                        <li><p class="text-ink-body" x-text="a.activity || a.ref"></p><p class="text-[10.5px] text-ink-muted" x-text="[a.date, a.venue, a.attendees + ' attended'].filter(Boolean).join(' · ')"></p></li>
                                     </template>
                                 </ul>
                                 <p x-show="!b.activities.length" class="text-xs text-ink-muted">No activity attendance filed yet.</p>
@@ -498,17 +498,17 @@
                         <x-ui.table>
                             <thead>
                                 <tr class="bg-well/70">
-                                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Meeting</th>
-                                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Date</th>
-                                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Venue</th>
-                                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Next</th>
-                                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
+                                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Meeting</th>
+                                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Date</th>
+                                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Venue</th>
+                                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Next</th>
+                                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-brand-600/[.08]">
                                 <template x-for="m in assoc.meetings" :key="m.ref">
                                     <tr>
-                                        <td class="px-4 py-2.5"><p class="text-ink-body" x-text="m.kind + (m.meeting_no ? ' #' + m.meeting_no : '')"></p><p class="text-[11px] font-mono text-ink-muted" x-text="m.ref"></p></td>
+                                        <td class="px-4 py-2.5"><p class="text-ink-body" x-text="m.kind + (m.meeting_no ? ' #' + m.meeting_no : '')"></p><p class="text-[10.5px] font-mono text-ink-muted" x-text="m.ref"></p></td>
                                         <td class="px-4 py-2.5" x-text="m.date || '—'"></td>
                                         <td class="px-4 py-2.5 hidden sm:table-cell" x-text="m.venue || '—'"></td>
                                         <td class="px-4 py-2.5 hidden md:table-cell" x-text="m.next || '—'"></td>
@@ -548,18 +548,18 @@
         <!-- Submitted forms: what the server shows this officer (the banner above says whose) -->
         <div class="flex items-center gap-3 mb-3">
             <h3 class="text-sm font-semibold text-ink">Recent submissions</h3>
-            <span class="text-[11px] text-ink-muted" x-text="filteredSubmitted.length + ' total'"></span>
+            <span class="text-[10.5px] text-ink-muted" x-text="filteredSubmitted.length + ' total'"></span>
         </div>
         <x-ui.table>
             <thead>
                 <tr class="bg-well/70">
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Reference</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Form</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Office</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden lg:table-cell">Submitted By</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Date</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Action</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Reference</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Form</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Office</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden lg:table-cell">Submitted By</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Date</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Action</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-brand-600/[.08]">
@@ -568,7 +568,7 @@
                         <td class="px-4 py-3 font-mono text-xs text-ink-muted" x-text="s.ref"></td>
                         <td class="px-4 py-3 text-slate-700 font-medium">
                             <span x-text="s.form"></span>
-                            <span x-show="s.barangay" class="block text-[11px] font-normal text-ink-muted" x-text="'Brgy. ' + s.barangay"></span>
+                            <span x-show="s.barangay" class="block text-[10.5px] font-normal text-ink-muted" x-text="'Brgy. ' + s.barangay"></span>
                         </td>
                         <td class="px-4 py-3 text-ink-muted hidden md:table-cell" x-text="s.office"></td>
                         <td class="px-4 py-3 text-ink-muted hidden lg:table-cell" x-text="s.submitted_by"></td>
@@ -584,7 +584,7 @@
                                 <span class="text-slate-200" aria-hidden="true">·</span>
                                 <button type="button" @click="startDecision(s, 'reject')" class="text-xs font-semibold text-rose-600 hover:underline">Reject</button>
                             </div>
-                            <span x-show="!mayDecide(s) && s.step" class="text-[11px] text-ink-muted" x-text="'Waiting on ' + (s.step?.office || s.step?.label || 'the next step')"></span>
+                            <span x-show="!mayDecide(s) && s.step" class="text-[10.5px] text-ink-muted" x-text="'Waiting on ' + (s.step?.office || s.step?.label || 'the next step')"></span>
                         </td>
                     </tr>
                 </template>
@@ -608,7 +608,7 @@
                 </div>
                 <div x-show="decisionLoading" class="space-y-2"><x-ui.skeleton class="h-10" /></div>
                 <div x-show="!decisionLoading && decisionFields.length" x-cloak class="space-y-3 max-h-[46vh] overflow-y-auto scrollbar-thin pr-1" data-step-part>
-                    <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">This step’s part of the form</p>
+                    <p class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted">This step’s part of the form</p>
                     <div class="grid grid-cols-1 gap-3">
                         <template x-for="f in decisionFields" :key="f.key">
                             <x-admin.internal-forms.field-input model="decisionData" />
@@ -638,7 +638,7 @@
                 <div class="flex items-center gap-3 px-5 py-3.5 border-b border-brand-600/10">
                     <div class="min-w-0">
                         <h3 id="if-view-title" class="text-sm font-semibold text-ink truncate" x-text="viewing ? viewing.form + ' · ' + viewing.ref : ''"></h3>
-                        <p class="text-[11px] text-ink-muted" x-text="viewing?.status || ''"></p>
+                        <p class="text-[10.5px] text-ink-muted" x-text="viewing?.status || ''"></p>
                     </div>
                     <button type="button" @click="viewing = null" class="ml-auto text-ink-muted hover:text-ink" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
@@ -683,7 +683,7 @@
                         </div>
 
                         {{-- Approval chain, from the form's own real definition --}}
-                        <div x-show="(selectedForm.approval_chain || []).length" x-cloak class="flex flex-wrap items-center gap-1.5 mb-5 text-[11px] text-ink-muted">
+                        <div x-show="(selectedForm.approval_chain || []).length" x-cloak class="flex flex-wrap items-center gap-1.5 mb-5 text-[10.5px] text-ink-muted">
                             <span class="font-medium text-slate-600">Routes to:</span>
                             <template x-for="(step, idx) in (selectedForm.approval_chain || [])" :key="step.step">
                                 <span class="inline-flex items-center gap-1.5">
@@ -728,13 +728,13 @@
                                     <div>
                                         <div class="flex items-center justify-between mb-2.5">
                                             <label class="block text-xs font-medium text-slate-700" x-text="currentFormStep.field.label"></label>
-                                            <span class="text-[11px] text-ink-muted" x-text="(formData[currentFormStep.field.key] || []).length + ' added'"></span>
+                                            <span class="text-[10.5px] text-ink-muted" x-text="(formData[currentFormStep.field.key] || []).length + ' added'"></span>
                                         </div>
                                         <div class="space-y-2.5">
                                             <template x-for="(row, ri) in (formData[currentFormStep.field.key] || [])" :key="ri">
                                                 <div class="rounded-xl border border-slate-200 bg-slate-50/40 p-3.5">
                                                     <div class="flex items-center justify-between mb-3">
-                                                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-brand-50 rounded-full pl-1.5 pr-2.5 py-1">
+                                                        <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-brand-700 bg-brand-50 rounded-full pl-1.5 pr-2.5 py-1">
                                                             <i :data-lucide="currentFormStep.field.rowIcon || 'list'" class="w-3 h-3"></i>
                                                             <span x-text="row[currentFormStep.field.columns[0].key] || ((currentFormStep.field.rowLabel || 'Entry') + ' ' + (ri + 1))"></span>
                                                         </span>

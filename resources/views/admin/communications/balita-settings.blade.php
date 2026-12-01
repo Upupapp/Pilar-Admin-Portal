@@ -42,7 +42,7 @@
                         </div>
                         </template>
                     </div>
-                    <figcaption class="text-[11px] text-ink-muted" x-text="wm.enabled ? 'Preview: a 2000 × 1500 photo as residents will see it.' : 'No watermark: photos are posted as uploaded.'"></figcaption>
+                    <figcaption class="text-[10.5px] text-ink-muted" x-text="wm.enabled ? 'Preview: a 2000 × 1500 photo as residents will see it.' : 'No watermark: photos are posted as uploaded.'"></figcaption>
                 </figure>
 
                 <fieldset :disabled="!wm.enabled" class="space-y-2 disabled:opacity-50">
@@ -71,7 +71,7 @@
                             </label>
                         @endforeach
                     </div>
-                    <p class="text-[11px] text-ink-muted mt-1.5">A share of the photo's shorter side, so a portrait and a landscape photo carry the same mark. Photos smaller than 320 pixels on a side are left as they are.</p>
+                    <p class="text-[10.5px] text-ink-muted mt-1.5">A share of the photo's shorter side, so a portrait and a landscape photo carry the same mark. Photos smaller than 320 pixels on a side are left as they are.</p>
                 </fieldset>
             </section>
 

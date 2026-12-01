@@ -1195,26 +1195,26 @@
                         @foreach($tabs as $key => $label)
                             <button
                                 type="button" @click="pickTab('{{ $key }}')"
-                                class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap"
+                                class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap"
                                 :class="tab === '{{ $key }}' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'"
                             >{{ $label }}</button>
                         @endforeach
                     </div>
                     <x-admin.scope.queue-chips />
                 </div>
-                <p class="text-[11px] text-ink-muted shrink-0" x-text="filteredRequests.length + ' of ' + requests.length + ' cases'"></p>
+                <p class="text-[10.5px] text-ink-muted shrink-0" x-text="filteredRequests.length + ' of ' + requests.length + ' cases'"></p>
                 {{-- The list holds the newest 2,000 (sweep 2026-11-18: it stopped there without a word). --}}
-                <p x-show="requestsTotal > requests.length" x-cloak class="w-full text-[11px] text-amber-800 bg-amber-50 rounded-lg px-3 py-1.5 flex flex-wrap items-center gap-x-2">
+                <p x-show="requestsTotal > requests.length" x-cloak class="w-full text-[10.5px] text-amber-800 bg-amber-50 rounded-lg px-3 py-1.5 flex flex-wrap items-center gap-x-2">
                     <i data-lucide="info" class="w-3.5 h-3.5"></i>
                     <span x-text="'Showing the newest ' + requests.length.toLocaleString() + ' of ' + requestsTotal.toLocaleString() + ' cases. An older one opens by its reference.'"></span>
                     <button type="button" class="font-medium underline" x-show="search.trim() && !requests.some((r) => r.ref.toLowerCase() === search.trim().toLowerCase())" @click="findByRef(search).then((r) => { if (r) openRequest(r); })">Look Up Reference</button>
                 </p>
-                <p x-show="importFilter" x-cloak class="w-full text-[11px] text-brand-700 bg-brand-50 rounded-lg px-3 py-1.5 flex flex-wrap items-center gap-x-2">
+                <p x-show="importFilter" x-cloak class="w-full text-[10.5px] text-brand-700 bg-brand-50 rounded-lg px-3 py-1.5 flex flex-wrap items-center gap-x-2">
                     <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
                     <span x-text="'Showing the ' + filteredRequests.length.toLocaleString() + ' records imported from ' + importFilter + '.'"></span>
                     <button type="button" class="font-medium underline" @click="importFilter = ''">Show all</button>
                 </p>
-                <p x-show="openOnly || barangayFilter || statusList.length || statusFilter" x-cloak class="w-full text-[11px] text-brand-700 bg-brand-50 rounded-lg px-3 py-1.5 flex flex-wrap items-center gap-x-2">
+                <p x-show="openOnly || barangayFilter || statusList.length || statusFilter" x-cloak class="w-full text-[10.5px] text-brand-700 bg-brand-50 rounded-lg px-3 py-1.5 flex flex-wrap items-center gap-x-2">
                     <span x-text="'Showing ' + (openOnly ? 'open cases' : 'cases') + (statusFilter || statusList.length ? ' that are ' + (statusFilter || statusList.join(', ')) : '') + (barangayFilter ? ' in Brgy. ' + barangayFilter : '') + '.'"></span>
                     <button type="button" class="font-medium underline" @click="openOnly = false; barangayFilter = ''; statusFilter = ''; statusList = []">Show all</button>
                 </p>
@@ -1260,14 +1260,14 @@
         <x-ui.table>
             <thead>
                 <tr class="bg-well/70">
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden xl:table-cell">Reference</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Citizen</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Tulong Type</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Office</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Barangay</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Assigned</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden xl:table-cell">Submitted</th>
-                    <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden xl:table-cell">Reference</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Citizen</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Tulong Type</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Office</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Barangay</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden 2xl:table-cell">Assigned</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden xl:table-cell">Submitted</th>
+                    <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Status</th>
                     <th class="px-4 py-2.5"></th>
                 </tr>
             </thead>
@@ -1294,10 +1294,10 @@
                         </td>
                         <td class="px-4 py-3">
                             <p class="text-slate-700" x-text="r.type"></p>
-                            <p class="text-[11px] text-ink-muted mt-0.5" x-text="r.category"></p>
+                            <p class="text-[10.5px] text-ink-muted mt-0.5" x-text="r.category"></p>
                         </td>
                         <td class="px-4 py-3 text-ink-muted hidden 2xl:table-cell">
-                            <span class="text-[11px] font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap" x-text="r.office"></span>
+                            <span class="text-[10.5px] font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap" x-text="r.office"></span>
                             <span
                                 class="inline-block ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded whitespace-nowrap"
                                 :class="{ 'bg-brand-50 text-brand-700': r.level === 'Municipal', 'bg-purple-50 text-purple-700': r.level === 'Multi-Office' }"
@@ -1360,7 +1360,7 @@
                                 <div class="flex items-start gap-3">
                                     <div class="flex flex-col items-center shrink-0">
                                         <span
-                                            class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-semibold transition-all duration-[600ms] ease-standard shrink-0"
+                                            class="w-8 h-8 rounded-full flex items-center justify-center text-[10.5px] font-semibold transition-all duration-[600ms] ease-standard shrink-0"
                                             :class="stepIndex(selected.status) > {{ $i }} ? 'bg-emerald-500 text-white shadow-sm' : (stepIndex(selected.status) === {{ $i }} ? 'bg-purple-600 text-white shadow-card ring-4 ring-purple-100' : 'bg-slate-100 text-ink-muted')"
                                         >
                                             <i data-lucide="check" class="w-3.5 h-3.5" x-show="stepIndex(selected.status) > {{ $i }}" x-cloak></i>
@@ -1371,7 +1371,7 @@
                                         @endif
                                     </div>
                                     <div class="pt-1.5 pb-2 min-w-0">
-                                        <span class="block text-[11px] leading-tight transition-colors duration-[600ms] ease-standard" :class="stepIndex(selected.status) === {{ $i }} ? 'text-ink font-semibold' : 'text-ink-muted'">{{ $step }}</span>
+                                        <span class="block text-[10.5px] leading-tight transition-colors duration-[600ms] ease-standard" :class="stepIndex(selected.status) === {{ $i }} ? 'text-ink font-semibold' : 'text-ink-muted'">{{ $step }}</span>
                                         @if($step === 'Initial Screening')
                                             <span x-show="selected.status === 'Needs Requirements'" x-cloak class="inline-block mt-1 text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">Needs Requirements</span>
                                         @endif
@@ -1383,7 +1383,7 @@
                             @endforeach
                         </div>
                         <div class="mt-2 pt-2 border-t border-brand-600/10 space-y-1.5" x-show="['Rejected', 'Cancelled'].includes(selected.status)" x-cloak>
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded-full" :class="selected.status === 'Rejected' ? 'text-rose-700 bg-rose-50' : 'text-slate-600 bg-slate-100'">
+                            <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold px-2 py-1 rounded-full" :class="selected.status === 'Rejected' ? 'text-rose-700 bg-rose-50' : 'text-slate-600 bg-slate-100'">
                                 <i :data-lucide="selected.status === 'Rejected' ? 'circle-x' : 'ban'" class="w-3 h-3"></i><span x-text="selected.status"></span>
                             </span>
                         </div>
@@ -1474,7 +1474,7 @@
                     <div class="mt-4" x-show="(selected.requirements || []).length">
                         <div class="flex items-center justify-between mb-2">
                             <p class="text-xs font-semibold text-ink uppercase tracking-wide">Submitted Documents</p>
-                            <p class="text-[11px] text-ink-muted" x-text="(selected.requirements || []).filter(r => r.status === 'Approved').length + ' / ' + (selected.requirements || []).length + ' verified'"></p>
+                            <p class="text-[10.5px] text-ink-muted" x-text="(selected.requirements || []).filter(r => r.status === 'Approved').length + ' / ' + (selected.requirements || []).length + ' verified'"></p>
                         </div>
                         <div class="space-y-2">
                             {{-- Keyed by status too: an approved requirement redraws at once, so its
@@ -1498,7 +1498,7 @@
                                                         :title="'Evidence Strength: Level ' + evidenceTier(req.name)"
                                                     >L<span x-text="evidenceTier(req.name)"></span></span>
                                                 </div>
-                                                <p class="text-[11px] text-ink-muted truncate" x-text="req.file || (reqKind(req.name) === 'office' ? 'Done at the office' : 'Not yet submitted')"></p>
+                                                <p class="text-[10.5px] text-ink-muted truncate" x-text="req.file || (reqKind(req.name) === 'office' ? 'Done at the office' : 'Not yet submitted')"></p>
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-1.5 shrink-0">
@@ -1516,13 +1516,13 @@
                                             {{-- None on file: the officer uploads it (round 2). --}}
                                             <x-admin.requirement-upload />
                                             <span
-                                                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ring-1 ring-inset whitespace-nowrap"
+                                                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-medium ring-1 ring-inset whitespace-nowrap"
                                                 :class="{ 'bg-emerald-50 text-emerald-700 ring-emerald-200': req.status === 'Approved', 'bg-rose-50 text-rose-700 ring-rose-200': req.status === 'Rejected', 'bg-amber-50 text-amber-700 ring-amber-200': (req.status === 'Submitted' && req.file) || req.status === 'Flagged for Replacement', 'bg-slate-100 text-slate-600 ring-slate-200': req.status === 'Submitted' && !req.file, 'bg-sky-50 text-sky-700 ring-sky-200': req.status === 'Resubmitted' }"
                                             ><span x-text="req.status === 'Approved' ? 'Verified' : (req.status === 'Submitted' && !req.file ? 'Not submitted' : req.status)"></span></span>
                                         </div>
                                     </div>
 
-                                    <div x-show="['Rejected', 'Flagged for Replacement'].includes(req.status) || (req.status === 'Resubmitted' && (req.versions || []).length)" class="mt-2 pt-2 border-t text-[11px]" :class="req.status === 'Rejected' ? 'border-rose-100/70' : req.status === 'Flagged for Replacement' ? 'border-amber-100/70' : 'border-sky-100/70'">
+                                    <div x-show="['Rejected', 'Flagged for Replacement'].includes(req.status) || (req.status === 'Resubmitted' && (req.versions || []).length)" class="mt-2 pt-2 border-t text-[10.5px]" :class="req.status === 'Rejected' ? 'border-rose-100/70' : req.status === 'Flagged for Replacement' ? 'border-amber-100/70' : 'border-sky-100/70'">
                                         <p class="font-semibold" x-show="req.reject_reason" :class="req.status === 'Rejected' ? 'text-rose-700' : 'text-amber-700'" x-text="req.reject_reason"></p>
                                         <p class="mt-0.5" :class="req.status === 'Rejected' ? 'text-rose-600' : 'text-amber-600'" x-show="req.remarks" x-text="req.remarks"></p>
                                         <p class="font-medium text-sky-700 flex items-center gap-1" x-show="req.status === 'Resubmitted'"><i data-lucide="refresh-ccw" class="w-3 h-3"></i> Citizen replaced this file — compare with the flagged version below.</p>
@@ -1541,17 +1541,17 @@
                                          action — reviewing a requirement here already IS the
                                          verification step. --}}
                                     <div class="flex items-center gap-2 mt-2 flex-wrap" x-show="(req.status === 'Submitted' || req.status === 'Resubmitted') && !req._decidingOutcome && may('screen')">
-                                        <button type="button" x-show="mayAccept(req)" @click="verifyRequirement(req)" class="text-[11px] font-medium text-emerald-600 hover:underline">Approve</button>
-                                        <span x-show="!mayAccept(req)" class="text-[11px] text-ink-muted">Nothing uploaded yet</span>
+                                        <button type="button" x-show="mayAccept(req)" @click="verifyRequirement(req)" class="text-[10.5px] font-medium text-emerald-600 hover:underline">Approve</button>
+                                        <span x-show="!mayAccept(req)" class="text-[10.5px] text-ink-muted">Nothing uploaded yet</span>
                                         <span class="text-slate-200">·</span>
-                                        <button type="button" @click="startRequirementDecision(req, 'Flagged for Replacement')" class="text-[11px] font-medium text-amber-600 hover:underline">Flag for replacement</button>
+                                        <button type="button" @click="startRequirementDecision(req, 'Flagged for Replacement')" class="text-[10.5px] font-medium text-amber-600 hover:underline">Flag for replacement</button>
                                         {{-- Reject is the Head's (staff access, 2026-11-20): shown only when the server allows it (bug hunt 25 Nov, A1). --}}
                                         <span class="text-slate-200" x-show="may('reject')">·</span>
-                                        <button type="button" x-show="may('reject')" @click="startRequirementDecision(req, 'Rejected')" class="text-[11px] font-medium text-rose-600 hover:underline">Reject</button>
+                                        <button type="button" x-show="may('reject')" @click="startRequirementDecision(req, 'Rejected')" class="text-[10.5px] font-medium text-rose-600 hover:underline">Reject</button>
                                     </div>
 
                                     <div x-show="req._decidingOutcome" x-cloak class="mt-2.5 pt-2.5 border-t border-brand-600/10 space-y-2">
-                                        <p class="text-[11px] font-semibold text-ink-muted" x-text="(decisionOutcomes[req._decidingOutcome]?.label || req._decidingOutcome) + ' — ' + req.name"></p>
+                                        <p class="text-[10.5px] font-semibold text-ink-muted" x-text="(decisionOutcomes[req._decidingOutcome]?.label || req._decidingOutcome) + ' — ' + req.name"></p>
                                         <select aria-label="Reason" x-model="req._reason" class="w-full text-xs rounded-xl py-1.5 px-2.5 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                                             <option value="">Select a reason...</option>
                                             <template x-for="reason in standardReasons" :key="reason.label"><option :value="reason.label" x-text="reason.label"></option></template>
@@ -1561,10 +1561,10 @@
                                         <div class="flex items-center gap-2">
                                             <button
                                                 type="button" x-bind:disabled="!req._reason" @click="confirmRequirementDecision(req)"
-                                                class="text-[11px] font-medium text-white disabled:opacity-40 disabled:pointer-events-none rounded-xl px-2.5 py-1.5 transition-colors"
+                                                class="text-[10.5px] font-medium text-white disabled:opacity-40 disabled:pointer-events-none rounded-xl px-2.5 py-1.5 transition-colors"
                                                 :class="req._decidingOutcome === 'Rejected' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-500 hover:bg-amber-600'"
                                             >Confirm</button>
-                                            <button type="button" @click="req._decidingOutcome = null" class="text-[11px] font-medium text-ink-muted hover:text-slate-600">Cancel</button>
+                                            <button type="button" @click="req._decidingOutcome = null" class="text-[10.5px] font-medium text-ink-muted hover:text-slate-600">Cancel</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1581,7 +1581,7 @@
                                 <li class="text-xs text-amber-700 flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-amber-500 shrink-0"></span><span x-text="item.name + (item.reject_reason ? ' — ' + item.reject_reason : '')"></span></li>
                             </template>
                         </ul>
-                        <p class="text-[11px] text-amber-700 mt-2">The resident was notified. Their resubmission returns the case to Initial Screening.</p>
+                        <p class="text-[10.5px] text-amber-700 mt-2">The resident was notified. Their resubmission returns the case to Initial Screening.</p>
                     </div>
 
                     {{-- Returned for Reassessment banner. --}}
@@ -1614,68 +1614,68 @@
                          recommendation the approver decides on. --}}
                     <div class="rounded-xl border border-indigo-200 bg-indigo-50/30 p-3.5 mt-3" x-show="selected.status === 'Assessment' && !detailLoading && processingKind !== 'session'" x-cloak>
                         <p class="text-xs font-semibold text-indigo-800 uppercase tracking-wide flex items-center gap-1.5"><i data-lucide="clipboard-pen" class="w-3.5 h-3.5"></i> Eligibility Assessment</p>
-                        <p class="text-[11px] text-ink-muted mt-1">What you found and what you recommend. The approver reads this; the resident does not.</p>
+                        <p class="text-[10.5px] text-ink-muted mt-1">What you found and what you recommend. The approver reads this; the resident does not.</p>
                         {{-- Still on screen while the assessment is rewritten (bug hunt 25 Nov, A5). --}}
-                        <p class="mt-2 rounded-lg border border-orange-200 bg-orange-50/60 px-2.5 py-1.5 text-[11px] text-orange-700" x-show="selected.returnReason" x-cloak data-return-reason><span class="font-semibold">Returned by the Head:</span> <span x-text="selected.returnReason"></span></p>
-                        <label for="tulong-assess-notes" class="block text-[11px] font-medium text-slate-600 mt-2.5 mb-1">Findings <span class="text-rose-600">*</span></label>
+                        <p class="mt-2 rounded-lg border border-orange-200 bg-orange-50/60 px-2.5 py-1.5 text-[10.5px] text-orange-700" x-show="selected.returnReason" x-cloak data-return-reason><span class="font-semibold">Returned by the Head:</span> <span x-text="selected.returnReason"></span></p>
+                        <label for="tulong-assess-notes" class="block text-[10.5px] font-medium text-slate-600 mt-2.5 mb-1">Findings <span class="text-rose-600">*</span></label>
                         <textarea id="tulong-assess-notes" x-model="assessNotes" rows="3" maxlength="4000" placeholder="e.g. Enrolled for SY 2026-2027; household income is below the program threshold."
                             class="w-full rounded-2xl py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard resize-none border-0 surface-pressed-sm"></textarea>
                         <div x-show="showsAmount" class="mt-2">
-                            <label for="tulong-assess-amount" class="block text-[11px] font-medium text-slate-600 mb-1">Recommended amount (₱) <span class="text-rose-600" x-show="needsAmount">*</span></label>
+                            <label for="tulong-assess-amount" class="block text-[10.5px] font-medium text-slate-600 mb-1">Recommended amount (₱) <span class="text-rose-600" x-show="needsAmount">*</span></label>
                             <input id="tulong-assess-amount" type="number" min="0" step="0.01" inputmode="decimal" x-model="assessAmount" :required="needsAmount" placeholder="0.00"
                                 class="w-full sm:w-48 rounded-2xl py-2 px-3 text-sm text-slate-700 tabular-nums focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                         </div>
                         {{-- The MSWDO General Intake Sheet (MSWDO forms, 2026-10-26). --}}
                         <template x-if="selected.case?.intake_options">
                             <div class="mt-3 border-t border-indigo-100 pt-3 space-y-2.5" data-intake-form>
-                                <p class="text-[11px] font-semibold text-indigo-800 uppercase tracking-wide">General Intake Sheet</p>
+                                <p class="text-[10.5px] font-semibold text-indigo-800 uppercase tracking-wide">General Intake Sheet</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    <label class="block text-[11px] font-medium text-slate-600">Mode of admission
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Mode of admission
                                         <select x-model="intake.mode_of_admission" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink">
                                             <option value="">—</option><template x-for="o in selected.case.intake_options.admission" :key="o"><option :value="o" x-text="o"></option></template>
                                         </select></label>
-                                    <label class="block text-[11px] font-medium text-slate-600" x-show="intake.mode_of_admission === 'Referral'">Referring party
+                                    <label class="block text-[10.5px] font-medium text-slate-600" x-show="intake.mode_of_admission === 'Referral'">Referring party
                                         <input type="text" x-model="intake.referring_party" maxlength="160" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
-                                    <label class="block text-[11px] font-medium text-slate-600">Beneficiary (if not the client)
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Beneficiary (if not the client)
                                         <input type="text" x-model="intake.beneficiary_name" maxlength="160" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
                                     {{-- The printed General Intake Sheet reads "<beneficiary> (<relation> of the client)", as the DSWD paper asks it: the BENEFICIARY's relationship to the client. Asked the other way round, a mother filing for her son printed "Juan (Mother of the client)" (sweep 2026-11-18). --}}
-                                    <label class="block text-[11px] font-medium text-slate-600">Beneficiary's relationship to the client
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Beneficiary's relationship to the client
                                         <input type="text" x-model="intake.beneficiary_relation" maxlength="60" placeholder="e.g. Son" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
                                 </div>
-                                <label class="block text-[11px] font-medium text-slate-600">Problem presented
+                                <label class="block text-[10.5px] font-medium text-slate-600">Problem presented
                                     <textarea x-model="intake.problem_presented" rows="2" maxlength="2000" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink resize-none"></textarea></label>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    <label class="block text-[11px] font-medium text-slate-600">Client category
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Client category
                                         <select x-model="intake.client_category" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink">
                                             <option value="">—</option><template x-for="o in selected.case.intake_options.client_categories" :key="o"><option :value="o" x-text="o"></option></template>
                                         </select></label>
-                                    <label class="block text-[11px] font-medium text-slate-600">Sub-category
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Sub-category
                                         <input type="text" x-model="intake.client_sub_category" maxlength="160" placeholder="e.g. Indigent, Senior citizen" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
                                 </div>
                                 <div>
-                                    <p class="text-[11px] font-medium text-slate-600 mb-1">Services and assistance</p>
+                                    <p class="text-[10.5px] font-medium text-slate-600 mb-1">Services and assistance</p>
                                     <div class="flex flex-wrap gap-1.5">
                                         <template x-for="o in selected.case.intake_options.services" :key="o">
-                                            <button type="button" @click="toggleIntakeService(o)" :aria-pressed="intake.services.includes(o)" class="rounded-full border px-2.5 py-1 text-[11px] font-medium" :class="intake.services.includes(o) ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'" x-text="o"></button>
+                                            <button type="button" @click="toggleIntakeService(o)" :aria-pressed="intake.services.includes(o)" class="rounded-full border px-2.5 py-1 text-[10.5px] font-medium" :class="intake.services.includes(o) ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'" x-text="o"></button>
                                         </template>
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <label class="block text-[11px] font-medium text-slate-600">Mode
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Mode
                                         <select x-model="intake.mode" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink">
                                             <option value="">—</option><template x-for="o in selected.case.intake_options.modes" :key="o"><option :value="o" x-text="o"></option></template>
                                         </select></label>
-                                    <label class="block text-[11px] font-medium text-slate-600">Source of funds
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Source of funds
                                         <select x-model="intake.source_of_funds" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink">
                                             <option value="">—</option><template x-for="o in selected.case.intake_options.sources" :key="o"><option :value="o" x-text="o"></option></template>
                                         </select></label>
-                                    <label class="block text-[11px] font-medium text-slate-600" x-show="intake.source_of_funds === 'Priority Development Assistance Fund'">Legislator
+                                    <label class="block text-[10.5px] font-medium text-slate-600" x-show="intake.source_of_funds === 'Priority Development Assistance Fund'">Legislator
                                         <input type="text" x-model="intake.legislator" maxlength="160" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    <label class="block text-[11px] font-medium text-slate-600">Name of payee
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Name of payee
                                         <input type="text" x-model="intake.payee_name" maxlength="160" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
-                                    <label class="block text-[11px] font-medium text-slate-600">Address of payee
+                                    <label class="block text-[10.5px] font-medium text-slate-600">Address of payee
                                         <input type="text" x-model="intake.payee_address" maxlength="255" class="mt-1 w-full rounded-xl border-0 surface-pressed-sm py-1.5 px-2.5 text-xs text-ink"></label>
                                 </div>
                             </div>
@@ -1686,8 +1686,8 @@
                          from the recommendation it may change. --}}
                     <div class="rounded-xl border border-amber-200 bg-amber-50/30 p-3.5 mt-3" x-show="selected.status === 'For Approval' && !detailLoading && showsAmount" x-cloak>
                         <p class="text-xs font-semibold text-amber-800 uppercase tracking-wide flex items-center gap-1.5"><i data-lucide="stamp" class="w-3.5 h-3.5"></i> Approval</p>
-                        <p class="text-[11px] text-ink-muted mt-1">Approve at the recommended amount or set another. The recommendation stays on record either way.</p>
-                        <label for="tulong-approve-amount" class="block text-[11px] font-medium text-slate-600 mt-2.5 mb-1">Approved amount (₱) <span class="text-rose-600" x-show="needsAmount">*</span></label>
+                        <p class="text-[10.5px] text-ink-muted mt-1">Approve at the recommended amount or set another. The recommendation stays on record either way.</p>
+                        <label for="tulong-approve-amount" class="block text-[10.5px] font-medium text-slate-600 mt-2.5 mb-1">Approved amount (₱) <span class="text-rose-600" x-show="needsAmount">*</span></label>
                         <input id="tulong-approve-amount" type="number" min="0" step="0.01" inputmode="decimal" x-model="approveAmount" :required="needsAmount" placeholder="0.00"
                             class="w-full sm:w-48 rounded-2xl py-2 px-3 text-sm text-slate-700 tabular-nums focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                     </div>
@@ -1699,25 +1699,25 @@
                         <p class="text-xs font-semibold text-teal-800 uppercase tracking-wide flex items-center gap-1.5"><i data-lucide="hand-coins" class="w-3.5 h-3.5"></i> Release</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
                             <div>
-                                <label for="tulong-release-to" class="block text-[11px] font-medium text-slate-600 mb-1">Received by <span class="text-rose-600">*</span></label>
+                                <label for="tulong-release-to" class="block text-[10.5px] font-medium text-slate-600 mb-1">Received by <span class="text-rose-600">*</span></label>
                                 <input id="tulong-release-to" type="text" maxlength="160" x-model="releaseTo" placeholder="Full name of the person who received it"
                                     class="w-full rounded-2xl py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                             </div>
                             <div x-show="showsAmount">
-                                <label for="tulong-release-amount" class="block text-[11px] font-medium text-slate-600 mb-1">Actual amount (₱)</label>
+                                <label for="tulong-release-amount" class="block text-[10.5px] font-medium text-slate-600 mb-1">Actual amount (₱)</label>
                                 <input id="tulong-release-amount" type="number" min="0" step="0.01" inputmode="decimal" x-model="releaseAmount" placeholder="0.00"
                                     class="w-full rounded-2xl py-2 px-3 text-sm text-slate-700 tabular-nums focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                             </div>
                             <div>
-                                <label for="tulong-release-ref" class="block text-[11px] font-medium text-slate-600 mb-1">Reference no.</label>
+                                <label for="tulong-release-ref" class="block text-[10.5px] font-medium text-slate-600 mb-1">Reference no.</label>
                                 <input id="tulong-release-ref" type="text" maxlength="120" x-model="releaseReference" placeholder="e.g. voucher or acknowledgement no."
                                     class="w-full rounded-2xl py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                             </div>
                         </div>
-                        <label for="tulong-release-note" class="block text-[11px] font-medium text-slate-600 mt-2 mb-1">Proof note</label>
+                        <label for="tulong-release-note" class="block text-[10.5px] font-medium text-slate-600 mt-2 mb-1">Proof note</label>
                         <textarea id="tulong-release-note" x-model="releaseNote" rows="2" maxlength="2000" placeholder="e.g. Received at the MSWDO counter; the beneficiary signed the acknowledgement slip."
                             class="w-full rounded-2xl py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard resize-none border-0 surface-pressed-sm"></textarea>
-                        <p class="text-[11px] text-ink-muted mt-1">Proof of Release is required: a photo (beside this) or this note.</p>
+                        <p class="text-[10.5px] text-ink-muted mt-1">Proof of Release is required: a photo (beside this) or this note.</p>
                     </div>
 
                     {{-- Reject / Cancel / Return for Reassessment: each needs a
@@ -1725,7 +1725,7 @@
                     <div x-ref="sideFormPanel" class="rounded-xl border p-3.5 mt-3" x-show="sideForm" x-cloak
                         :class="sideForm === 'reject' ? 'border-rose-200 bg-rose-50/40' : (sideForm === 'return' ? 'border-orange-200 bg-orange-50/40' : 'border-slate-200 bg-slate-50')">
                         <p class="text-xs font-semibold uppercase tracking-wide" :class="sideForm === 'reject' ? 'text-rose-700' : (sideForm === 'return' ? 'text-orange-700' : 'text-slate-700')" x-text="sideForms[sideForm]?.title"></p>
-                        <p class="text-[11px] text-ink-muted mt-1" x-text="sideForms[sideForm]?.hint"></p>
+                        <p class="text-[10.5px] text-ink-muted mt-1" x-text="sideForms[sideForm]?.hint"></p>
                         <div class="flex items-center gap-2 mt-2" x-show="sideForm === 'reject'">
                             <select aria-label="Insert a standard reason"
                                 @change="insertStandardReason($event.target.value); $event.target.value = ''"
@@ -1742,7 +1742,7 @@
                         </div>
                         <textarea aria-label="Reason" x-model="sideReason" rows="3" maxlength="2000" placeholder="Type the reason…"
                             class="w-full mt-2 rounded-2xl py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard resize-none border-0 surface-pressed-sm"></textarea>
-                        <p x-show="sideReasonHasPlaceholder" x-cloak class="mt-1.5 text-[11px] text-amber-700 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>Replace the part in [brackets] first: the resident reads this reason word for word.</p>
+                        <p x-show="sideReasonHasPlaceholder" x-cloak class="mt-1.5 text-[10.5px] text-amber-700 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>Replace the part in [brackets] first: the resident reads this reason word for word.</p>
                         <div class="flex items-center gap-2 mt-2">
                             <button type="button" x-bind:disabled="processing || !sideReason.trim() || sideReasonHasPlaceholder" @click="confirmSideForm()"
                                 class="inline-flex items-center justify-center min-h-[36px] px-3.5 py-2 text-xs font-semibold rounded-2xl text-white shadow-card transition-colors disabled:opacity-40 disabled:pointer-events-none"
@@ -1799,8 +1799,8 @@
                                 <li class="text-xs border-l-2 border-slate-200 pl-2.5">
                                     <p class="font-medium text-ink" x-text="h.stage + (h.note ? ' — ' + h.note : '')"></p>
                                     {{-- The return reason, or what was recommended, on its own row (bug hunt 25 Nov, A5/A6). --}}
-                                    <p class="text-[11px] text-slate-600 whitespace-pre-line" x-show="h.remark" x-text="h.remark" data-history-remark></p>
-                                    <p class="text-[11px] text-ink-muted" x-text="h.date + (h.by ? ' · ' + h.by : '')"></p>
+                                    <p class="text-[10.5px] text-slate-600 whitespace-pre-line" x-show="h.remark" x-text="h.remark" data-history-remark></p>
+                                    <p class="text-[10.5px] text-ink-muted" x-text="h.date + (h.by ? ' · ' + h.by : '')"></p>
                                 </li>
                             </template>
                         </ul>
@@ -1844,7 +1844,7 @@
                                     }"
                                 ><i :data-lucide="processAdvice.icon" class="w-4.5 h-4.5"></i></span>
                                 <div class="min-w-0">
-                                    <p class="text-[11px] font-semibold uppercase tracking-wide"
+                                    <p class="text-[10.5px] font-semibold uppercase tracking-wide"
                                         :class="{
                                             'text-emerald-700': processAdvice.tone === 'emerald',
                                             'text-rose-700': processAdvice.tone === 'rose',
@@ -1866,10 +1866,10 @@
                              onto Tulong's own Ready for Release stage and
                              relabeled for assistance rather than a document. --}}
                         <div class="rounded-2xl border border-slate-200 p-4 mt-3" x-show="selected.status === 'Ready for Release' || selected.release_evidence" x-cloak>
-                            <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5">
+                            <p class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5">
                                 <i data-lucide="camera" class="w-3.5 h-3.5"></i> Proof of Release
                             </p>
-                            <p class="text-[11px] text-ink-muted mt-1 leading-relaxed" x-show="!selected.release_evidence">A photo of the beneficiary receiving the assistance, or a proof note in the Release form — one is required before confirming.</p>
+                            <p class="text-[10.5px] text-ink-muted mt-1 leading-relaxed" x-show="!selected.release_evidence">A photo of the beneficiary receiving the assistance, or a proof note in the Release form — one is required before confirming.</p>
 
                             <template x-if="selected.release_evidence">
                                 <div class="mt-2.5">
@@ -1877,8 +1877,8 @@
                                         <img alt="Proof of release" class="w-full h-full object-cover" x-data="{ src: '' }" x-effect="window.viewableImage(selected.release_evidence, selected.release_evidence_mime).then((b) => { src = b; }).catch(() => { src = ''; })" :src="src" x-show="src">
                                     </div>
                                     <div class="flex items-center justify-between mt-1.5">
-                                        <span class="text-[11px] text-emerald-600 font-medium flex items-start gap-1 min-w-0"><i data-lucide="circle-check" class="w-3 h-3 mt-0.5 shrink-0"></i><span class="min-w-0">Captured<span x-show="selected.release_evidence_at" class="block font-normal text-ink-muted break-words" x-text="selected.release_evidence_at"></span></span></span>
-                                        <button type="button" @click="clearReleaseEvidence()" class="text-[11px] text-ink-muted hover:text-rose-500" x-show="selected.status === 'Ready for Release'">Retake</button>
+                                        <span class="text-[10.5px] text-emerald-600 font-medium flex items-start gap-1 min-w-0"><i data-lucide="circle-check" class="w-3 h-3 mt-0.5 shrink-0"></i><span class="min-w-0">Captured<span x-show="selected.release_evidence_at" class="block font-normal text-ink-muted break-words" x-text="selected.release_evidence_at"></span></span></span>
+                                        <button type="button" @click="clearReleaseEvidence()" class="text-[10.5px] text-ink-muted hover:text-rose-500" x-show="selected.status === 'Ready for Release'">Retake</button>
                                     </div>
                                 </div>
                             </template>
@@ -1886,11 +1886,11 @@
                             <div class="grid grid-cols-2 gap-2 mt-2.5" x-show="!selected.release_evidence">
                                 <button type="button" @click="captureReleaseEvidence('camera')" class="flex flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-slate-300 hover:border-purple-400 hover:bg-purple-50/40 py-3 text-ink-muted hover:text-purple-600 transition-colors">
                                     <i data-lucide="camera" class="w-4 h-4"></i>
-                                    <span class="text-[11px] font-medium">Take photo</span>
+                                    <span class="text-[10.5px] font-medium">Take photo</span>
                                 </button>
                                 <button type="button" @click="captureReleaseEvidence('upload')" class="flex flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-slate-300 hover:border-purple-400 hover:bg-purple-50/40 py-3 text-ink-muted hover:text-purple-600 transition-colors">
                                     <i data-lucide="upload" class="w-4 h-4"></i>
-                                    <span class="text-[11px] font-medium">Upload photo</span>
+                                    <span class="text-[10.5px] font-medium">Upload photo</span>
                                 </button>
                             </div>
                         </div>
@@ -1903,7 +1903,7 @@
                              (MPESO papers, 2026-11-03); a type without one
                              says so only at release, as before. --}}
                         <div class="rounded-2xl border border-slate-200 p-4 mt-3" x-show="selected.status !== 'Submitted' && (selected.reference_pdf || selected.status === 'Ready for Release' || selected.release_evidence)" x-cloak>
-                            <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5">
+                            <p class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Reference Form
                             </p>
                             <template x-if="selected.reference_pdf">
@@ -1911,12 +1911,12 @@
                                     <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 220px;">
                                         <iframe x-effect="window.framePdf($el, selected.reference_pdf)" class="w-full h-full" title="Reference form preview"></iframe>
                                     </div>
-                                    <a :href="selected.reference_pdf" target="_blank" rel="noopener" class="text-[11px] text-purple-600 hover:text-purple-700 font-medium inline-flex items-center gap-1 mt-1.5">
+                                    <a :href="selected.reference_pdf" target="_blank" rel="noopener" class="text-[10.5px] text-purple-600 hover:text-purple-700 font-medium inline-flex items-center gap-1 mt-1.5">
                                         <i data-lucide="external-link" class="w-3 h-3"></i> Open in new tab
                                     </a>
                                 </div>
                             </template>
-                            <p class="text-[11px] text-ink-muted mt-1 leading-relaxed" x-show="!selected.reference_pdf">No reference form on file for this Tulong type.</p>
+                            <p class="text-[10.5px] text-ink-muted mt-1 leading-relaxed" x-show="!selected.reference_pdf">No reference form on file for this Tulong type.</p>
                         </div>
                     </div>
                 </div>
@@ -1965,7 +1965,7 @@
                         <div class="rounded-xl border border-slate-200 bg-slate-50 aspect-[3/2] overflow-hidden mb-3" x-show="previewDoc?.preview_asset">
                             <img :src="previewDoc?.preview_asset" :alt="previewDoc?.name" class="w-full h-full object-contain">
                         </div>
-                        <a x-show="previewDoc?.file_url" :href="previewDoc?.file_url" target="_blank" rel="noopener" class="text-[11px] text-brand-600 hover:text-brand-700 font-medium inline-flex items-center gap-1 mb-3">
+                        <a x-show="previewDoc?.file_url" :href="previewDoc?.file_url" target="_blank" rel="noopener" class="text-[10.5px] text-brand-600 hover:text-brand-700 font-medium inline-flex items-center gap-1 mb-3">
                             <i data-lucide="download" class="w-3 h-3"></i> Download the file
                         </a>
                         {{-- A PDF is read here: PDF.js draws its pages from the file's data, so the
@@ -1983,8 +1983,8 @@
                                 :class="previewDoc?.file?.toLowerCase().endsWith('.pdf') ? 'bg-rose-100 text-rose-500' : 'bg-blue-100 text-blue-500'"
                             ><i :data-lucide="previewDoc?.file?.toLowerCase().endsWith('.pdf') ? 'file-text' : 'image'" class="w-7 h-7"></i></span>
                             <p class="text-xs font-medium text-ink-muted px-4 text-center truncate max-w-full" x-text="previewDoc?.file"></p>
-                            <p x-show="previewDoc?.file_url" class="text-[11px] leading-snug text-ink-muted px-5 text-center">This kind of file cannot be shown here. Download it to read it.</p>
-                            <p x-show="previewDoc?.file_notice" class="text-[11px] leading-snug text-rose-600 px-5 text-center" x-text="previewDoc?.file_notice"></p>
+                            <p x-show="previewDoc?.file_url" class="text-[10.5px] leading-snug text-ink-muted px-5 text-center">This kind of file cannot be shown here. Download it to read it.</p>
+                            <p x-show="previewDoc?.file_notice" class="text-[10.5px] leading-snug text-rose-600 px-5 text-center" x-text="previewDoc?.file_notice"></p>
                         </div>
                         <dl class="space-y-2 text-xs">
                             <div class="flex items-center justify-between gap-3">

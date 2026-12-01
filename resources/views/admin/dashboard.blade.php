@@ -195,13 +195,13 @@
                         {{-- Today's date in the browser: now() here was the day the site was built. --}}
                         <p class="text-xs font-bold uppercase tracking-[.1em] text-gold-400" x-text="new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })"></p>
                         {{-- Wraps rather than cuts ("Good day, Test Dep…", 2026-10-15). --}}
-                        <h2 class="mt-1 text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-.01em] text-white text-balance break-words">
+                        <h2 class="mt-1 text-[20px] sm:text-[26px] font-extrabold leading-tight tracking-[-.01em] text-white text-balance break-words">
                             <span x-text="'Good day, ' + $store.session.account?.name"></span>
                         </h2>
-                        <p class="mt-1 text-[15px] text-[#dce5ff] flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <p class="mt-1 text-[14px] text-[#dce5ff] flex flex-wrap items-center gap-x-2 gap-y-1">
                             <span x-text="$store.session.account?.role + ' · ' + $store.session.account?.dept"></span>
                             <span class="text-white/40 hidden sm:inline">·</span>
-                            <span class="font-mono text-[13.5px]" x-text="$store.session.account?.id"></span>
+                            <span class="font-mono text-[13px]" x-text="$store.session.account?.id"></span>
                         </p>
                     </div>
                 </div>
@@ -217,7 +217,7 @@
             <div x-show="showTabs" x-cloak class="flex flex-wrap items-center gap-3">
             <div class="inline-flex flex-wrap p-1 rounded-2xl surface-pressed-sm max-w-full" role="tablist" aria-label="Dashboard">
                 <template x-for="v in views" :key="v">
-                    <button type="button" role="tab" :aria-selected="view === v" @click="show(v)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="view === v ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i :data-lucide="tabIcon(v)" class="w-4 h-4"></i><span x-text="tabLabel(v)"></span></button>
+                    <button type="button" role="tab" :aria-selected="view === v" @click="show(v)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] transition-all duration-200" :class="view === v ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i :data-lucide="tabIcon(v)" class="w-4 h-4"></i><span x-text="tabLabel(v)"></span></button>
                 </template>
             </div>
             </div>
@@ -293,9 +293,9 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
-                            <p class="mt-0.5 text-[13px] text-ink-muted" x-text="modulesText.replace(' + ', ' and ') + ' requests filed each month'"></p>
+                            <p class="mt-0.5 text-[12.5px] text-ink-muted" x-text="modulesText.replace(' + ', ' and ') + ' requests filed each month'"></p>
                         </div>
-                        <p class="flex items-center gap-3.5 text-[13px] font-semibold text-ink-muted">
+                        <p class="flex items-center gap-3.5 text-[12.5px] font-semibold text-ink-muted">
                             <span class="inline-flex items-center min-h-6 px-2.5 rounded-full surface-pressed-sm text-ink-body text-xs font-semibold">Last 6 months</span>
                             <span x-show="$store.session.can('dokyu')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>Dokyu</span>
                             <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-600"></span>Tulong</span>
@@ -324,7 +324,7 @@
                 <x-ui.card class="h-full flex flex-col gap-4">
                     <div class="flex items-center justify-between gap-3">
                         <h3 class="text-lg font-extrabold text-ink">Dokyu</h3>
-                        <a href="{{ route('admin.document-requests') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
+                        <a href="{{ route('admin.document-requests') }}" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
                     </div>
                     <x-ui.clay-donut rows="docStatus" total-label="Total requests" empty="No Dokyu requests yet." />
                 </x-ui.card>
@@ -334,7 +334,7 @@
                 <x-ui.card class="h-full flex flex-col gap-4">
                     <div class="flex items-center justify-between gap-3">
                         <h3 class="text-lg font-extrabold text-ink">Tulong</h3>
-                        <a href="{{ route('admin.assistance-requests') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
+                        <a href="{{ route('admin.assistance-requests') }}" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
                     </div>
                     <x-ui.clay-donut rows="assistStatus" total-label="Total cases" empty="No Tulong requests yet." />
                 </x-ui.card>
@@ -347,18 +347,18 @@
                     <div class="flex flex-col items-start gap-2.5">
                         <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
                         <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
-                            <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
-                            <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
+                            <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-3 py-1.5 rounded-[10px] text-[12px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
+                            <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
                         </div>
                     </div>
                     {{-- The rows spread to the card's height beside the taller cards. --}}
                     <x-ui.clay-bars rows="barangayRows" x-show="barangayRows.length" />
                     <div x-show="!barangayRows.length" class="flex-1 surface-pressed rounded-2xl px-4 py-5 text-center grid place-content-center">
-                        <p class="text-[14.5px] font-bold text-ink" x-text="{ dokyu: 'No open Dokyu requests', tulong: 'No open Tulong requests' }[brgyTab] || 'No open requests'"></p>
-                        <p class="mt-1 text-[12.5px] text-ink-muted">Every request in your scope is released, completed or closed.</p>
+                        <p class="text-[13.5px] font-bold text-ink" x-text="{ dokyu: 'No open Dokyu requests', tulong: 'No open Tulong requests' }[brgyTab] || 'No open requests'"></p>
+                        <p class="mt-1 text-[12px] text-ink-muted">Every request in your scope is released, completed or closed.</p>
                     </div>
                     {{-- The open requests of the module shown, one click away. --}}
-                    <a x-show="brgyTab !== 'all'" :href="brgyTab === 'dokyu' ? '{{ route('admin.document-requests') }}?open=1' : '{{ route('admin.assistance-requests') }}?open=1'" class="inline-flex items-center gap-1 text-[13.5px] font-bold text-brand-600 hover:text-brand-700">
+                    <a x-show="brgyTab !== 'all'" :href="brgyTab === 'dokyu' ? '{{ route('admin.document-requests') }}?open=1' : '{{ route('admin.assistance-requests') }}?open=1'" class="inline-flex items-center gap-1 text-[13px] font-bold text-brand-600 hover:text-brand-700">
                         <span x-text="brgyTab === 'dokyu' ? 'Open Dokyu requests' : 'Open Tulong requests'"></span><i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </x-ui.card>
@@ -370,8 +370,8 @@
 
             {{-- A role with no figures here still has its work and its activity. --}}
             <div x-show="!hasCounts && !dash?.residents" class="surface-pressed rounded-2xl px-4 py-5 text-center">
-                <p class="text-[14.5px] font-bold text-ink">Your role has no figures on this dashboard.</p>
-                <p class="mt-1 text-[12.5px] text-ink-muted">What waits on you and your recent activity are below.</p>
+                <p class="text-[13.5px] font-bold text-ink">Your role has no figures on this dashboard.</p>
+                <p class="mt-1 text-[12px] text-ink-muted">What waits on you and your recent activity are below.</p>
             </div>
         </div>
     </div>

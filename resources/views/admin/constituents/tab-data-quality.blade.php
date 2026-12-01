@@ -156,15 +156,15 @@
             <table class="min-w-full divide-y divide-brand-600/[.08] text-sm">
                 <thead class="bg-well/70">
                     <tr>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Issue ID</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Type</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Severity</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Barangay</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Assigned To</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Created</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Status</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Issue ID</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Type</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Severity</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Barangay</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Assigned To</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Created</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Status</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-600/[.08] bg-white">
@@ -184,7 +184,7 @@
                             {{-- Type chip --}}
                             <td class="px-4 py-3 whitespace-nowrap">
                                 <span
-                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ring-1"
+                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-medium ring-1"
                                     :class="{
                                         'text-rose-700 bg-rose-50 ring-rose-200':       issue.type === 'Duplicate Suspected',
                                         'text-orange-700 bg-orange-50 ring-orange-200': issue.type === 'Orphaned Record',
@@ -197,7 +197,7 @@
                             {{-- Severity badge --}}
                             <td class="px-4 py-3 whitespace-nowrap">
                                 <span
-                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1"
+                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1"
                                     :class="severityBadge(issue.severity)"
                                     x-text="issue.severity"
                                 ></span>
@@ -235,7 +235,7 @@
                             {{-- Status badge --}}
                             <td class="px-4 py-3 whitespace-nowrap">
                                 <span
-                                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ring-1"
+                                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium ring-1"
                                     :class="{
                                         'text-rose-700 bg-rose-50 ring-rose-200':          issue.status === 'Open',
                                         'text-amber-700 bg-amber-50 ring-amber-200':       issue.status === 'In Review',
@@ -251,7 +251,7 @@
                                     {{-- Review button --}}
                                     <button
                                         @click="openDQIssue(issue)"
-                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 ring-1 ring-brand-200 transition"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[10.5px] font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 ring-1 ring-brand-200 transition"
                                         title="Open issue detail"
                                     >
                                         <i data-lucide="search" class="w-3 h-3"></i> Review
@@ -261,7 +261,7 @@
                                     <button
                                         x-show="can('const_data_quality','merge') && issue.type === 'Duplicate Suspected' && issue.merge_candidate"
                                         @click="selectedDQIssue = issue; showMerge = true; $nextTick(() => window.renderIcons?.())"
-                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 ring-1 ring-rose-200 transition"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 ring-1 ring-rose-200 transition"
                                         title="Compare records and merge"
                                     >
                                         <i data-lucide="git-merge" class="w-3 h-3"></i> Merge
@@ -305,7 +305,7 @@
                 <span class="font-semibold text-ink" x-text="filteredQualityIssues.length"></span> issue(s) displayed
                 &mdash; Click any row to view full issue detail
             </p>
-            <div class="flex items-center gap-3 text-[11px] text-ink-muted">
+            <div class="flex items-center gap-3 text-[10.5px] text-ink-muted">
                 <span class="flex items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-rose-400"></span> Open
                 </span>
@@ -343,8 +343,8 @@
                         <p class="text-xs text-ink-muted mt-0.5" x-text="'#' + m.id + ' · ' + (m.performed_by || 'Officer not on file') + ' · ' + when(m.at)"></p>
                     </div>
                     <div class="shrink-0 flex flex-wrap items-center gap-2">
-                        <span x-show="m.reverted_at" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1 ring-inset bg-slate-100 text-slate-600 ring-slate-200" x-text="'Undone ' + when(m.reverted_at)"></span>
-                        <span x-show="!m.reverted_at" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200">In effect</span>
+                        <span x-show="m.reverted_at" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1 ring-inset bg-slate-100 text-slate-600 ring-slate-200" x-text="'Undone ' + when(m.reverted_at)"></span>
+                        <span x-show="!m.reverted_at" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200">In effect</span>
                         <button type="button" x-show="!m.reverted_at && mhMayUndo" @click="mhAsk(m)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 ring-1 ring-rose-200 transition"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i>Undo merge</button>
                     </div>
                 </li>

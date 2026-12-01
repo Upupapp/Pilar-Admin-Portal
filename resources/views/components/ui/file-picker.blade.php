@@ -47,7 +47,7 @@
                         <i data-lucide="file-text" class="w-5 h-5" x-show="file.category === 'PDF'"></i>
                         <i data-lucide="file-type" class="w-5 h-5" x-show="file.category === 'DOCX'"></i>
                     </span>
-                    <span class="text-[10.5px] font-medium text-ink-body leading-tight truncate max-w-full" x-text="file.name"></span>
+                    <span class="text-[10px] font-medium text-ink-body leading-tight truncate max-w-full" x-text="file.name"></span>
                     <span class="absolute inset-0 rounded-2xl ring-2 ring-brand-400 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></span>
                 </button>
             </template>
@@ -58,7 +58,7 @@
             x-show="{{ $files }}.filter(f => !pickerQuery || f.name.toLowerCase().includes(pickerQuery.toLowerCase())).length === 0"
         >
             <span class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mb-2" aria-hidden="true"><i data-lucide="folder-search" class="w-4 h-4"></i></span>
-            <p class="text-[11px] text-slate-500" x-text="pickerQuery ? 'No matches for &quot;' + pickerQuery + '&quot;.' : @js($empty)"></p>
+            <p class="text-[10.5px] text-slate-500" x-text="pickerQuery ? 'No matches for &quot;' + pickerQuery + '&quot;.' : @js($empty)"></p>
             <p class="text-[10px] text-slate-300 mt-0.5" x-show="pickerQuery">Try a different search term.</p>
         </div>
     </div>

@@ -217,13 +217,13 @@
             <table class="min-w-full divide-y divide-brand-600/[.08] text-sm">
                 <thead class="bg-well/70">
                     <tr>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Citizen</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Registry record</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Barangay</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Registered</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Profile</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Status</th>
-                        <th class="px-4 py-3 text-right text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Citizen</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Registry record</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Barangay</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Registered</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Profile</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Status</th>
+                        <th class="px-4 py-3 text-right text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-600/[.08] bg-white">
@@ -285,7 +285,7 @@
                                     <span x-text="cvStatusOf(i)"></span>
                                 </span>
                                 <span x-show="i.citizen_account?.registry_match === 'pending'" x-cloak title="Registration recognised this resident as a record the registry already had. Open the account to confirm it."
-                                      class="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200 whitespace-nowrap"><i data-lucide="user-search" class="w-3 h-3"></i>Found in registry</span>
+                                      class="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200 whitespace-nowrap"><i data-lucide="user-search" class="w-3 h-3"></i>Found in registry</span>
                                 <span
                                     x-show="!i.citizen_account"
                                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-ink-muted ring-1 ring-inset ring-slate-200 whitespace-nowrap"
@@ -338,12 +338,12 @@
             <table class="min-w-full divide-y divide-brand-600/[.08] text-sm">
                 <thead class="bg-well/70">
                     <tr>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Family</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Barangay</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Head of Family</th>
-                        <th class="px-4 py-3 text-center text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Members</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
-                        <th class="px-4 py-3 text-right text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Family</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Barangay</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Head of Family</th>
+                        <th class="px-4 py-3 text-center text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Members</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
+                        <th class="px-4 py-3 text-right text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-600/[.08] bg-white">
@@ -411,12 +411,12 @@
             <table class="min-w-full divide-y divide-brand-600/[.08] text-sm">
                 <thead class="bg-well/70">
                     <tr>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Household</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Barangay</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Head</th>
-                        <th class="px-4 py-3 text-center text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Members</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
-                        <th class="px-4 py-3 text-right text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Household</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Barangay</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Head</th>
+                        <th class="px-4 py-3 text-center text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Members</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Record</th>
+                        <th class="px-4 py-3 text-right text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-600/[.08] bg-white">

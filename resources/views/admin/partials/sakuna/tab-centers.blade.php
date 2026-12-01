@@ -128,7 +128,7 @@
             <article class="sk-tile p-3 flex flex-col gap-2.5">
                 <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                        <h3 class="sk-b text-[13px] leading-snug text-balance" x-text="c.name"></h3>
+                        <h3 class="sk-b text-[12.5px] leading-snug text-balance" x-text="c.name"></h3>
                         <p class="sk-sub" x-text="c.barangay + (c.status === 'Processing' ? ' · ' + c.families + (c.families === 1 ? ' family' : ' families') : ' · room for ' + c.capacity.toLocaleString())"></p>
                     </div>
                     <span :class="stayPill(c.status)" class="sk-pill flex-shrink-0" x-text="c.status === 'Processing' ? 'Open' : (c.status === 'Archived' ? 'Closed' : 'Registered')"></span>

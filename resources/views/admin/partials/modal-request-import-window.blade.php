@@ -21,7 +21,7 @@
         <ol x-show="panel==='import'" class="flex items-center gap-2 text-xs" aria-label="Import steps">
             <template x-for="(label, i) in ['Choose a file','Match columns','Review','Import']" :key="i">
                 <li class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full grid place-items-center text-[11px] font-bold border" :class="step > i+1 ? 'bg-brand-600 border-brand-600 text-white' : step === i+1 ? 'border-brand-600 text-brand-600 bg-white' : 'border-slate-200 text-ink-muted bg-white'" x-text="step > i+1 ? '✓' : i+1"></span>
+                    <span class="w-6 h-6 rounded-full grid place-items-center text-[10.5px] font-bold border" :class="step > i+1 ? 'bg-brand-600 border-brand-600 text-white' : step === i+1 ? 'border-brand-600 text-brand-600 bg-white' : 'border-slate-200 text-ink-muted bg-white'" x-text="step > i+1 ? '✓' : i+1"></span>
                     <span class="hidden sm:inline font-medium" :class="step === i+1 ? 'text-ink' : 'text-ink-muted'" x-text="label"></span>
                     <span x-show="i < 3" class="w-6 h-px bg-slate-200 hidden sm:block"></span>
                 </li>
@@ -95,12 +95,12 @@
 
         <div class="grid xl:grid-cols-[minmax(0,1fr)_380px] gap-5 items-start">
             <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
-                <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-3 px-4 py-2.5 bg-slate-50 text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+                <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-3 px-4 py-2.5 bg-slate-50 text-[10.5px] font-bold uppercase tracking-wide text-ink-muted">
                     <span>Column in your file</span><span>Examples</span><span>Import as</span>
                 </div>
                 <template x-for="(h, i) in headers" :key="i">
                     <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-3 items-center px-4 py-2.5 border-t border-slate-100" :class="mapping[i] ? '' : 'opacity-70'">
-                        <p class="text-sm font-semibold text-ink truncate" :title="h"><span class="text-[11px] font-bold text-ink-muted mr-1.5" x-text="letter(i)"></span><span x-text="h"></span></p>
+                        <p class="text-sm font-semibold text-ink truncate" :title="h"><span class="text-[10.5px] font-bold text-ink-muted mr-1.5" x-text="letter(i)"></span><span x-text="h"></span></p>
                         <p class="text-xs text-ink-muted truncate" :title="samples(i).join(' · ')" x-text="samples(i).join(' · ') || '(empty)'"></p>
                         <select class="text-xs rounded-lg py-1.5" :class="mapping[i] ? 'border-brand-300 bg-brand-50/50 text-brand-800 font-semibold' : 'border-slate-200'" @change="setField(i, $event.target.value)" :aria-label="'Import column ' + h + ' as'">
                             <option value="" :selected="!mapping[i]">Don’t import</option>
@@ -210,7 +210,7 @@
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+                    <thead class="bg-slate-50 text-[10.5px] font-bold uppercase tracking-wide text-ink-muted">
                         <tr><th class="px-3 py-2 text-left">Row</th><th class="px-3 py-2 text-left">Name in the file</th><th class="px-3 py-2 text-left" x-text="serviceWord"></th><th class="px-3 py-2 text-left">Date</th><th class="px-3 py-2 text-right">Amount</th><th class="px-3 py-2 text-left min-w-[18rem]">Resident</th></tr>
                     </thead>
                     <tbody>
@@ -255,7 +255,7 @@
                                             </template>
                                         </div>
                                     </template>
-                                    <label x-show="['linked','possible','none'].includes(r.status)" class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-ink-muted"><input type="checkbox" class="rounded" :checked="r.action==='skip'" @change="r.action = $event.target.checked ? 'skip' : 'auto'">Leave this record out</label>
+                                    <label x-show="['linked','possible','none'].includes(r.status)" class="mt-1.5 inline-flex items-center gap-1.5 text-[10.5px] text-ink-muted"><input type="checkbox" class="rounded" :checked="r.action==='skip'" @change="r.action = $event.target.checked ? 'skip' : 'auto'">Leave this record out</label>
                                 </td>
                             </tr>
                         </template>
@@ -293,10 +293,10 @@
                 </div>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-                <div class="rounded-2xl bg-emerald-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-emerald-700">Added</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.created ?? 0).toLocaleString()"></dd></div>
-                <div class="rounded-2xl bg-brand-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-brand-700">Linked to residents</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.linked ?? 0).toLocaleString()"></dd></div>
-                <div class="rounded-2xl bg-slate-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-slate-600">Left out</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.skipped ?? 0).toLocaleString()"></dd></div>
-                <div class="rounded-2xl bg-rose-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-rose-700">Not imported</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.failed ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-emerald-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-emerald-700">Added</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.created ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-brand-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-brand-700">Linked to residents</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.linked ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-slate-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-slate-600">Left out</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.skipped ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-rose-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-rose-700">Not imported</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.failed ?? 0).toLocaleString()"></dd></div>
             </dl>
             <p x-show="summary?.unlinked" class="text-xs text-ink-muted mb-4" x-text="summary?.unlinked + (summary?.unlinked === 1 ? ' record is' : ' records are') + ' kept by name only: no resident was matched or chosen.'"></p>
             <p x-show="summary?.already" class="text-xs text-ink-muted mb-4" x-text="summary?.already + (summary?.already === 1 ? ' record was' : ' records were') + ' already imported before, so not added again.'"></p>
@@ -321,7 +321,7 @@
                 <div class="flex flex-wrap items-start gap-3">
                     <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600 mt-0.5"></i>
                     <div class="min-w-0 flex-1">
-                        <p class="text-sm font-bold text-ink"><span x-text="h.filename"></span> <span class="ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1" :class="{'Completed':'bg-emerald-50 text-emerald-700 ring-emerald-200','In Progress':'bg-sky-50 text-sky-700 ring-sky-200','Undone':'bg-slate-100 text-slate-600 ring-slate-200'}[h.status]" x-text="h.status"></span></p>
+                        <p class="text-sm font-bold text-ink"><span x-text="h.filename"></span> <span class="ml-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1" :class="{'Completed':'bg-emerald-50 text-emerald-700 ring-emerald-200','In Progress':'bg-sky-50 text-sky-700 ring-sky-200','Undone':'bg-slate-100 text-slate-600 ring-slate-200'}[h.status]" x-text="h.status"></span></p>
                         <p class="text-xs text-ink-muted" x-text="h.ref + ' · ' + (h.created_by || '—') + ' · ' + when(h.created_at) + (h.scope ? ' · Brgy. ' + h.scope : '')"></p>
                         <p class="text-xs text-ink mt-1" x-text="h.created + ' added · ' + h.linked + (h.linked === 1 ? ' linked to a resident · ' : ' linked to residents · ') + h.skipped + ' left out · ' + h.failed + ' not imported'"></p>
                         <p x-show="h.status==='Undone'" class="text-xs text-amber-700 mt-1" x-text="'Undone by ' + (h.undone_by || '—') + ': ' + ((h.undo_summary || {}).removed || 0) + (((h.undo_summary || {}).removed || 0) === 1 ? ' record archived' : ' records archived') + (h.undo_reason ? ' · ' + h.undo_reason : '')"></p>

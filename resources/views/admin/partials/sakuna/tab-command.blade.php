@@ -235,7 +235,7 @@
                         : unmapped + ' open incidents have no map location, so they are not on the map. They are in the priority queue and on the Incidents tab, where staff can pin them.'"></span>
                 </p>
                 <div x-show="mapState !== 'failed' && !commandLoading && nothingToPlot" x-cloak class="pointer-events-none absolute inset-0 flex items-center justify-center px-4 z-[500]">
-                    <p class="text-[12.5px] text-slate-700 bg-white rounded-[9px] px-3.5 py-2 shadow-lg text-center max-w-md">
+                    <p class="text-[12px] text-slate-700 bg-white rounded-[9px] px-3.5 py-2 shadow-lg text-center max-w-md">
                         Nothing to plot with these filters: no incident or center here has a saved map location.
                     </p>
                 </div>
@@ -314,7 +314,7 @@
                 <div class="max-h-[260px] overflow-y-auto">
                     <template x-for="c in commandBoard.centers" :key="c.ref">
                         <div class="px-3.5 py-2.5 flex flex-col gap-1.5 border-b border-[#EEF2F7] last:border-b-0">
-                            <div class="flex justify-between gap-2 text-[12.5px]">
+                            <div class="flex justify-between gap-2 text-[12px]">
                                 <span class="sk-b truncate" x-text="c.name"></span>
                                 <span class="flex items-center gap-1.5 shrink-0">
                                     <span x-show="c.over_capacity" class="sk-pill sk-p-amber">Over capacity</span>
@@ -342,7 +342,7 @@
                         <div class="flex items-start gap-2.5 px-3.5 py-2.5 border-b border-[#EEF2F7] last:border-b-0">
                             <span :class="alertLevelBadge(a.level)" x-text="a.level" class="shrink-0 mt-0.5"></span>
                             <div class="flex-1 min-w-0">
-                                <p class="text-[12.5px] sk-b" x-text="a.title.en"></p>
+                                <p class="text-[12px] sk-b" x-text="a.title.en"></p>
                                 <p class="sk-sub" x-text="a.type + ' · ' + a.ref"></p>
                             </div>
                             <span class="sk-ssub shrink-0 mt-0.5" x-text="a.published_at ? new Date(a.published_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'"></span>
@@ -361,7 +361,7 @@
                     <template x-for="r in commandBoard.resources" :key="r.ref">
                         <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#EEF2F7] last:border-b-0">
                             <div class="min-w-0">
-                                <p class="text-[12.5px] sk-b truncate" x-text="r.name"></p>
+                                <p class="text-[12px] sk-b truncate" x-text="r.name"></p>
                                 <p class="sk-sub" x-text="r.category + ' · ' + r.available + ' / ' + r.quantity + ' available'"></p>
                             </div>
                             <span class="shrink-0" :class="r.readiness ? 'sk-pill sk-p-blue' : 'sk-muted'" x-text="r.readiness || '—'"></span>

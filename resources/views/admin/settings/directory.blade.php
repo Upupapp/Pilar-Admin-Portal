@@ -13,18 +13,18 @@
                 <input aria-label="Search the directory" type="text" x-model="search" :placeholder="view === 'offices' ? 'Search offices or officials...' : 'Search barangays or punong barangay...'" class="w-full pl-9 pr-3 py-2 text-xs rounded-2xl focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
             </div>
             <div x-show="canOffices && canBarangays" class="flex items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit overflow-x-auto shrink-0">
-                <button type="button" @click="view = 'offices'" :aria-pressed="view === 'offices'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="view === 'offices' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
+                <button type="button" @click="view = 'offices'" :aria-pressed="view === 'offices'" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="view === 'offices' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
                     <i data-lucide="building-2" class="w-3.5 h-3.5"></i>Municipal Offices
                 </button>
-                <button type="button" @click="view = 'barangays'" :aria-pressed="view === 'barangays'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="view === 'barangays' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
+                <button type="button" @click="view = 'barangays'" :aria-pressed="view === 'barangays'" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="view === 'barangays' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Barangays
                 </button>
             </div>
             <x-ui.button x-show="view === 'offices' && may('comm_directory', 'create')" icon="plus" size="sm" class="shrink-0" @click="openAddOffice()">Add office</x-ui.button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-[11px] text-ink-muted" x-show="!loading && !failed" x-text="countLine"></p>
-            <p class="text-[11px] text-ink-muted flex flex-wrap items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i>Residents see this in Direktoryo, on the website and in the app.<a href="{{ route('admin.departments') }}" x-show="$store.session.canPerm('um_personnel', 'view')" class="font-semibold text-brand-600 hover:underline">The offices staff and services belong to are in Departments &rarr;</a></p>
+            <p class="text-[10.5px] text-ink-muted" x-show="!loading && !failed" x-text="countLine"></p>
+            <p class="text-[10.5px] text-ink-muted flex flex-wrap items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i>Residents see this in Direktoryo, on the website and in the app.<a href="{{ route('admin.departments') }}" x-show="$store.session.canPerm('um_personnel', 'view')" class="font-semibold text-brand-600 hover:underline">The offices staff and services belong to are in Departments &rarr;</a></p>
         </div>
     </div>
 
@@ -77,7 +77,7 @@
                         </div>
                         <div class="min-w-0">
                             <p class="text-sm font-semibold text-ink truncate"><span>Brgy.</span> <span x-text="b.name"></span></p>
-                            <p class="text-[11px] text-ink-muted truncate" x-text="b.punong_barangay || 'No punong barangay on file'"></p>
+                            <p class="text-[10.5px] text-ink-muted truncate" x-text="b.punong_barangay || 'No punong barangay on file'"></p>
                         </div>
                     </div>
                     <div class="p-3.5 pt-2.5 flex-1">

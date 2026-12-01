@@ -22,29 +22,29 @@
             <x-ui.button size="sm" icon="circle-check" x-show="cnMayClose() && !cnClosing" x-bind:disabled="!cnLive()" x-bind:title="cnLive() ? null : 'Add a note first.'" @click="cnClosing = true; cnError = ''; $nextTick(() => document.getElementById('cn-close-note')?.focus())">Close the case</x-ui.button>
         </div>
     </div>
-    <p class="text-[11px] text-ink-muted mt-1" x-text="cnHint()"></p>
-    <p class="text-[11px] text-ink-muted mt-0.5 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Staff only: the resident does not see these notes.</p>
-    <p x-show="cnMayClose() && !cnLive() && !cnLoading" x-cloak class="text-[11px] text-amber-700 mt-1">Add at least one note before closing the case.</p>
+    <p class="text-[10.5px] text-ink-muted mt-1" x-text="cnHint()"></p>
+    <p class="text-[10.5px] text-ink-muted mt-0.5 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Staff only: the resident does not see these notes.</p>
+    <p x-show="cnMayClose() && !cnLive() && !cnLoading" x-cloak class="text-[10.5px] text-amber-700 mt-1">Add at least one note before closing the case.</p>
 
     {{-- Add a note: when, how, what was done. --}}
     <div x-show="cnAdding" x-cloak class="mt-3 rounded-xl border border-indigo-100 bg-white/80 p-3 space-y-2">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-                <label for="cn-date" class="block text-[11px] font-semibold text-slate-700 mb-0.5">Date *</label>
+                <label for="cn-date" class="block text-[10.5px] font-semibold text-slate-700 mb-0.5">Date *</label>
                 <input id="cn-date" type="date" x-model="cnDate" :max="cnToday()" class="w-full rounded-xl border-0 px-2.5 py-1.5 text-xs surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-indigo-100">
             </div>
             <div>
-                <label for="cn-mode" class="block text-[11px] font-semibold text-slate-700 mb-0.5">How</label>
+                <label for="cn-mode" class="block text-[10.5px] font-semibold text-slate-700 mb-0.5">How</label>
                 <select id="cn-mode" x-model="cnMode" class="w-full rounded-xl border-0 px-2.5 py-1.5 text-xs surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-indigo-100">
                     <template x-for="m in cnModes" :key="m[0]"><option :value="m[0]" x-text="m[1]" :selected="cnMode === m[0]"></option></template>
                 </select>
             </div>
         </div>
         <div>
-            <label for="cn-details" class="block text-[11px] font-semibold text-slate-700 mb-0.5">What was done *</label>
+            <label for="cn-details" class="block text-[10.5px] font-semibold text-slate-700 mb-0.5">What was done *</label>
             <textarea id="cn-details" x-model="cnDetails" rows="3" maxlength="2000" placeholder="The interview, session or visit, what was discussed or given, any referral made." class="w-full rounded-xl border-0 px-2.5 py-1.5 text-xs surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-indigo-100"></textarea>
         </div>
-        <p x-show="cnSensitive()" x-cloak class="text-[11px] text-rose-700">Confidential: these notes are shown only to the officers of this office.</p>
+        <p x-show="cnSensitive()" x-cloak class="text-[10.5px] text-rose-700">Confidential: these notes are shown only to the officers of this office.</p>
         <p x-show="cnAddError" class="text-xs text-rose-700" role="alert" x-text="cnAddError"></p>
         <div class="flex flex-wrap gap-2">
             <x-ui.button size="sm" icon="check" loading="cnSaving" @click="cnSave()">Save the note</x-ui.button>
@@ -63,16 +63,16 @@
                     <span class="text-[10px] text-ink-muted" x-text="[r.rendered_by_name, r.confidential ? 'Confidential' : ''].filter(Boolean).join(' · ')"></span>
                 </div>
                 <p x-show="r.details" class="text-xs text-slate-600 whitespace-pre-line mt-0.5" x-text="r.details"></p>
-                <p x-show="r.referred_to" class="text-[11px] text-ink-muted" x-text="'Referred to ' + r.referred_to"></p>
-                <p x-show="r.amount" class="text-[11px] text-ink-muted" x-text="'Amount ' + peso(r.amount)"></p>
-                <p x-show="r.voided_at" class="text-[11px] text-rose-700" x-text="'Voided' + (r.void_reason ? ': ' + r.void_reason : '')"></p>
-                <button type="button" x-show="cnCanVoid() && !r.voided_at && !r._voiding" @click="r._voiding = true; r._reason = ''" class="text-[11px] font-medium text-rose-600 hover:underline">Void</button>
+                <p x-show="r.referred_to" class="text-[10.5px] text-ink-muted" x-text="'Referred to ' + r.referred_to"></p>
+                <p x-show="r.amount" class="text-[10.5px] text-ink-muted" x-text="'Amount ' + peso(r.amount)"></p>
+                <p x-show="r.voided_at" class="text-[10.5px] text-rose-700" x-text="'Voided' + (r.void_reason ? ': ' + r.void_reason : '')"></p>
+                <button type="button" x-show="cnCanVoid() && !r.voided_at && !r._voiding" @click="r._voiding = true; r._reason = ''" class="text-[10.5px] font-medium text-rose-600 hover:underline">Void</button>
                 <div x-show="r._voiding" x-cloak class="mt-1.5 space-y-1.5">
-                    <label :for="'cn-void-' + r.ref" class="block text-[11px] font-semibold text-rose-800">Reason for voiding</label>
+                    <label :for="'cn-void-' + r.ref" class="block text-[10.5px] font-semibold text-rose-800">Reason for voiding</label>
                     <input :id="'cn-void-' + r.ref" type="text" x-model="r._reason" maxlength="250" class="w-full rounded-xl border-0 px-2.5 py-1.5 text-xs surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-rose-100">
                     <div class="flex gap-2">
-                        <button type="button" :disabled="r._reason.trim().length < 5 || r._busy" @click="cnVoid(r)" class="rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-medium text-white disabled:opacity-40" x-text="r._busy ? 'Voiding…' : 'Void'"></button>
-                        <button type="button" @click="r._voiding = false" class="text-[11px] text-ink-muted">Keep it</button>
+                        <button type="button" :disabled="r._reason.trim().length < 5 || r._busy" @click="cnVoid(r)" class="rounded-lg bg-rose-600 px-2 py-1 text-[10.5px] font-medium text-white disabled:opacity-40" x-text="r._busy ? 'Voiding…' : 'Void'"></button>
+                        <button type="button" @click="r._voiding = false" class="text-[10.5px] text-ink-muted">Keep it</button>
                     </div>
                 </div>
             </li>
@@ -82,7 +82,7 @@
     <div x-show="cnClosing" x-cloak class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2">
         <label for="cn-close-note" class="block text-xs font-semibold text-emerald-900">Closing summary *</label>
         <textarea id="cn-close-note" x-model="cnNote" rows="3" maxlength="2000" placeholder="What was done, the outcome, and any referral made." class="w-full rounded-xl border-0 px-2.5 py-1.5 text-xs surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-emerald-100"></textarea>
-        <p class="text-[11px] text-emerald-800">The case moves to Completed. The resident is told it is closed; the notes stay with the office.</p>
+        <p class="text-[10.5px] text-emerald-800">The case moves to Completed. The resident is told it is closed; the notes stay with the office.</p>
         <p x-show="cnError" class="text-xs text-rose-700" role="alert" x-text="cnError"></p>
         <div class="flex flex-wrap gap-2">
             <x-ui.button size="sm" icon="circle-check" loading="cnBusy" @click="cnClose()">Close the case</x-ui.button>

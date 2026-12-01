@@ -35,12 +35,12 @@
                     <img src="{{ asset('images/pilar/pilar-seal.png') }}" class="w-20 h-20 p-[3px] rounded-full bg-white object-cover shrink-0" alt="Municipality of Pilar seal">
                     <div>
                         <p class="text-2xl font-bold leading-tight">Municipality of Pilar</p>
-                        <p class="mt-1 text-[15px] font-medium text-white/90">Province of Sorsogon</p>
+                        <p class="mt-1 text-[14px] font-medium text-white/90">Province of Sorsogon</p>
                     </div>
                 </div>
                 <p class="mt-7 max-w-[540px] font-display text-3xl leading-[1.375] animate-fade-up" style="animation-delay: 80ms">One platform for every resident, family, and frontliner of Pilar.</p>
-                <p class="mt-3 max-w-[460px] text-[15px] leading-relaxed text-white/80 animate-fade-up" style="animation-delay: 120ms">Request documents, follow up assistance programs, and stay informed on municipal announcements — all in one place.</p>
-                <p class="mt-[22px] pt-[18px] border-t border-white/20 text-[13px] text-white/75 animate-fade-up" style="animation-delay: 160ms">49 barangays · 76,900+ residents · LGU Digital Platform</p>
+                <p class="mt-3 max-w-[460px] text-[14px] leading-relaxed text-white/80 animate-fade-up" style="animation-delay: 120ms">Request documents, follow up assistance programs, and stay informed on municipal announcements — all in one place.</p>
+                <p class="mt-[22px] pt-[18px] border-t border-white/20 text-[12.5px] text-white/75 animate-fade-up" style="animation-delay: 160ms">49 barangays · 76,900+ residents · LGU Digital Platform</p>
             </div>
         </div>
 
@@ -49,8 +49,8 @@
             <div class="absolute inset-x-0 top-0 h-1 seal-stripe" aria-hidden="true"></div>
 
             <div class="w-full max-w-[400px] mx-auto">
-                <p class="text-[15px] font-bold text-ink">Pilar Admin Portal</p>
-                <p class="mt-0.5 text-[12.5px] text-ink-muted">Municipality of Pilar · Sorsogon</p>
+                <p class="text-[14px] font-bold text-ink">Pilar Admin Portal</p>
+                <p class="mt-0.5 text-[12px] text-ink-muted">Municipality of Pilar · Sorsogon</p>
             </div>
 
             <main id="main-content" tabindex="-1" class="focus:outline-none w-full max-w-[400px] mx-auto">
@@ -59,7 +59,7 @@
 
             <div class="w-full max-w-[400px] mx-auto flex items-start gap-3 rounded-[14px] bg-[#f1f6fc] border border-[#dde7f3] px-4 py-3.5">
                 <span class="w-8 h-8 rounded-[10px] bg-brand-100 text-brand-600 grid place-items-center shrink-0"><i data-lucide="building-2" class="w-4 h-4"></i></span>
-                <p class="text-[13px] leading-relaxed text-ink-body"><strong class="font-bold text-ink">No account yet?</strong> Personnel accounts cannot self-register. Contact the ICT Office for access.</p>
+                <p class="text-[12.5px] leading-relaxed text-ink-body"><strong class="font-bold text-ink">No account yet?</strong> Personnel accounts cannot self-register. Contact the ICT Office for access.</p>
             </div>
         </div>
     </div>
@@ -87,7 +87,7 @@
                             <p class="text-xs text-white/60">Province of Sorsogon</p>
                         </div>
                     </div>
-                    <div class="hidden xl:flex items-center gap-1.5 text-[11px] font-mono text-white/50 tabular-nums" x-text="time"></div>
+                    <div class="hidden xl:flex items-center gap-1.5 text-[10.5px] font-mono text-white/50 tabular-nums" x-text="time"></div>
                 </div>
 
                 <div class="animate-fade-up" style="animation-delay: 100ms">
@@ -112,7 +112,7 @@
             @if ($langSwitch)
                 {{-- Choose the language before signing in (live test 2026-10-07,
                      UX-6): the only switch used to be in Settings, after sign-in. --}}
-                <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex p-1 rounded-2xl surface-pressed-sm text-[13px] font-semibold" role="group" aria-label="Wika / Language">
+                <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex p-1 rounded-2xl surface-pressed-sm text-[12.5px] font-semibold" role="group" aria-label="Wika / Language">
                     <button type="button" @click="$store.lang.set('fil')" :aria-pressed="$store.lang.current !== 'en'"
                         :class="$store.lang.current !== 'en' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'" class="px-3.5 py-2 rounded-xl transition-all duration-200">Filipino</button>
                     <button type="button" @click="$store.lang.set('en')" :aria-pressed="$store.lang.current === 'en'"

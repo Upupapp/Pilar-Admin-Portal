@@ -238,16 +238,16 @@
                  saved to Excel (resources/js/dashboards.js printableReports). --}}
             <div x-data="printableReports()" x-effect="printable && setCatalog(printable)" x-show="ready && catalog.reports.length" x-cloak class="mb-6">
                 <h3 class="text-base font-extrabold text-ink mb-1">Printable Reports</h3>
-                <p class="text-[13px] text-ink-muted mb-3">The office and barangay reports in the LGU's format: the letterhead, an executive summary, the figures with graphs and totals, and the signature lines. Choose the period, then the office or barangay, and open a report to preview, print, or save it as PDF or Excel.</p>
+                <p class="text-[12.5px] text-ink-muted mb-3">The office and barangay reports in the LGU's format: the letterhead, an executive summary, the figures with graphs and totals, and the signature lines. Choose the period, then the office or barangay, and open a report to preview, print, or save it as PDF or Excel.</p>
                 <x-ui.card>
                     {{-- The period first: it applies to every report below. Each
                          group then has its own picker beside its reports (2026-11-03). --}}
                     <div class="flex flex-wrap items-end gap-x-3 gap-y-1 mb-4">
                         <div class="flex flex-col gap-1">
-                            <span class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Period</span>
+                            <span class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Period</span>
                             <x-admin.dashboards.period-picker />
                         </div>
-                        <p class="text-[12px] text-ink-muted pb-2">Applies to every report below.</p>
+                        <p class="text-[11.5px] text-ink-muted pb-2">Applies to every report below.</p>
                     </div>
 
                     <template x-for="group in [{ key: 'office', title: 'Office reports', who: officeEntry ? (officeEntry.short || officeEntry.name) : '', rows: office ? departmentReports : [] }, { key: 'barangay', title: 'Barangay reports', who: barangay ? 'Brgy. ' + barangay : '', rows: barangay ? barangayReports : [] }]" :key="group.title">
@@ -259,17 +259,17 @@
                                  the office and the program each take the row, and sex,
                                  age and sector go two to a row. --}}
                             <div class="flex flex-wrap items-end gap-x-4 gap-y-2 mb-3 pb-3 border-b border-brand-600/10">
-                                <p class="w-full text-[13px] font-extrabold text-ink"><span x-text="group.title"></span><span class="text-ink-muted font-semibold" x-text="group.who ? ' · ' + group.who : ''"></span></p>
+                                <p class="w-full text-[12.5px] font-extrabold text-ink"><span x-text="group.title"></span><span class="text-ink-muted font-semibold" x-text="group.who ? ' · ' + group.who : ''"></span></p>
                                 {{-- x-if, not x-show: each picker exists once (one #pr-office on the page). --}}
                                 <template x-if="group.key === 'office'">
-                                <x-ui.compact-select id="pr-office" label="Office" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.offices.length > 1" class="w-full sm:w-60" model="office" change="service = ''" shown="officeEntry ? (officeEntry.short ? officeEntry.short + ' · ' : '') + officeEntry.name : ''">
+                                <x-ui.compact-select id="pr-office" label="Office" label-class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.offices.length > 1" class="w-full sm:w-60" model="office" change="service = ''" shown="officeEntry ? (officeEntry.short ? officeEntry.short + ' · ' : '') + officeEntry.name : ''">
                                     <template x-for="o in catalog.offices" :key="o.name">
                                         <option :value="o.name" x-text="(o.short ? o.short + ' · ' : '') + o.name" :selected="o.name === office"></option>
                                     </template>
                                 </x-ui.compact-select>
                                 </template>
                                 <template x-if="group.key === 'barangay'">
-                                <x-ui.compact-select id="pr-barangay" label="Barangay" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.barangays.length > 1" class="w-full sm:w-60" model="barangay" shown="barangay ? 'Brgy. ' + barangay : ''">
+                                <x-ui.compact-select id="pr-barangay" label="Barangay" label-class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.barangays.length > 1" class="w-full sm:w-60" model="barangay" shown="barangay ? 'Brgy. ' + barangay : ''">
                                     <template x-for="b in catalog.barangays" :key="b">
                                         <option :value="b" x-text="'Brgy. ' + b" :selected="b === barangay"></option>
                                     </template>
@@ -278,7 +278,7 @@
                                 {{-- An office's reports narrow as its dashboard does (2026-10-28). --}}
                                 <template x-if="group.key === 'office'">
                                 <div class="flex flex-col gap-1 w-full sm:w-auto min-w-0">
-                                    <span class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Narrowed to</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Narrowed to</span>
                                     <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                                         <x-ui.compact-select id="pr-service" label="Program or document" model="service" x-show="services.length > 1" class="col-span-2 sm:w-60" shown="service ? (services.find((o) => o.key === service)?.name || service) : 'All programs and documents'">
                                             <option value="">All programs and documents</option>
@@ -302,7 +302,7 @@
                                             <option value="">All records</option>
                                             <template x-for="o in sourceOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === source"></option></template>
                                         </x-ui.compact-select>
-                                        <button type="button" x-show="anyFilter()" x-cloak @click="service = ''; sex = ''; age = ''; sector = ''; source = ''" class="justify-self-start inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[12.5px] font-semibold text-brand-600 hover:bg-brand-50"><i data-lucide="x" class="w-3.5 h-3.5"></i>Clear</button>
+                                        <button type="button" x-show="anyFilter()" x-cloak @click="service = ''; sex = ''; age = ''; sector = ''; source = ''" class="justify-self-start inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[12px] font-semibold text-brand-600 hover:bg-brand-50"><i data-lucide="x" class="w-3.5 h-3.5"></i>Clear</button>
                                     </div>
                                 </div>
                                 </template>
@@ -314,9 +314,9 @@
                                         <span class="flex items-start gap-3">
                                             <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                             <span class="min-w-0">
-                                                <span class="block text-[14px] font-bold text-ink" x-text="titleOf(r)"></span>
-                                                <span class="block text-[12px] text-ink-muted mt-0.5" x-text="info(r.key).desc"></span>
-                                                <span class="block text-[11.5px] font-semibold mt-1.5" :class="mayOpen(r) ? 'text-brand-600' : 'text-ink-faint'" x-text="mayOpen(r) ? 'Preview, print or save as PDF' : 'Department Head and administrators only'"></span>
+                                                <span class="block text-[13px] font-bold text-ink" x-text="titleOf(r)"></span>
+                                                <span class="block text-[11.5px] text-ink-muted mt-0.5" x-text="info(r.key).desc"></span>
+                                                <span class="block text-[11px] font-semibold mt-1.5" :class="mayOpen(r) ? 'text-brand-600' : 'text-ink-faint'" x-text="mayOpen(r) ? 'Preview, print or save as PDF' : 'Department Head and administrators only'"></span>
                                             </span>
                                         </span>
                                     </button>
@@ -328,7 +328,7 @@
             </div>
 
             <h3 class="text-base font-extrabold text-ink mb-1">Data Exports</h3>
-            <p class="text-[13px] text-ink-muted mb-3">The raw figures across the municipality, as a CSV file for Excel or as a PDF table. Each copy is recorded under your name.</p>
+            <p class="text-[12.5px] text-ink-muted mb-3">The raw figures across the municipality, as a CSV file for Excel or as a PDF table. Each copy is recorded under your name.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 mb-4">
                 <template x-for="(report, i) in reports" :key="report.key">
                     <x-ui.card
@@ -360,11 +360,11 @@
             <x-ui.table>
                 <thead>
                     <tr class="bg-well/70">
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Report</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Generated By</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Date</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Format</th>
-                        <th class="px-4 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Rows</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Report</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Generated By</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden sm:table-cell">Date</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Format</th>
+                        <th class="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted hidden md:table-cell">Rows</th>
                         <th class="px-4 py-2.5"><span class="sr-only">Download</span></th>
                     </tr>
                 </thead>
@@ -374,7 +374,7 @@
                             <td class="px-4 py-3 text-slate-700 font-medium" x-text="r.title"></td>
                             <td class="px-4 py-3 text-ink-muted hidden sm:table-cell" x-text="r.by"></td>
                             <td class="px-4 py-3 text-ink-muted hidden sm:table-cell" x-text="r.generated ? new Date(r.generated).toLocaleDateString() : '—'"></td>
-                            <td class="px-4 py-3"><span class="text-[11px] font-semibold text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md" x-text="r.format"></span></td>
+                            <td class="px-4 py-3"><span class="text-[10.5px] font-semibold text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md" x-text="r.format"></span></td>
                             <td class="px-4 py-3 text-ink-muted hidden md:table-cell" x-text="r.row_count"></td>
                             <td class="px-4 py-3 text-right">
                                 {{-- A fresh copy of the same report, as of now: each download is its own audited run. --}}
@@ -409,14 +409,14 @@
                 <x-ui.card class="lg:col-span-2">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
-                        <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
+                        <p class="flex items-center gap-3 text-[12.5px] font-semibold text-ink-muted">
                             <span>Last 6 months</span>
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-500"></span>Dokyu</span>
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Tulong</span>
                         </p>
                     </div>
                     <div x-show="dash"><x-ui.clay-trend data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" /></div>
-                    <p x-show="!dash" x-cloak class="surface-pressed rounded-2xl px-4 py-5 text-center text-[14.5px] font-bold text-ink-muted" x-text="naNote(dash)"></p>
+                    <p x-show="!dash" x-cloak class="surface-pressed rounded-2xl px-4 py-5 text-center text-[13.5px] font-bold text-ink-muted" x-text="naNote(dash)"></p>
                 </x-ui.card>
 
                 <x-ui.card>
@@ -449,7 +449,7 @@
                     <template x-for="b in barangayRequestRows" :key="b.name">
                         <div>
                             <div class="flex items-center justify-between gap-3 mb-2">
-                                <span class="text-[14.5px] font-semibold text-ink-body truncate" x-text="'Brgy. ' + b.name"></span>
+                                <span class="text-[13.5px] font-semibold text-ink-body truncate" x-text="'Brgy. ' + b.name"></span>
                                 <span class="text-sm text-ink-muted shrink-0" x-text="b.requests + (b.requests === 1 ? ' request' : ' requests')"></span>
                             </div>
                             <div class="h-3.5 rounded-full bg-track shadow-pressed-sm p-[2px]">
@@ -457,9 +457,9 @@
                             </div>
                         </div>
                     </template>
-                    <div x-show="barangayActivity && !barangayRequestRows.length" class="surface-pressed rounded-2xl px-4 py-5 text-center text-[14.5px] font-bold text-ink">No requests on file yet.</div>
-                    <div x-show="!barangayActivity" x-cloak class="surface-pressed rounded-2xl px-4 py-5 text-center text-[14.5px] font-bold text-ink-muted" x-text="naNote(barangayActivity)"></div>
-                    <p x-show="barangaysWithout" x-cloak class="text-[12.5px] text-ink-muted" x-text="barangaysWithout + (barangaysWithout === 1 ? ' barangay has' : ' barangays have') + ' no requests on file.'"></p>
+                    <div x-show="barangayActivity && !barangayRequestRows.length" class="surface-pressed rounded-2xl px-4 py-5 text-center text-[13.5px] font-bold text-ink">No requests on file yet.</div>
+                    <div x-show="!barangayActivity" x-cloak class="surface-pressed rounded-2xl px-4 py-5 text-center text-[13.5px] font-bold text-ink-muted" x-text="naNote(barangayActivity)"></div>
+                    <p x-show="barangaysWithout" x-cloak class="text-[12px] text-ink-muted" x-text="barangaysWithout + (barangaysWithout === 1 ? ' barangay has' : ' barangays have') + ' no requests on file.'"></p>
                 </div>
             </x-ui.card>
 

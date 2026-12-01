@@ -89,7 +89,7 @@
                         <dt class="text-ink-muted">Office</dt><dd class="text-ink" x-text="account.dept || '—'"></dd>
                         <dt class="text-ink-muted">Scope</dt><dd class="text-ink" x-text="account.scope === 'Municipal' ? 'Municipal-wide' : (account.scope ? 'Brgy. ' + account.scope : '—')"></dd>
                     </dl>
-                    <p class="text-[11px] text-ink-muted" x-show="!forced">To change your name, office or role, ask your Super Administrator (User Management).</p>
+                    <p class="text-[10.5px] text-ink-muted" x-show="!forced">To change your name, office or role, ask your Super Administrator (User Management).</p>
 
                     <form class="space-y-3" @submit.prevent="save()">
                         <h3 class="text-sm font-semibold text-ink" x-show="!forced">Change password</h3>
@@ -108,7 +108,7 @@
                                        class="w-full rounded-2xl border-0 surface-pressed py-2.5 pl-4 pr-10 text-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                                 <button type="button" @click="show.next = !show.next" :aria-label="show.next ? 'Hide password' : 'Show password'" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-ink-faint hover:text-slate-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
                             </div>
-                            <ul class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                            <ul class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[10.5px]">
                                 <template x-for="r in rules" :key="r.text">
                                     <li class="flex items-center gap-1.5" :class="r.ok ? 'text-emerald-700' : 'text-ink-muted'">
                                         <span class="w-1.5 h-1.5 rounded-full" :class="r.ok ? 'bg-emerald-500' : 'bg-slate-300'"></span><span x-text="r.text"></span>
@@ -123,8 +123,8 @@
                                        class="w-full rounded-2xl border-0 surface-pressed py-2.5 pl-4 pr-10 text-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                                 <button type="button" @click="show.confirm = !show.confirm" :aria-label="show.confirm ? 'Hide password' : 'Show password'" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-ink-faint hover:text-slate-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
                             </div>
-                            <p class="text-[11px] text-rose-600 mt-1" x-show="form.password_confirmation !== '' && form.password !== form.password_confirmation" x-cloak>The two new passwords do not match.</p>
-                            <p class="text-[11px] text-rose-600 mt-1" x-show="form.password !== '' && form.password === form.current_password" x-cloak>The new password must be different.</p>
+                            <p class="text-[10.5px] text-rose-600 mt-1" x-show="form.password_confirmation !== '' && form.password !== form.password_confirmation" x-cloak>The two new passwords do not match.</p>
+                            <p class="text-[10.5px] text-rose-600 mt-1" x-show="form.password !== '' && form.password === form.current_password" x-cloak>The new password must be different.</p>
                         </div>
                         <p class="text-xs text-rose-600 bg-rose-50 rounded-lg px-3 py-2" x-show="error" x-text="error" role="alert"></p>
                         <div class="flex items-center justify-end gap-2 pt-1">
@@ -133,7 +133,7 @@
                             <button type="submit" :disabled="!canSave" class="px-4 py-2 text-sm font-medium rounded-2xl clay-blue hover:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed"
                                     x-text="saving ? 'Saving…' : 'Change password'"></button>
                         </div>
-                        <p class="text-[11px] text-ink-muted">Changing it signs out your other sessions; this one stays.</p>
+                        <p class="text-[10.5px] text-ink-muted">Changing it signs out your other sessions; this one stays.</p>
                     </form>
                 </div>
             </div>

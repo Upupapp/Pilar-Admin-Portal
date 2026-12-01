@@ -5,7 +5,7 @@
     <div class="inline-flex flex-wrap p-1 rounded-2xl surface-pressed-sm" role="group" aria-label="Period">
         <template x-for="p in periods" :key="p.key">
             <button type="button" @click="setPeriod(p.key)" :aria-pressed="period === p.key"
-                class="px-3 py-1.5 rounded-xl text-[12.5px] transition-all duration-200"
+                class="px-3 py-1.5 rounded-xl text-[12px] transition-all duration-200"
                 :class="period === p.key ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"
                 x-text="p.label"></button>
         </template>

@@ -22,7 +22,7 @@
     <div class="surface-glass rounded-[26px] p-3 space-y-3">
         <div class="flex flex-wrap items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit max-w-full" role="group" aria-label="Tickets by status">
             <template x-for="c in chips" :key="c.key">
-                <button type="button" @click="setStatus(c.key)" :aria-pressed="status === c.key" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5" :class="status === c.key ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
+                <button type="button" @click="setStatus(c.key)" :aria-pressed="status === c.key" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5" :class="status === c.key ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
                     <span x-text="c.label"></span>
                     <span x-show="chipCount(c.key) !== undefined" class="text-[10px] font-bold px-1.5 rounded-full bg-slate-200/80 text-slate-700" x-text="chipCount(c.key)"></span>
                 </button>
@@ -47,7 +47,7 @@
                 Assigned to me
             </label>
         </div>
-        <p class="text-[11px] text-ink-muted flex items-start gap-1.5"><i data-lucide="inbox" class="w-3 h-3 shrink-0 mt-0.5"></i>Tickets from residents, routed to the office that owns them.</p>
+        <p class="text-[10.5px] text-ink-muted flex items-start gap-1.5"><i data-lucide="inbox" class="w-3 h-3 shrink-0 mt-0.5"></i>Tickets from residents, routed to the office that owns them.</p>
     </div>
 
     <div class="grid grid-cols-1 xl:grid-cols-5 gap-4 items-start">
@@ -65,15 +65,15 @@
                         <button type="button" @click="openTicket(t.ref)" :aria-current="selRef === t.ref ? 'true' : null" class="w-full text-left surface-glass rounded-2xl px-3.5 py-3 hover:shadow-card-hover focus-visible:ring-4 focus-visible:ring-brand-100 outline-none transition" :class="selRef === t.ref ? 'ring-2 ring-brand-300' : ''">
                             <span class="flex items-start gap-2">
                                 <span class="text-sm font-semibold text-ink flex-1 min-w-0 break-words line-clamp-2" x-text="t.subject"></span>
-                                <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1 ring-inset whitespace-nowrap" :class="tone(t.status)"><span class="w-1.5 h-1.5 rounded-full" :class="dot(t.status)"></span><span x-text="t.status"></span></span>
+                                <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1 ring-inset whitespace-nowrap" :class="tone(t.status)"><span class="w-1.5 h-1.5 rounded-full" :class="dot(t.status)"></span><span x-text="t.status"></span></span>
                             </span>
-                            <span class="block text-[11px] text-ink-muted mt-1 break-words" x-text="[t.ref, t.category, t.citizen?.name, t.citizen?.barangay ? 'Brgy. ' + t.citizen.barangay : null].filter(Boolean).join(' · ')"></span>
-                            <span class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px]">
+                            <span class="block text-[10.5px] text-ink-muted mt-1 break-words" x-text="[t.ref, t.category, t.citizen?.name, t.citizen?.barangay ? 'Brgy. ' + t.citizen.barangay : null].filter(Boolean).join(' · ')"></span>
+                            <span class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10.5px]">
                                 <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5" :class="t.office ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700'"><i data-lucide="building-2" class="w-3 h-3"></i><span x-text="officeLabel(t)"></span></span>
                                 <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-slate-100 text-slate-700"><i data-lucide="user" class="w-3 h-3"></i><span x-text="t.assigned_to ? t.assigned_to.name : 'Unassigned'"></span></span>
                                 <span x-show="t.request_ref" class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 bg-slate-100 text-slate-700 font-mono"><i data-lucide="link" class="w-3 h-3"></i><span x-text="t.request_ref"></span></span>
                             </span>
-                            <span class="block text-[11px] text-ink-muted mt-1" x-text="'Last activity ' + when(t.last_activity_at) + ' · ' + (t.messages_count || 0) + ((t.messages_count || 0) === 1 ? ' reply' : ' replies')"></span>
+                            <span class="block text-[10.5px] text-ink-muted mt-1" x-text="'Last activity ' + when(t.last_activity_at) + ' · ' + (t.messages_count || 0) + ((t.messages_count || 0) === 1 ? ' reply' : ' replies')"></span>
                         </button>
                     </li>
                 </template>
@@ -92,7 +92,7 @@
 
                 <div class="flex flex-wrap items-start gap-2">
                     <div class="min-w-0 flex-1">
-                        <p class="text-[11px] text-ink-muted" x-text="[sel?.ref, sel?.category].filter(Boolean).join(' · ')"></p>
+                        <p class="text-[10.5px] text-ink-muted" x-text="[sel?.ref, sel?.category].filter(Boolean).join(' · ')"></p>
                         <h3 class="text-base font-semibold text-ink break-words" x-text="sel?.subject"></h3>
                     </div>
                     <span x-show="sel?.status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ring-1 ring-inset whitespace-nowrap" :class="tone(sel?.status)"><span class="w-1.5 h-1.5 rounded-full" :class="dot(sel?.status)"></span><span x-text="sel?.status"></span></span>
@@ -121,7 +121,7 @@
                     </div>
                     <div x-show="routing" x-cloak class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                            <label for="fb-route-office" class="block text-[11px] font-semibold text-ink-muted mb-1">Office</label>
+                            <label for="fb-route-office" class="block text-[10.5px] font-semibold text-ink-muted mb-1">Office</label>
                             <select id="fb-route-office" x-model="routeOffice" @change="loadAssignees()" class="w-full text-sm rounded-xl px-3 py-2 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                                 <option value="" :disabled="!!sel?.office">Not routed yet</option>
                                 {{-- :selected as well: these options can arrive after the value is set, and x-model selects only when the value changes. --}}
@@ -129,13 +129,13 @@
                             </select>
                         </div>
                         <div>
-                            <label for="fb-route-officer" class="block text-[11px] font-semibold text-ink-muted mb-1">Officer</label>
+                            <label for="fb-route-officer" class="block text-[10.5px] font-semibold text-ink-muted mb-1">Officer</label>
                             <select id="fb-route-officer" x-model="routeTo" :disabled="assigneesLoading" class="w-full text-sm rounded-xl px-3 py-2 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none disabled:opacity-60">
                                 <option value="">Nobody yet (the office's queue)</option>
                                 <template x-for="a in assignees" :key="a.employee_id"><option :value="a.employee_id" :selected="a.employee_id === routeTo" x-text="a.name + (a.dept ? ' · ' + a.dept : '')"></option></template>
                             </select>
-                            <p x-show="assigneesLoading" class="text-[11px] text-ink-muted mt-1">Loading the officers…</p>
-                            <p x-show="!assigneesLoading && !assignees.length" class="text-[11px] text-ink-muted mt-1">No officer of this office can take tickets yet.</p>
+                            <p x-show="assigneesLoading" class="text-[10.5px] text-ink-muted mt-1">Loading the officers…</p>
+                            <p x-show="!assigneesLoading && !assignees.length" class="text-[10.5px] text-ink-muted mt-1">No officer of this office can take tickets yet.</p>
                         </div>
                         <p x-show="routeError" class="sm:col-span-2 text-xs text-rose-600" role="alert" x-text="routeError"></p>
                         <div class="sm:col-span-2 flex flex-wrap justify-end gap-2">
@@ -151,9 +151,9 @@
                     <template x-for="(m, k) in thread" :key="k">
                         <li class="flex" :class="m.from === 'staff' ? 'justify-end' : 'justify-start'">
                             <div class="max-w-[92%] sm:max-w-[80%] rounded-2xl px-3.5 py-2.5 border" :class="m.from === 'staff' ? 'bg-brand-50 border-brand-100' : 'bg-white border-slate-200'">
-                                <p class="text-[11px] font-semibold" :class="m.from === 'staff' ? 'text-brand-700' : 'text-slate-600'" x-text="(m.from === 'staff' ? 'Staff' : 'Resident') + (m.name ? ' · ' + m.name : '')"></p>
+                                <p class="text-[10.5px] font-semibold" :class="m.from === 'staff' ? 'text-brand-700' : 'text-slate-600'" x-text="(m.from === 'staff' ? 'Staff' : 'Resident') + (m.name ? ' · ' + m.name : '')"></p>
                                 <p class="text-sm text-slate-800 whitespace-pre-line break-words mt-0.5" x-text="m.body"></p>
-                                <p class="text-[10.5px] text-ink-muted mt-1" x-text="when(m.at)"></p>
+                                <p class="text-[10px] text-ink-muted mt-1" x-text="when(m.at)"></p>
                             </div>
                         </li>
                     </template>

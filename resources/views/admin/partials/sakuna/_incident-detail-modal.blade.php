@@ -269,7 +269,7 @@
                     <div role="radiogroup" aria-labelledby="assign-list-label" class="max-h-44 overflow-y-auto rounded-xl bg-white border border-slate-200 divide-y divide-slate-100">
                         <template x-for="g in assignGroups(personnel.filter(p => p.scope === 'Municipal' || p.scope === selectedIncident?.barangay))" :key="g.role">
                             <div x-show="/mdrrmo/i.test(g.role) || assignShowOthers || assignSearch.trim()">
-                                <p class="px-3 pt-2 pb-1 text-[12px] font-semibold text-ink-muted" x-text="g.role"></p>
+                                <p class="px-3 pt-2 pb-1 text-[11.5px] font-semibold text-ink-muted" x-text="g.role"></p>
                                 <template x-for="p in g.people" :key="p.id">
                                     <label class="flex items-center gap-2.5 px-3 py-1.5 text-sm cursor-pointer hover:bg-brand-50" :class="String(assignTo) === String(p.id) ? 'bg-brand-50' : ''">
                                         <input type="radio" name="assign-to" class="accent-brand-600" :value="p.id" x-model="assignTo"

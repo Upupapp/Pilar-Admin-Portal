@@ -34,7 +34,7 @@
                     class="flex-1 min-w-0 rounded-2xl border-0 surface-pressed py-2.5 px-4 font-mono text-sm text-ink placeholder:font-sans placeholder:text-ink-faint focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all">
                 <x-ui.button type="submit" icon="search" x-bind:disabled="!code.trim() || state === 'loading'">Check</x-ui.button>
             </div>
-            <p class="text-[11px] text-ink-muted">The verification code beside a QR code, a control number, the number on a PWD, Solo Parent or Senior Citizen ID, or the link the QR opens.</p>
+            <p class="text-[10.5px] text-ink-muted">The verification code beside a QR code, a control number, the number on a PWD, Solo Parent or Senior Citizen ID, or the link the QR opens.</p>
         </form>
 
         <div aria-live="polite">
@@ -64,14 +64,14 @@
                             <img x-show="holder?.photo_url" :src="holder?.photo_url" alt="" class="absolute inset-0 w-full h-full object-cover" x-on:error="$el.style.display = 'none'">
                         </span>
                         <div class="min-w-0 flex-1">
-                            <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted" x-text="matchLabel"></p>
+                            <p class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-text="matchLabel"></p>
                             <p class="text-lg font-bold text-ink leading-snug break-words" x-text="holder?.name || 'Name not on record'"></p>
                             <p class="text-sm text-ink-body" x-show="facts" x-text="facts"></p>
                             <div class="mt-1.5 flex flex-wrap gap-1.5">
-                                <span x-show="holder?.is_minor" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-violet-50 text-violet-800 ring-1 ring-inset ring-violet-200"><i data-lucide="baby" class="w-3 h-3"></i>Minor</span>
-                                <span x-show="pwd" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-200"><i data-lucide="accessibility" class="w-3 h-3"></i>PWD</span>
-                                <span x-show="holder?.individual_ref" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-mono text-ink-body bg-slate-100" x-text="holder?.individual_ref"></span>
-                                <span x-show="holder?.account_no" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-mono text-ink-body bg-slate-100" x-text="holder?.account_no"></span>
+                                <span x-show="holder?.is_minor" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold bg-violet-50 text-violet-800 ring-1 ring-inset ring-violet-200"><i data-lucide="baby" class="w-3 h-3"></i>Minor</span>
+                                <span x-show="pwd" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-200"><i data-lucide="accessibility" class="w-3 h-3"></i>PWD</span>
+                                <span x-show="holder?.individual_ref" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-mono text-ink-body bg-slate-100" x-text="holder?.individual_ref"></span>
+                                <span x-show="holder?.account_no" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-mono text-ink-body bg-slate-100" x-text="holder?.account_no"></span>
                             </div>
                         </div>
                     </div>
@@ -82,34 +82,34 @@
                      the record below: the same PWD ID showed twice, once by its
                      control number and once by its PWD number, and read as a
                      duplicate (frame review, 2026-10-29). --}}
-                <p x-show="doc" class="text-[11px] font-extrabold uppercase tracking-[.08em] text-ink-muted -mb-1">The document scanned</p>
+                <p x-show="doc" class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-ink-muted -mb-1">The document scanned</p>
                 <div x-show="doc" class="rounded-2xl border border-brand-600/10 bg-white px-4 py-3 flex items-start justify-between gap-3">
                     <div class="min-w-0">
                         <p class="text-sm font-semibold text-ink break-words" x-text="doc?.title || 'Document'"></p>
                         <p class="text-xs font-mono text-ink-body" x-show="doc?.control_number" x-text="'Control No. ' + doc?.control_number"></p>
-                        <p class="text-[11px] text-ink-muted" x-show="doc?.valid_until" x-text="'Valid until ' + doc?.valid_until"></p>
+                        <p class="text-[10.5px] text-ink-muted" x-show="doc?.valid_until" x-text="'Valid until ' + doc?.valid_until"></p>
                     </div>
-                    <span class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset" :class="docState.tone" x-text="docState.label"></span>
+                    <span class="shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-semibold ring-1 ring-inset" :class="docState.tone" x-text="docState.label"></span>
                 </div>
 
                 {{-- The sector IDs the LGU released to the holder --}}
-                <p x-show="sectors.length" class="text-[11px] font-extrabold uppercase tracking-[.08em] text-ink-muted -mb-1">IDs on the person's record</p>
+                <p x-show="sectors.length" class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-ink-muted -mb-1">IDs on the person's record</p>
                 <ul x-show="sectors.length" class="rounded-2xl border border-brand-600/10 bg-white divide-y divide-brand-600/[.08]" aria-label="IDs issued by the LGU">
                     <template x-for="s in sectors" :key="s.key">
                         <li class="px-4 py-2.5 flex items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <p class="text-sm font-semibold text-ink" x-text="s.name"></p>
                                 <p class="text-xs font-mono text-ink-body" x-text="s.number"></p>
-                                <p class="text-[11px] text-ink-muted" x-show="s.category" x-text="s.category"></p>
+                                <p class="text-[10.5px] text-ink-muted" x-show="s.category" x-text="s.category"></p>
                             </div>
-                            <span class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset" :class="s.tone" x-text="s.text"></span>
+                            <span class="shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-semibold ring-1 ring-inset" :class="s.tone" x-text="s.text"></span>
                         </li>
                     </template>
                 </ul>
 
                 {{-- The guardian: for a minor, a PWD, or someone the office gave one to --}}
                 <div x-show="result.guardian_applicable" class="rounded-2xl border-2 border-brand-200 bg-white p-4" data-testid="id-scan-guardian">
-                    <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-brand-700 flex items-center gap-1.5"><i data-lucide="shield-user" class="w-3.5 h-3.5"></i>Guardian</p>
+                    <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-brand-700 flex items-center gap-1.5"><i data-lucide="shield-user" class="w-3.5 h-3.5"></i>Guardian</p>
 
                     <p x-show="result.guardian_withheld" class="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-sm text-amber-900">Guardian contact withheld while the MSWDO handles a case for this person. Contact the MSWDO.</p>
 
@@ -124,7 +124,7 @@
                             </div>
                             <p x-show="!guardian.contact" class="text-sm text-ink-muted">No phone number on record.</p>
                             <p x-show="guardian.address" class="text-sm text-ink-body break-words"><span class="text-ink-muted">Address:</span> <span x-text="guardian.address"></span></p>
-                            <p class="text-[11px] text-ink-muted pt-1" x-text="'Source: ' + source(guardian.source)"></p>
+                            <p class="text-[10.5px] text-ink-muted pt-1" x-text="'Source: ' + source(guardian.source)"></p>
                             <a x-show="guardian.individual_ref" :href="recordHref(guardian.individual_ref)" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"><i data-lucide="user-round-search" class="w-3.5 h-3.5"></i>The guardian's own record</a>
                         </div>
                     </template>
@@ -148,7 +148,7 @@
                                 <x-ui.button size="sm" variant="secondary" @click="closeReveal()">Cancel</x-ui.button>
                             </div>
                         </div>
-                        <p class="text-[11px] text-ink-muted flex items-start gap-1"><i data-lucide="scroll-text" class="w-3 h-3 shrink-0 mt-px"></i>Each view of a guardian's contact is logged with your name and the reason.</p>
+                        <p class="text-[10.5px] text-ink-muted flex items-start gap-1"><i data-lucide="scroll-text" class="w-3 h-3 shrink-0 mt-px"></i>Each view of a guardian's contact is logged with your name and the reason.</p>
                     </div>
 
                     <div x-show="!result.guardian_available && !result.guardian_withheld" class="mt-2 text-sm text-ink-body">

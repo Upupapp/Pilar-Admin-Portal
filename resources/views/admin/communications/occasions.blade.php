@@ -21,7 +21,7 @@
         </div>
         <div class="flex items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit max-w-full overflow-x-auto">
             <template x-for="c in stateChips" :key="c.key">
-                <button type="button" @click="setState(c.key)" :aria-pressed="state === c.key" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="state === c.key ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
+                <button type="button" @click="setState(c.key)" :aria-pressed="state === c.key" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="state === c.key ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
                     <span x-text="c.label"></span><span x-show="chipCount(c.key)" class="ml-1 text-ink-muted tabular-nums" x-text="chipCount(c.key)"></span>
                 </button>
             </template>
@@ -44,16 +44,16 @@
                 <button type="button" @click="view(o)" class="relative block aspect-[2/1] rounded-t-[22px] overflow-hidden bg-gradient-to-br from-gold-300 to-orange-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-300" :aria-label="'View ' + o.name">
                     <img x-show="o.popup && o.popup.image && o.popup.image.url" :src="o.popup && o.popup.image ? o.popup.image.url : ''" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
                     <span x-show="!(o.popup && o.popup.image)" class="absolute inset-0 grid place-items-center text-white/90"><i :data-lucide="o.trigger === 'birthday' ? 'cake' : 'party-popper'" class="w-9 h-9"></i></span>
-                    <span class="absolute left-2.5 top-2.5 inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ring-1 ring-inset shadow-sm" :class="stateTone(o.state)" x-text="o.state_label ? o.state_label.en : o.state"></span>
+                    <span class="absolute left-2.5 top-2.5 inline-flex px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold ring-1 ring-inset shadow-sm" :class="stateTone(o.state)" x-text="o.state_label ? o.state_label.en : o.state"></span>
                     <span x-show="(o.warnings || []).length" class="absolute right-2.5 top-2.5 inline-flex items-center gap-1 text-[10px] font-semibold rounded-full px-2 py-0.5 bg-amber-50 text-amber-800 shadow-sm" :title="(o.warnings || []).map(w => w.en).join('\n')"><i data-lucide="triangle-alert" class="w-3 h-3"></i><span x-text="(o.warnings || []).length + ' to check'"></span></span>
                 </button>
                 <div class="p-3.5 flex-1 min-w-0 space-y-1.5">
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-[10px] font-semibold rounded-full px-2 py-0.5 bg-gold-100 text-gold-700" x-text="typeLabel(o.type)"></span>
-                        <span x-show="o.state === 'draft' && o.status !== 'Draft'" class="text-[10.5px] text-ink-muted" x-text="statusLabel(o.status)"></span>
+                        <span x-show="o.state === 'draft' && o.status !== 'Draft'" class="text-[10px] text-ink-muted" x-text="statusLabel(o.status)"></span>
                     </div>
                     <h3 class="text-sm font-semibold text-ink leading-snug line-clamp-2" :title="o.name" x-text="o.name"></h3>
-                    <ul class="text-[11px] text-ink-muted space-y-1">
+                    <ul class="text-[10.5px] text-ink-muted space-y-1">
                         <li class="flex items-start gap-1.5"><i data-lucide="calendar" class="w-3 h-3 mt-0.5 shrink-0"></i><span x-text="cardWhen(o)"></span></li>
                         <li class="flex items-start gap-1.5"><i data-lucide="users" class="w-3 h-3 mt-0.5 shrink-0"></i><span class="line-clamp-2" x-text="o.audience_summary ? o.audience_summary.en : ''"></span></li>
                         <li class="flex items-start gap-1.5"><i data-lucide="repeat" class="w-3 h-3 mt-0.5 shrink-0"></i><span x-text="frequencyLabel(o.popup ? o.popup.frequency : '') + (o.seen_by ? ' · ' + o.seen_by + ' saw it' : '')"></span></li>
@@ -62,17 +62,17 @@
                 </div>
                 {{-- Send back with remarks: the server takes it, the page had no way to (2026-11-13). --}}
                 <div x-show="o._back" x-cloak class="px-3 pb-2 space-y-1.5">
-                    <label class="block text-[11px] font-semibold text-ink-body" :for="'back-o-' + o.id">Remarks for the writer (required to send it back)</label>
+                    <label class="block text-[10.5px] font-semibold text-ink-body" :for="'back-o-' + o.id">Remarks for the writer (required to send it back)</label>
                     <textarea :id="'back-o-' + o.id" x-model="o._remarks" rows="2" class="w-full text-xs rounded-xl px-3 py-2 border-0 surface-pressed-sm focus:ring-4 focus:ring-brand-100 outline-none" placeholder="What to change, at least 5 characters"></textarea>
                     <div class="flex justify-end gap-2">
-                        <button type="button" @click="o._back = false" class="px-3 py-1.5 rounded-xl text-[11px] font-medium text-ink-muted hover:bg-white/70">Cancel</button>
-                        <button type="button" @click="sendBack(o)" :disabled="processing || (o._remarks || '').trim().length < 5" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-40">Send back</button>
+                        <button type="button" @click="o._back = false" class="px-3 py-1.5 rounded-xl text-[10.5px] font-medium text-ink-muted hover:bg-white/70">Cancel</button>
+                        <button type="button" @click="sendBack(o)" :disabled="processing || (o._remarks || '').trim().length < 5" class="px-3 py-1.5 rounded-xl text-[10.5px] font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-40">Send back</button>
                     </div>
                 </div>
                 <div class="flex items-center gap-1 px-2 py-1.5 border-t border-brand-600/10">
-                    <button type="button" x-show="o.editable && can('edit')" @click="openEdit(o)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-brand-700 hover:bg-brand-50 inline-flex items-center gap-1.5"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit</button>
-                    <button type="button" x-show="!(o.editable && can('edit'))" @click="view(o)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-brand-700 hover:bg-brand-50 inline-flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i>View</button>
-                    <button type="button" @click="previewRow(o)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium text-ink-body hover:bg-white/70 inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Preview</button>
+                    <button type="button" x-show="o.editable && can('edit')" @click="openEdit(o)" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-semibold text-brand-700 hover:bg-brand-50 inline-flex items-center gap-1.5"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit</button>
+                    <button type="button" x-show="!(o.editable && can('edit'))" @click="view(o)" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-semibold text-brand-700 hover:bg-brand-50 inline-flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i>View</button>
+                    <button type="button" @click="previewRow(o)" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-medium text-ink-body hover:bg-white/70 inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Preview</button>
                     {{-- The rest: one menu, so the card stays short. --}}
                     <div class="relative ml-auto" x-data="{ menu: false }" @keydown.escape.stop="menu = false" @click.outside="menu = false">
                         <button type="button" @click="menu = !menu" :aria-expanded="menu" aria-haspopup="menu" :aria-label="'More actions for ' + o.name" class="w-9 h-9 rounded-xl grid place-items-center text-ink-muted hover:text-ink hover:bg-white/70"><i data-lucide="ellipsis" class="w-4 h-4"></i></button>
@@ -106,8 +106,8 @@
         <template x-if="viewing">
             <div class="space-y-3 text-xs text-ink-body">
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ring-1 ring-inset" :class="stateTone(viewing.state)" x-text="viewing.state_label ? viewing.state_label.en : viewing.state"></span>
-                    <span class="text-[11px] text-ink-muted" x-text="'Status: ' + statusLabel(viewing.status)"></span>
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold ring-1 ring-inset" :class="stateTone(viewing.state)" x-text="viewing.state_label ? viewing.state_label.en : viewing.state"></span>
+                    <span class="text-[10.5px] text-ink-muted" x-text="'Status: ' + statusLabel(viewing.status)"></span>
                 </div>
                 <p class="text-base font-bold text-ink" x-text="viewing.name"></p>
                 <p x-show="viewing.description" class="whitespace-pre-line" x-text="viewing.description"></p>
@@ -146,7 +146,7 @@
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <h3 class="text-base font-extrabold text-ink" x-text="editing ? 'Edit occasion' : 'Create occasion'">Create occasion</h3>
-                    <p class="text-[11px] text-ink-muted truncate" x-text="form.name.trim() || 'Pop-ups and greetings residents see when they open Pilar'"></p>
+                    <p class="text-[10.5px] text-ink-muted truncate" x-text="form.name.trim() || 'Pop-ups and greetings residents see when they open Pilar'"></p>
                 </div>
                 <button type="button" @click="requestClose()" aria-label="Close" class="w-9 h-9 -mr-1.5 rounded-xl grid place-items-center text-ink-muted hover:text-ink hover:bg-brand-50 transition-all shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -163,7 +163,7 @@
                                 <svg x-show="step !== s.n && s.n < maxStep && !stepFlagged(s.n)" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                                 <span x-show="step === s.n || s.n >= maxStep || stepFlagged(s.n)" x-text="stepFlagged(s.n) && step !== s.n ? '!' : s.n"></span>
                             </span>
-                            <span class="text-[11px] leading-tight font-semibold" :class="step === s.n ? 'text-ink' : (s.n <= maxStep ? 'text-ink-body' : 'text-ink-faint')" x-text="s.label"></span>
+                            <span class="text-[10.5px] leading-tight font-semibold" :class="step === s.n ? 'text-ink' : (s.n <= maxStep ? 'text-ink-body' : 'text-ink-faint')" x-text="s.label"></span>
                         </button>
                     </li>
                 </template>
@@ -179,7 +179,7 @@
             <p x-show="editing && editing.state === 'paused'" x-cloak class="rounded-2xl bg-amber-50 border border-amber-100 px-3.5 py-2 text-xs text-amber-900">This occasion is paused. Your changes apply when it is resumed.</p>
             <div>
                 <h4 id="occ-step-title" tabindex="-1" class="text-sm font-bold text-ink outline-none" x-text="stepInfo.label">Details</h4>
-                <p class="text-[11px] text-ink-muted" x-text="['What the occasion is. The name and description are for staff; residents see the pop-up.', 'When residents see it.', 'Who sees it.', 'What residents see when they open Pilar, and the banner it may carry.', 'Check everything, then save it as a draft or activate it.'][step - 1]"></p>
+                <p class="text-[10.5px] text-ink-muted" x-text="['What the occasion is. The name and description are for staff; residents see the pop-up.', 'When residents see it.', 'Who sees it.', 'What residents see when they open Pilar, and the banner it may carry.', 'Check everything, then save it as a draft or activate it.'][step - 1]"></p>
             </div>
             <div x-show="(tried[step] && stepProblems(step).length) || serverErrorsFor(step).length" x-cloak role="alert" class="rounded-xl bg-rose-50 border border-rose-100 px-3 py-2 text-xs text-rose-800">
                 <p class="font-semibold" x-text="stepProblems(step).length ? 'Before going on, fix what is marked on this step.' : 'The server did not accept this step:'"></p>
@@ -193,12 +193,12 @@
                 <div>
                     <label for="occ-name" class="block text-xs font-medium text-slate-700 mb-1">Name <span class="text-rose-500">*</span></label>
                     <input id="occ-name" type="text" x-model="form.name" maxlength="160" placeholder="e.g. Pista ng Barangay Bantayan 2026" aria-describedby="occ-name-err" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('name', 'name') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('name', 'name')">
-                    <p id="occ-name-err" x-show="issue('name', 'name')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('name', 'name')"></span></p>
+                    <p id="occ-name-err" x-show="issue('name', 'name')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('name', 'name')"></span></p>
                 </div>
                 <div>
                     <label for="occ-description" class="block text-xs font-medium text-slate-700 mb-1">Description (for staff)</label>
                     <textarea id="occ-description" rows="3" maxlength="2000" x-model="form.description" placeholder="Notes for other staff: what it is for, who asked for it." class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none"></textarea>
-                    <p x-show="fieldError('description')" x-cloak class="text-[11px] text-rose-700 mt-1" x-text="fieldError('description')"></p>
+                    <p x-show="fieldError('description')" x-cloak class="text-[10.5px] text-rose-700 mt-1" x-text="fieldError('description')"></p>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
@@ -206,12 +206,12 @@
                         <select id="occ-type" x-model="form.type" @change="onType()" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                             <template x-for="t in contract.types" :key="t.key"><option :value="t.key" x-text="t.en" :selected="t.key === form.type"></option></template>
                         </select>
-                        <p class="text-[10.5px] text-ink-muted mt-1" x-show="form.type === 'birthday'" x-cloak>A birthday shows on each resident's own birthday.</p>
+                        <p class="text-[10px] text-ink-muted mt-1" x-show="form.type === 'birthday'" x-cloak>A birthday shows on each resident's own birthday.</p>
                     </div>
                     <div>
                         <p class="block text-xs font-medium text-slate-700 mb-1">Status</p>
                         <p class="rounded-xl bg-slate-50 border border-slate-200 py-2 px-3 text-sm text-ink-body" x-text="editing ? (editing.state_label ? editing.state_label.en : editing.state) + ' · ' + statusLabel(editing.status) : 'Draft until it is activated'"></p>
-                        <p class="text-[10.5px] text-ink-muted mt-1">Set by the workflow: activated with a later start, it shows as Scheduled.</p>
+                        <p class="text-[10px] text-ink-muted mt-1">Set by the workflow: activated with a later start, it shows as Scheduled.</p>
                     </div>
                 </div>
             </section>
@@ -226,7 +226,7 @@
                         </label>
                     </template>
                 </div>
-                <p x-show="issue('trigger', 'trigger')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('trigger', 'trigger')"></span></p>
+                <p x-show="issue('trigger', 'trigger')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('trigger', 'trigger')"></span></p>
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
                         <label for="occ-start-date" class="block text-xs font-medium text-slate-700 mb-1"><span x-text="form.trigger === 'birthday' ? 'Runs from (optional)' : (form.trigger === 'annual' ? 'Starts (first year)' : 'Starts')"></span> <span x-show="form.trigger !== 'birthday'" class="text-rose-500">*</span></label>
@@ -234,7 +234,7 @@
                             <input id="occ-start-date" type="date" x-model="form.start_date" aria-describedby="occ-start-err" class="w-full min-w-0 rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('start', 'starts_at') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('start', 'starts_at')">
                             <input type="time" x-model="form.start_time" aria-label="Start time" class="w-full min-w-0 rounded-xl border-0 surface-pressed py-2 px-2.5 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                         </div>
-                        <p id="occ-start-err" x-show="issue('start', 'starts_at')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('start', 'starts_at')"></span></p>
+                        <p id="occ-start-err" x-show="issue('start', 'starts_at')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('start', 'starts_at')"></span></p>
                     </div>
                     <div>
                         <label for="occ-end-date" class="block text-xs font-medium text-slate-700 mb-1"><span x-text="form.trigger === 'birthday' ? 'Runs until (optional)' : 'Ends'"></span> <span x-show="form.trigger !== 'birthday'" class="text-rose-500">*</span></label>
@@ -242,10 +242,10 @@
                             <input id="occ-end-date" type="date" x-model="form.end_date" aria-describedby="occ-end-err" class="w-full min-w-0 rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('end', 'ends_at') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('end', 'ends_at')">
                             <input type="time" x-model="form.end_time" aria-label="End time" class="w-full min-w-0 rounded-xl border-0 surface-pressed py-2 px-2.5 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                         </div>
-                        <p id="occ-end-err" x-show="issue('end', 'ends_at')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('end', 'ends_at')"></span></p>
+                        <p id="occ-end-err" x-show="issue('end', 'ends_at')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('end', 'ends_at')"></span></p>
                     </div>
                 </div>
-                <p class="text-[10.5px] text-ink-muted" x-text="form.trigger === 'annual' ? 'Pilar time. The same days and times come back every year; it never completes until archived.' : (form.trigger === 'birthday' ? 'Each resident sees it on their own birthday (Pilar time), from the birthdate on their account, once a year at most.' : 'Pilar time (Asia/Manila), whatever this computer is set to.')"></p>
+                <p class="text-[10px] text-ink-muted" x-text="form.trigger === 'annual' ? 'Pilar time. The same days and times come back every year; it never completes until archived.' : (form.trigger === 'birthday' ? 'Each resident sees it on their own birthday (Pilar time), from the birthdate on their account, once a year at most.' : 'Pilar time (Asia/Manila), whatever this computer is set to.')"></p>
                 <p x-show="startsLater" x-cloak class="rounded-xl bg-sky-50 border border-sky-100 px-3 py-2 text-xs text-sky-900 flex items-start gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5 shrink-0 mt-px"></i><span>It starts later: once activated it shows as <strong>Scheduled</strong> and starts by itself.</span></p>
             </section>
 
@@ -254,11 +254,11 @@
                 <div role="radiogroup" aria-label="Audience" class="grid sm:grid-cols-2 gap-2">
                     <label class="flex items-start gap-2 rounded-xl border px-3 py-2 cursor-pointer text-xs" :class="form.audience === 'all' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
                         <input type="radio" name="occ-audience" value="all" :checked="form.audience === 'all'" @change="setAudience('all')" class="mt-0.5 border-slate-300 text-brand-600 focus:ring-brand-200">
-                        <span><span class="block font-semibold text-ink">Every resident</span><span class="block text-[10.5px] text-ink-muted">The whole municipality</span></span>
+                        <span><span class="block font-semibold text-ink">Every resident</span><span class="block text-[10px] text-ink-muted">The whole municipality</span></span>
                     </label>
                     <label class="flex items-start gap-2 rounded-xl border px-3 py-2 cursor-pointer text-xs" :class="form.audience === 'some' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
                         <input id="occ-audience-some" type="radio" name="occ-audience" value="some" :checked="form.audience === 'some'" @change="setAudience('some')" aria-describedby="occ-audience-err" class="mt-0.5 border-slate-300 text-brand-600 focus:ring-brand-200">
-                        <span><span class="block font-semibold text-ink">Chosen barangays or groups</span><span class="block text-[10.5px] text-ink-muted">One or several barangays, senior citizens, other groups</span></span>
+                        <span><span class="block font-semibold text-ink">Chosen barangays or groups</span><span class="block text-[10px] text-ink-muted">One or several barangays, senior citizens, other groups</span></span>
                     </label>
                 </div>
                 <div x-show="form.audience === 'some'" x-cloak class="rounded-2xl border bg-white/70 p-3 space-y-3" :class="issue('audience') ? 'border-rose-300' : 'border-slate-200'">
@@ -266,25 +266,25 @@
                         <p class="text-xs font-semibold text-ink mb-1.5">Groups</p>
                         <div class="flex flex-wrap gap-1.5">
                             <template x-for="s in contract.audience_sectors" :key="s.key">
-                                <button type="button" @click="toggle('sectors', s.key)" :aria-pressed="form.sectors.includes(s.key)" class="rounded-full border px-2.5 py-1 text-[11px] font-medium" :class="form.sectors.includes(s.key) ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-slate-200 text-ink-muted hover:border-slate-300'" x-text="s.en"></button>
+                                <button type="button" @click="toggle('sectors', s.key)" :aria-pressed="form.sectors.includes(s.key)" class="rounded-full border px-2.5 py-1 text-[10.5px] font-medium" :class="form.sectors.includes(s.key) ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-slate-200 text-ink-muted hover:border-slate-300'" x-text="s.en"></button>
                             </template>
                         </div>
-                        <p class="text-[10.5px] text-ink-muted mt-1">Senior citizens are worked out from the birthdate (60 or older). The other groups come from barangay constituent records.</p>
+                        <p class="text-[10px] text-ink-muted mt-1">Senior citizens are worked out from the birthdate (60 or older). The other groups come from barangay constituent records.</p>
                     </div>
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <p class="text-xs font-semibold text-ink">Barangays <span class="font-normal text-ink-muted" x-text="form.barangays.length ? '(' + form.barangays.length + ')' : '(all)'"></span></p>
-                            <button type="button" x-show="form.barangays.length" @click="form.barangays = []; countReach()" class="text-[11px] text-brand-700 hover:underline">Clear</button>
+                            <button type="button" x-show="form.barangays.length" @click="form.barangays = []; countReach()" class="text-[10.5px] text-brand-700 hover:underline">Clear</button>
                         </div>
                         <input type="search" x-model="barangayQuery" aria-label="Find a barangay" placeholder="Find a barangay..." class="w-full mb-2 rounded-xl border-0 surface-pressed-sm py-1.5 px-3 text-xs focus:ring-4 focus:ring-brand-100 outline-none">
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-1 max-h-44 overflow-y-auto scrollbar-thin">
                             <template x-for="b in barangayMatches" :key="b">
-                                <label class="flex items-center gap-1.5 text-[11px] text-ink-body"><input type="checkbox" :checked="form.barangays.includes(b)" @change="toggle('barangays', b)" class="rounded border-slate-300 text-brand-600 focus:ring-brand-200"><span x-text="b"></span></label>
+                                <label class="flex items-center gap-1.5 text-[10.5px] text-ink-body"><input type="checkbox" :checked="form.barangays.includes(b)" @change="toggle('barangays', b)" class="rounded border-slate-300 text-brand-600 focus:ring-brand-200"><span x-text="b"></span></label>
                             </template>
                         </div>
                     </div>
                 </div>
-                <p id="occ-audience-err" x-show="issue('audience')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('audience')"></span></p>
+                <p id="occ-audience-err" x-show="issue('audience')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('audience')"></span></p>
                 <p class="rounded-xl bg-brand-50/60 border border-brand-100 px-3 py-2 text-xs text-ink-body flex flex-wrap items-center gap-x-2 gap-y-1">
                     <i data-lucide="users" class="w-3.5 h-3.5 text-brand-600"></i>
                     <span class="font-semibold" x-text="audienceSummary"></span>
@@ -298,13 +298,13 @@
                     <div>
                         <label for="occ-title" class="block text-xs font-medium text-slate-700 mb-1">Title <span class="text-rose-500">*</span></label>
                         <input id="occ-title" type="text" x-model="form.popup_title" maxlength="160" placeholder="e.g. Maligayang Pista, {first_name}!" aria-describedby="occ-title-err" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('popup_title', 'popup_title') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('popup_title', 'popup_title')">
-                        <p id="occ-title-err" x-show="issue('popup_title', 'popup_title')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('popup_title', 'popup_title')"></span></p>
-                        <p class="text-[10.5px] text-ink-muted mt-1">{first_name} becomes each resident's first name.</p>
+                        <p id="occ-title-err" x-show="issue('popup_title', 'popup_title')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('popup_title', 'popup_title')"></span></p>
+                        <p class="text-[10px] text-ink-muted mt-1">{first_name} becomes each resident's first name.</p>
                     </div>
                     <div>
                         <label for="occ-body" class="block text-xs font-medium text-slate-700 mb-1">Message <span class="text-rose-500">*</span></label>
                         <textarea id="occ-body" rows="4" maxlength="2000" x-model="form.popup_body" aria-describedby="occ-body-err" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('popup_body', 'popup_body') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('popup_body', 'popup_body')"></textarea>
-                        <p id="occ-body-err" x-show="issue('popup_body', 'popup_body')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('popup_body', 'popup_body')"></span></p>
+                        <p id="occ-body-err" x-show="issue('popup_body', 'popup_body')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('popup_body', 'popup_body')"></span></p>
                     </div>
                     {{-- Its own picture, or - by choice - the banner's: a link of its own
                          to the same file, so removing either later leaves the other. --}}
@@ -317,7 +317,7 @@
                             <div class="max-w-xs rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]"><img :src="bannerPicture ? bannerPicture.url : ''" alt="" class="w-full h-full object-contain"></div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" @click="useBannerPicture(false)" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-ink-body hover:bg-brand-50"><i data-lucide="image" class="w-3.5 h-3.5"></i>Use the pop-up's own picture</button>
-                                <span class="text-[11px] text-ink-muted">The banner keeps its picture; changing either later never changes the other.</span>
+                                <span class="text-[10.5px] text-ink-muted">The banner keeps its picture; changing either later never changes the other.</span>
                             </div>
                         </div>
                         <div x-show="!sharesBannerPicture" class="max-w-xs">
@@ -325,7 +325,7 @@
                                 <x-balita.image-field model="image" existing="existingImage" rules="rules" label="Picture (optional)" aspect="aspect-[4/3]" fit="contain" field-id="occ-image" />
                             </template>
                         </div>
-                        <p x-show="issue('picture', 'media_id')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('picture', 'media_id')"></span></p>
+                        <p x-show="issue('picture', 'media_id')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('picture', 'media_id')"></span></p>
                     </div>
                     <div class="grid sm:grid-cols-3 gap-2">
                         <div>
@@ -339,12 +339,12 @@
                         <div x-show="form.button !== 'none'" x-cloak>
                             <label for="occ-button-label" class="block text-xs font-medium text-slate-700 mb-1">Button label</label>
                             <input id="occ-button-label" type="text" maxlength="60" x-model="form.popup_button_label" placeholder="e.g. See the program" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('button_label', 'popup_button_label') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('button_label', 'popup_button_label')">
-                            <p x-show="issue('button_label', 'popup_button_label')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('button_label', 'popup_button_label')"></span></p>
+                            <p x-show="issue('button_label', 'popup_button_label')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('button_label', 'popup_button_label')"></span></p>
                         </div>
                         <div x-show="form.button === 'link'" x-cloak>
                             <label for="occ-button-url" class="block text-xs font-medium text-slate-700 mb-1">Link (https)</label>
                             <input id="occ-button-url" type="url" inputmode="url" x-model="form.popup_button_url" placeholder="https://" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('button_url', 'popup_button_url') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('button_url', 'popup_button_url')">
-                            <p x-show="issue('button_url', 'popup_button_url')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('button_url', 'popup_button_url')"></span></p>
+                            <p x-show="issue('button_url', 'popup_button_url')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('button_url', 'popup_button_url')"></span></p>
                         </div>
                         <div x-show="form.button === 'post'" x-cloak>
                             <label for="occ-button-post" class="block text-xs font-medium text-slate-700 mb-1">Balita post</label>
@@ -352,7 +352,7 @@
                                 <option value="">Choose a post</option>
                                 <template x-for="p in posts" :key="p.id"><option :value="p.id" x-text="p.title + (p.status === 'Approved' ? ' (scheduled)' : '')" :selected="String(p.id) === String(form.popup_post_id)"></option></template>
                             </select>
-                            <p x-show="issue('button_post', 'popup_post_id')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('button_post', 'popup_post_id')"></span></p>
+                            <p x-show="issue('button_post', 'popup_post_id')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('button_post', 'popup_post_id')"></span></p>
                         </div>
                     </div>
                     <div class="grid sm:grid-cols-2 gap-3">
@@ -361,7 +361,7 @@
                             <select id="occ-frequency" x-model="form.popup_frequency" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                                 <template x-for="f in contract.popup_frequencies" :key="f.key"><option :value="f.key" x-text="f.en" :selected="f.key === form.popup_frequency"></option></template>
                             </select>
-                            <p class="text-[10.5px] text-ink-muted mt-1">Never again on moving between screens; one missed shows on the next opening while it is on.</p>
+                            <p class="text-[10px] text-ink-muted mt-1">Never again on moving between screens; one missed shows on the next opening while it is on.</p>
                         </div>
                         <div>
                             <label for="occ-dismissal" class="block text-xs font-medium text-slate-700 mb-1">Closing it</label>
@@ -375,7 +375,7 @@
                 {{-- The banner it may carry, in the same step (2026-10-21) --}}
                 <fieldset class="rounded-2xl border border-brand-600/10 bg-white/60 p-3.5 space-y-3">
                     <legend class="px-1 text-xs font-bold uppercase tracking-wide text-ink-muted">Banner (optional)</legend>
-                    <p class="text-[11px] text-ink-muted">A banner in the Home carousel, if it has one.</p>
+                    <p class="text-[10.5px] text-ink-muted">A banner in the Home carousel, if it has one.</p>
                     <div role="radiogroup" aria-label="Banner" class="grid sm:grid-cols-3 gap-2">
                         <label class="flex items-center gap-2 rounded-xl border px-3 py-2 cursor-pointer text-xs" :class="form.banner_mode === 'none' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
                             <input type="radio" name="occ-banner" value="none" x-model="form.banner_mode" class="border-slate-300 text-brand-600 focus:ring-brand-200"><span class="font-semibold text-ink">No banner</span>
@@ -392,17 +392,17 @@
                                 <option value="">Choose a banner</option>
                                 <template x-for="b in banners" :key="b.id"><option :value="b.id" x-text="b.title + ' · ' + statusLabel(b.status) + (b.start_date || b.end_date ? ' · ' + (b.start_date || '…') + ' – ' + (b.end_date || '…') : '')" :selected="String(b.id) === String(form.banner_id)"></option></template>
                             </select>
-                            <p id="occ-banner-err" x-show="issue('banner_id', 'banner_id')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('banner_id', 'banner_id')"></span></p>
+                            <p id="occ-banner-err" x-show="issue('banner_id', 'banner_id')" x-cloak class="text-[10.5px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('banner_id', 'banner_id')"></span></p>
                         </div>
                         <div x-show="chosenBanner" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 p-2">
                             <div class="w-36 aspect-[3/1] rounded-xl overflow-hidden bg-gradient-to-br shrink-0" :class="chosenBanner ? chosenBanner.theme : ''">
                                 <img x-show="chosenBanner && chosenBanner.image" :src="chosenBanner && chosenBanner.image ? chosenBanner.image.url : ''" alt="" class="w-full h-full object-cover">
                             </div>
-                            <p class="text-[11px] text-ink-muted" x-text="chosenBanner ? chosenBanner.title + ' · ' + (chosenBanner.audience_summary ? chosenBanner.audience_summary.en : '') : ''"></p>
+                            <p class="text-[10.5px] text-ink-muted" x-text="chosenBanner ? chosenBanner.title + ' · ' + (chosenBanner.audience_summary ? chosenBanner.audience_summary.en : '') : ''"></p>
                         </div>
                         <label class="flex items-start gap-2.5 rounded-xl border border-slate-200 px-3 py-2 cursor-pointer text-xs">
                             <input type="checkbox" x-model="form.banner_sync" class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-200">
-                            <span><span class="block font-semibold text-ink">Show the banner during this occasion</span><span class="block text-[10.5px] text-ink-muted mt-0.5">To this occasion's audience, while it is on. The banner's own dates are not changed, so other occasions using it are not affected.</span></span>
+                            <span><span class="block font-semibold text-ink">Show the banner during this occasion</span><span class="block text-[10px] text-ink-muted mt-0.5">To this occasion's audience, while it is on. The banner's own dates are not changed, so other occasions using it are not affected.</span></span>
                         </label>
                         <div x-show="form.banner_sync" x-cloak>
                             <label for="occ-banner-display" class="block text-xs font-medium text-slate-700 mb-1">Where in the carousel</label>
@@ -411,7 +411,7 @@
                             </select>
                         </div>
                     </div>
-                    <p x-show="form.banner_mode === 'none'" class="text-[11px] text-ink-muted">A new banner opens in the Banners form; once saved it comes back here as this occasion's banner. It needs approving like any banner.</p>
+                    <p x-show="form.banner_mode === 'none'" class="text-[10.5px] text-ink-muted">A new banner opens in the Banners form; once saved it comes back here as this occasion's banner. It needs approving like any banner.</p>
                     <ul x-show="bannerWarnings.length" x-cloak class="space-y-1.5" aria-label="To check">
                         <template x-for="w in bannerWarnings" :key="w">
                             <li class="rounded-xl bg-amber-50 border border-amber-100 px-3 py-2 text-xs text-amber-900 flex items-start gap-1.5"><i data-lucide="triangle-alert" class="w-3.5 h-3.5 shrink-0 mt-px"></i><span x-text="w"></span></li>
@@ -436,15 +436,15 @@
                     ]" :key="card.n">
                         <div class="rounded-2xl border bg-white/70 p-3" :class="stepFlagged(card.n) || (firstBadStep === card.n) ? 'border-rose-200' : 'border-brand-600/10'">
                             <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <p class="text-[11px] font-bold uppercase tracking-wide text-ink-muted" x-text="card.n + ' · ' + steps[card.n - 1].label"></p>
-                                <button type="button" @click="goTo(card.n)" :aria-label="'Edit ' + steps[card.n - 1].label" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-brand-700 hover:bg-brand-50"><i data-lucide="pencil" class="w-3 h-3"></i>Edit</button>
+                                <p class="text-[10.5px] font-bold uppercase tracking-wide text-ink-muted" x-text="card.n + ' · ' + steps[card.n - 1].label"></p>
+                                <button type="button" @click="goTo(card.n)" :aria-label="'Edit ' + steps[card.n - 1].label" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10.5px] font-semibold text-brand-700 hover:bg-brand-50"><i data-lucide="pencil" class="w-3 h-3"></i>Edit</button>
                             </div>
                             <dl class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs">
                                 <template x-for="row in card.rows" :key="row[0]">
                                     <div class="contents"><dt class="text-ink-muted" x-text="row[0]"></dt><dd class="text-ink-body break-words line-clamp-3 whitespace-pre-line" x-text="row[1]"></dd></div>
                                 </template>
                             </dl>
-                            <button type="button" x-show="card.n === 4" @click="previewForm()" class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 hover:underline"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Preview pop-up</button>
+                            <button type="button" x-show="card.n === 4" @click="previewForm()" class="mt-2 inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-brand-700 hover:underline"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Preview pop-up</button>
                         </div>
                     </template>
                 </div>
@@ -456,15 +456,15 @@
                 {{-- What the buttons below do, before either is pressed --}}
                 <div x-show="!editing || editing.state === 'draft'" class="rounded-2xl border border-brand-100 bg-brand-50/50 px-3.5 py-2.5 text-xs text-ink-body flex flex-wrap items-center gap-2">
                     <span class="font-semibold text-ink" x-text="can('approve') ? 'When activated:' : 'When sent:'"></span>
-                    <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1 ring-inset" :class="stateTone(activateNote.state)" x-text="activateNote.label"></span>
+                    <span class="inline-flex px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1 ring-inset" :class="stateTone(activateNote.state)" x-text="activateNote.label"></span>
                     <span class="basis-full sm:basis-auto sm:flex-1 min-w-0" x-text="activateNote.text"></span>
-                    <span class="basis-full text-[11px] text-ink-muted">Save Draft keeps it as a draft: residents see nothing.</span>
+                    <span class="basis-full text-[10.5px] text-ink-muted">Save Draft keeps it as a draft: residents see nothing.</span>
                 </div>
                 <p x-show="editing && editing.state !== 'draft'" x-cloak class="rounded-2xl border border-brand-100 bg-brand-50/50 px-3.5 py-2.5 text-xs text-ink-body" x-text="'Saving applies the changes to this occasion as it is now (' + (editing && editing.state_label ? editing.state_label.en : '') + ').'"></p>
                 </div>
                 {{-- Live preview: a picture of the pop-up, nothing in it acts --}}
                 <aside class="lg:sticky lg:top-0 space-y-1.5 min-w-0" aria-label="Live preview">
-                    <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Live preview</p>
+                    <p class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Live preview</p>
                     <div class="max-w-[18rem] rounded-[22px] overflow-hidden border shadow-sm" :class="livePreview.birthday ? 'border-gold-200 bg-gradient-to-b from-gold-50 to-white' : 'border-brand-600/10 bg-white'" aria-hidden="true">
                         <img x-show="livePreview.image" :src="livePreview.image || ''" alt="" class="w-full aspect-[16/9] object-cover">
                         <div class="px-4 pt-4 pb-3 text-center">
@@ -473,13 +473,13 @@
                             <p class="mt-1.5 text-xs text-ink-body leading-relaxed whitespace-pre-line break-words line-clamp-6" x-text="livePreview.message"></p>
                         </div>
                         <div class="flex flex-wrap justify-center gap-1.5 px-4 pb-3">
-                            <span class="inline-flex items-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-ink-body">Salamat!</span>
-                            <span x-show="livePreview.button" class="inline-flex items-center rounded-xl bg-brand-600 px-3 py-1.5 text-[11px] font-semibold text-white" x-text="livePreview.button"></span>
+                            <span class="inline-flex items-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[10.5px] font-semibold text-ink-body">Salamat!</span>
+                            <span x-show="livePreview.button" class="inline-flex items-center rounded-xl bg-brand-600 px-3 py-1.5 text-[10.5px] font-semibold text-white" x-text="livePreview.button"></span>
                         </div>
-                        <p x-show="livePreview.dismissible" class="pb-3 text-center text-[10.5px] font-semibold text-ink-muted underline">Huwag nang ipakita</p>
+                        <p x-show="livePreview.dismissible" class="pb-3 text-center text-[10px] font-semibold text-ink-muted underline">Huwag nang ipakita</p>
                     </div>
-                    <p class="text-[10.5px] text-ink-muted" x-text="livePreview.frequency + '. A preview only: nothing is sent.'"></p>
-                    <button type="button" @click="previewForm()" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 hover:underline"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>Open the full preview</button>
+                    <p class="text-[10px] text-ink-muted" x-text="livePreview.frequency + '. A preview only: nothing is sent.'"></p>
+                    <button type="button" @click="previewForm()" class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-brand-700 hover:underline"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>Open the full preview</button>
                 </aside>
             </section>
         </div>
@@ -510,7 +510,7 @@
                     <img x-show="previewOf.image" :src="previewOf.image || ''" alt="" class="w-full aspect-[16/9] object-cover">
                     <div x-show="previewOf.birthday && !previewOf.image" class="pt-6 grid place-items-center text-gold-500"><i data-lucide="cake" class="w-10 h-10"></i></div>
                     <div class="px-5 pt-5 pb-4 text-center">
-                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold rounded-full px-2.5 py-0.5" :class="previewOf.birthday ? 'bg-gold-200 text-gold-800' : 'bg-gold-100 text-gold-700'"><i data-lucide="party-popper" class="w-3 h-3"></i><span x-text="previewOf.birthday ? 'MALIGAYANG KAARAWAN' : previewOf.type"></span></span>
+                        <span class="inline-flex items-center gap-1 text-[10.5px] font-semibold rounded-full px-2.5 py-0.5" :class="previewOf.birthday ? 'bg-gold-200 text-gold-800' : 'bg-gold-100 text-gold-700'"><i data-lucide="party-popper" class="w-3 h-3"></i><span x-text="previewOf.birthday ? 'MALIGAYANG KAARAWAN' : previewOf.type"></span></span>
                         <h4 class="mt-2.5 text-lg font-extrabold text-ink leading-snug" x-text="previewOf.title"></h4>
                         <p class="mt-2 text-sm text-ink-body leading-relaxed whitespace-pre-line" x-text="previewOf.message"></p>
                     </div>
@@ -519,7 +519,7 @@
                         <span class="inline-flex items-center rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-ink-body">Salamat!</span>
                         <span x-show="previewOf.button" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white"><span x-text="previewOf.button"></span><i x-show="previewOf.external" data-lucide="external-link" class="w-3.5 h-3.5"></i></span>
                     </div>
-                    <p x-show="previewOf.dismissible" class="pb-4 text-center text-[11px] font-semibold text-ink-muted underline" aria-hidden="true">Huwag nang ipakita</p>
+                    <p x-show="previewOf.dismissible" class="pb-4 text-center text-[10.5px] font-semibold text-ink-muted underline" aria-hidden="true">Huwag nang ipakita</p>
                 </div>
             </div>
         </template>

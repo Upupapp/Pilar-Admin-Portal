@@ -26,11 +26,11 @@
                     <video x-show="!tile.media.poster_url" :src="tile.media.url + '#t=0.1'" muted playsinline preload="metadata" class="w-full h-full object-cover" aria-hidden="true" tabindex="-1"></video>
                 </span>
             </template>
-            <span x-show="!tile.media.url" class="absolute inset-0 grid place-items-center text-[11px] text-ink-muted px-2 text-center" x-text="({{ $en }} || $store.lang.current === 'en') ? 'Being checked' : 'Sinusuri pa'"></span>
+            <span x-show="!tile.media.url" class="absolute inset-0 grid place-items-center text-[10.5px] text-ink-muted px-2 text-center" x-text="({{ $en }} || $store.lang.current === 'en') ? 'Being checked' : 'Sinusuri pa'"></span>
             <span x-show="tile.media.kind === 'video' && tile.media.url" class="absolute inset-0 grid place-items-center pointer-events-none">
                 <span class="w-12 h-12 rounded-full bg-navy-950/60 text-white grid place-items-center shadow-float"><i data-lucide="play" class="w-5 h-5 translate-x-px"></i></span>
             </span>
-            <span x-show="tile.media.kind === 'video' && tile.media.duration_ms" class="absolute right-2 bottom-2 rounded-full bg-navy-950/75 text-white text-[10.5px] font-semibold px-2 py-0.5 tabular-nums pointer-events-none" x-text="fmtBalitaDuration(tile.media.duration_ms)"></span>
+            <span x-show="tile.media.kind === 'video' && tile.media.duration_ms" class="absolute right-2 bottom-2 rounded-full bg-navy-950/75 text-white text-[10px] font-semibold px-2 py-0.5 tabular-nums pointer-events-none" x-text="fmtBalitaDuration(tile.media.duration_ms)"></span>
             <span x-show="tile.more" class="absolute inset-0 bg-navy-950/55 grid place-items-center text-white text-xl font-extrabold pointer-events-none" x-text="'+' + tile.more"></span>
         </button>
     </template>

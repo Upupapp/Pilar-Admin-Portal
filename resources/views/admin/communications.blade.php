@@ -149,10 +149,10 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit overflow-x-auto">
                         <template x-for="s in ['All', ...statuses]" :key="s">
-                            <button type="button" @click="status = s" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="status === s ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" x-text="({ 'Released': 'Published', 'Rejected': 'Sent back', 'Pending Review': 'Waiting for review' })[s] || s"></button>
+                            <button type="button" @click="status = s" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="status === s ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" x-text="({ 'Released': 'Published', 'Rejected': 'Sent back', 'Pending Review': 'Waiting for review' })[s] || s"></button>
                         </template>
                     </div>
-                    <p class="text-[11px] text-ink-muted shrink-0" x-text="filtered.length + ' of ' + events.length + ' events'"></p>
+                    <p class="text-[10.5px] text-ink-muted shrink-0" x-text="filtered.length + ' of ' + events.length + ' events'"></p>
                 </div>
             </div>
 
@@ -189,7 +189,7 @@
                                 <span x-show="e.registration?.open || e.registration?.count || e.attended_count" class="inline-flex items-center gap-1 text-[10px] font-medium rounded-full px-2 py-0.5" :class="regTone(e)"><i data-lucide="ticket" class="w-2.5 h-2.5"></i><span x-text="regChip(e)"></span></span>
                                 <span x-show="e.certificate?.enabled" class="inline-flex items-center gap-1 text-[10px] font-medium rounded-full px-2 py-0.5" :class="e.certificates_issued_at ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'"><i data-lucide="award" class="w-2.5 h-2.5"></i><span x-text="e.certificates_issued_at ? 'Certificates issued' : 'Certificates for attendees'"></span></span>
                             </div>
-                            <p x-show="e.status === 'Rejected' && e.review_remarks" class="text-[11px] text-red-700 bg-red-50 rounded-xl px-2.5 py-1.5"><span class="font-semibold">Sent back:</span> <span x-text="e.review_remarks"></span></p>
+                            <p x-show="e.status === 'Rejected' && e.review_remarks" class="text-[10.5px] text-red-700 bg-red-50 rounded-xl px-2.5 py-1.5"><span class="font-semibold">Sent back:</span> <span x-text="e.review_remarks"></span></p>
                         </div>
                         <div class="flex border-t border-brand-600/10 mt-auto">
                             <button x-show="e.status === 'Pending Review' && canMove(e, 'Approved')" @click="openReview(e)" class="flex-1 flex items-center justify-center gap-1.5 text-xs font-medium py-2.5 text-orange-600 hover:bg-orange-50/60 transition-colors"><i data-lucide="history" class="w-3.5 h-3.5"></i>Review</button>
@@ -241,7 +241,7 @@
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" for="event-description">What it is about <span class="text-ink-muted font-normal">(optional)</span></label>
                         <textarea id="event-description" x-model="form.description" rows="4" maxlength="2000" placeholder="Who it is for, what to bring, who to ask" class="w-full rounded-2xl border-0 surface-pressed py-2.5 px-4 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard"></textarea>
-                        <p class="text-[11px] text-ink-muted text-right tabular-nums" x-text="form.description.length + ' / 2000'"></p>
+                        <p class="text-[10.5px] text-ink-muted text-right tabular-nums" x-text="form.description.length + ' / 2000'"></p>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" for="category-2">Category</label>
@@ -258,12 +258,12 @@
                             <button type="button" @click="form.audience = 'Municipal'" :aria-pressed="form.audience === 'Municipal'" class="text-left rounded-2xl border p-3 transition-all duration-[160ms] ease-standard" :class="form.audience === 'Municipal' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
                                 <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-1.5"><i data-lucide="landmark" class="w-4 h-4"></i></span>
                                 <p class="text-xs font-semibold text-ink">Municipal-wide</p>
-                                <p class="text-[10.5px] text-ink-muted mt-0.5">Every resident sees it and is told</p>
+                                <p class="text-[10px] text-ink-muted mt-0.5">Every resident sees it and is told</p>
                             </button>
                             <button type="button" @click="form.audience = 'Barangay'" :aria-pressed="form.audience === 'Barangay'" class="text-left rounded-2xl border p-3 transition-all duration-[160ms] ease-standard" :class="form.audience === 'Barangay' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
                                 <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center mb-1.5"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
                                 <p class="text-xs font-semibold text-ink">Specific barangay</p>
-                                <p class="text-[10.5px] text-ink-muted mt-0.5">Only that barangay sees it and is told</p>
+                                <p class="text-[10px] text-ink-muted mt-0.5">Only that barangay sees it and is told</p>
                             </button>
                         </div>
                         <div x-show="form.audience === 'Barangay'" x-cloak x-transition:enter="transition ease-out duration-[160ms]" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="mt-2.5">
@@ -283,7 +283,7 @@
                         <input type="checkbox" x-model="form.post_to_balita" :disabled="!!(editing && editing.balita_post)" class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-200">
                         <span class="min-w-0">
                             <span class="block text-xs font-semibold text-ink">Post in Balita too</span>
-                            <span class="block text-[11px] text-ink-muted" x-text="editing && editing.balita_post ? 'It is already in Balita. Its post follows the changes you make here.' : 'When it is published, it also goes into the Balita feed with its photos, where residents can like, comment and share it. Residents are told once, about the event.'"></span>
+                            <span class="block text-[10.5px] text-ink-muted" x-text="editing && editing.balita_post ? 'It is already in Balita. Its post follows the changes you make here.' : 'When it is published, it also goes into the Balita feed with its photos, where residents can like, comment and share it. Residents are told once, about the event.'"></span>
                         </span>
                     </label>
 
@@ -325,7 +325,7 @@
                             <p x-text="selected.post_to_balita ? 'It also goes into Balita with its photos.' : 'It does not go into Balita.'"></p>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-ink-muted uppercase tracking-wide mb-1">Remarks (required to send back)</label>
+                            <label class="block text-[10.5px] font-semibold text-ink-muted uppercase tracking-wide mb-1">Remarks (required to send back)</label>
                             <textarea aria-label="Remarks" x-model="rejectReason" rows="2" placeholder="What needs to change?" class="w-full text-xs rounded-xl border border-slate-200 px-2.5 py-2 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard"></textarea>
                         </div>
                     </div>
@@ -345,7 +345,7 @@
                         <p class="text-sm text-ink"><span class="font-semibold" x-text="selected.title || selected.name"></span> <span class="text-ink-muted" x-text="'on ' + dayLabel(selected.date)"></span></p>
                         <p class="text-xs text-ink-muted" x-text="'It comes off the Events calendar' + (selected.balita_post_id ? ' and out of Balita' : '') + ', and ' + (selected.barangay ? 'the residents of Brgy. ' + selected.barangay : 'every resident') + ' who can see it, and anyone who asked for a reminder, are told it is cancelled.'"></p>
                         <div>
-                            <label class="block text-[11px] font-semibold text-ink-muted uppercase tracking-wide mb-1" for="event-cancel-reason">Reason residents will read (optional)</label>
+                            <label class="block text-[10.5px] font-semibold text-ink-muted uppercase tracking-wide mb-1" for="event-cancel-reason">Reason residents will read (optional)</label>
                             <textarea id="event-cancel-reason" x-model="cancelReason" rows="2" maxlength="500" placeholder="e.g. Postponed because of the typhoon. A new date will be announced." class="w-full text-xs rounded-xl border border-slate-200 px-2.5 py-2 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard"></textarea>
                         </div>
                     </div>
@@ -404,20 +404,20 @@
                                         <div class="min-w-0">
                                             <p class="text-xs font-semibold text-ink"><span x-text="c.author"></span> <span class="font-normal text-ink-muted" x-text="'· ' + when(c.created_at)"></span></p>
                                             <p class="text-sm mt-0.5 whitespace-pre-line break-words" :class="c.hidden ? 'text-ink-muted line-through' : 'text-slate-700'" x-text="c.body"></p>
-                                            <p x-show="c.hidden" class="text-[11px] text-ink-muted mt-1" x-text="'Hidden' + (c.hidden_by ? ' by ' + c.hidden_by : '') + (c.hidden_reason ? ': ' + c.hidden_reason : '')"></p>
+                                            <p x-show="c.hidden" class="text-[10.5px] text-ink-muted mt-1" x-text="'Hidden' + (c.hidden_by ? ' by ' + c.hidden_by : '') + (c.hidden_reason ? ': ' + c.hidden_reason : '')"></p>
                                         </div>
                                         <div x-show="bcModerate" class="shrink-0">
-                                            <button type="button" x-show="!c.hidden && bcHiding !== c.id" @click="bcHiding = c.id; bcReason = ''" class="text-[11px] font-semibold text-rose-700 hover:underline">Hide</button>
+                                            <button type="button" x-show="!c.hidden && bcHiding !== c.id" @click="bcHiding = c.id; bcReason = ''" class="text-[10.5px] font-semibold text-rose-700 hover:underline">Hide</button>
                                             {{-- Only a comment staff hid can be shown again: one its author removed
                                                  has no hidden_by, and the API refuses it (REMOVED_BY_AUTHOR,
                                                  QA 2026-11-18 #55). --}}
-                                            <button type="button" x-show="c.hidden && c.hidden_by" :disabled="bcBusy" @click="bcRestore(c)" class="text-[11px] font-semibold text-brand-700 hover:underline">Show again</button>
+                                            <button type="button" x-show="c.hidden && c.hidden_by" :disabled="bcBusy" @click="bcRestore(c)" class="text-[10.5px] font-semibold text-brand-700 hover:underline">Show again</button>
                                         </div>
                                     </div>
                                     <form x-show="bcHiding === c.id" x-cloak @submit.prevent="bcHide(c)" class="mt-2 flex flex-wrap items-center gap-2">
                                         <input type="text" x-model="bcReason" maxlength="255" placeholder="Why hide it? (e.g. Abusive language)" aria-label="Reason for hiding the comment" class="flex-1 min-w-[180px] text-xs rounded-xl border border-slate-200 px-2.5 py-1.5 focus:ring-4 focus:ring-brand-100 outline-none">
-                                        <button type="button" @click="bcHiding = null" class="text-[11px] text-ink-muted hover:underline">Cancel</button>
-                                        <button type="submit" :disabled="bcBusy || bcReason.trim().length < 3" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-50">Hide comment</button>
+                                        <button type="button" @click="bcHiding = null" class="text-[10.5px] text-ink-muted hover:underline">Cancel</button>
+                                        <button type="submit" :disabled="bcBusy || bcReason.trim().length < 3" class="px-3 py-1.5 rounded-xl text-[10.5px] font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-50">Hide comment</button>
                                     </form>
                                 </li>
                             </template>

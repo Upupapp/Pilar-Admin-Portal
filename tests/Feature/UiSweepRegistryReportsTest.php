@@ -54,7 +54,7 @@ class UiSweepRegistryReportsTest extends TestCase
 
         // The office: 240 px from a tablet up, the row on a phone; its words are
         // the full name (cut with "…"), and so is every option in its list.
-        $eyebrow = 'label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted"';
+        $eyebrow = 'label-class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted"';
         $this->assertStringContainsString('<x-ui.compact-select id="pr-office" label="Office" '.$eyebrow.' x-show="catalog.offices.length > 1" class="w-full sm:w-60" model="office" change="service = \'\'" shown="officeEntry ? (officeEntry.short ? officeEntry.short + \' · \' : \'\') + officeEntry.name : \'\'">', $reports);
         $this->assertStringContainsString('<option :value="o.name" x-text="(o.short ? o.short + \' · \' : \'\') + o.name" :selected="o.name === office"></option>', $reports);
         $this->assertStringContainsString('<x-ui.compact-select id="pr-barangay" label="Barangay" '.$eyebrow.' x-show="catalog.barangays.length > 1" class="w-full sm:w-60" model="barangay"', $reports);

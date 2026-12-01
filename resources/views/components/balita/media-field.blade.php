@@ -13,7 +13,7 @@
 @if($look === 'composer')
 <div x-data="balitaMediaField('{{ $base }}', {{ $existing }}, {{ $english ? 'true' : 'false' }})" x-modelable="value" x-model="{{ $model }}" @balita-add-media.window="if (room > 0) $refs.picker.click()" {{ $attributes }}>
     <input x-ref="picker" type="file" multiple class="sr-only" tabindex="-1" aria-hidden="true" :accept="accept" @change="pick($event.target.files); $event.target.value = ''">
-    <p x-show="notice" x-cloak role="alert" class="text-[11px] text-rose-700 mb-2" x-text="notice"></p>
+    <p x-show="notice" x-cloak role="alert" class="text-[10.5px] text-rose-700 mb-2" x-text="notice"></p>
     <div x-show="items.length" x-cloak
         @dragover.prevent="dragging = true" @dragleave.prevent="dragging = false" @drop.prevent="drop($event)"
         class="rounded-[10px] border p-2 space-y-2 transition-colors" :class="dragging ? 'border-brand-400 bg-brand-50' : 'border-slate-200'">
@@ -29,9 +29,9 @@
                     <div x-show="item.status !== 'done' || (item.media && item.media.ready === false)" class="absolute inset-0 bg-white/80 flex flex-col items-center justify-center gap-1.5 p-2 text-center" role="status">
                         <span x-show="item.status === 'preparing' || item.status === 'uploading'"><i data-lucide="loader-circle" class="w-4 h-4 animate-spin text-brand-600"></i></span>
                         <span x-show="item.status === 'error'" class="text-rose-600"><i data-lucide="circle-alert" class="w-4 h-4"></i></span>
-                        <span class="text-[11px] leading-tight font-medium" :class="item.status === 'error' ? 'text-rose-700 line-clamp-4' : 'text-ink-body'" x-text="statusText(item)"></span>
+                        <span class="text-[10.5px] leading-tight font-medium" :class="item.status === 'error' ? 'text-rose-700 line-clamp-4' : 'text-ink-body'" x-text="statusText(item)"></span>
                         <span x-show="item.status === 'uploading'" class="block w-4/5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true"><span class="block h-full bg-brand-500 transition-all" :style="'width:' + item.progress + '%'"></span></span>
-                        <button x-show="item.status === 'error'" type="button" @click="retry(item)" class="text-[11px] font-semibold text-brand-700 hover:underline" x-text="t('Try again', 'Subukang muli')"></button>
+                        <button x-show="item.status === 'error'" type="button" @click="retry(item)" class="text-[10.5px] font-semibold text-brand-700 hover:underline" x-text="t('Try again', 'Subukang muli')"></button>
                     </div>
 
                     <button type="button" @click="remove(item)" :aria-label="t('Remove ', 'Alisin ang ') + label(item, index)" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white text-ink shadow grid place-items-center hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -52,7 +52,7 @@
 <div x-data="balitaMediaField('{{ $base }}', {{ $existing }}, {{ $english ? 'true' : 'false' }})" x-modelable="value" x-model="{{ $model }}" {{ $attributes->merge(['class' => 'space-y-2']) }}>
     <div class="flex items-center justify-between gap-2">
         <p class="text-xs font-semibold text-ink" x-text="t('Photos and videos (optional)', 'Mga larawan at video (opsyonal)')"></p>
-        <span class="text-[11px] text-ink-muted tabular-nums" x-text="items.length + ' / ' + limits.maxItems"></span>
+        <span class="text-[10.5px] text-ink-muted tabular-nums" x-text="items.length + ' / ' + limits.maxItems"></span>
     </div>
 
     <label x-show="room > 0"
@@ -60,10 +60,10 @@
         class="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed px-4 py-4 text-center cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-brand-100"
         :class="dragging ? 'border-brand-400 bg-brand-50' : 'border-brand-600/20 hover:bg-white/70'">
         <span class="flex items-center gap-2 text-sm font-semibold text-brand-700"><i data-lucide="image-plus" class="w-4 h-4"></i><span x-text="t('Add photos or videos', 'Magdagdag ng larawan o video')"></span></span>
-        <span class="text-[11px] text-ink-muted" x-text="hint()"></span>
+        <span class="text-[10.5px] text-ink-muted" x-text="hint()"></span>
         <input type="file" multiple class="sr-only" :accept="accept" :aria-label="t('Add photos or videos', 'Magdagdag ng larawan o video')" @change="pick($event.target.files); $event.target.value = ''">
     </label>
-    <p x-show="notice" x-cloak role="alert" class="text-[11px] text-rose-700" x-text="notice"></p>
+    <p x-show="notice" x-cloak role="alert" class="text-[10.5px] text-rose-700" x-text="notice"></p>
 
     <ul x-show="items.length" x-cloak class="grid grid-cols-3 sm:grid-cols-4 gap-2" :aria-label="t('Attached photos and videos', 'Mga nakalakip na larawan at video')">
         <template x-for="(item, index) in items" :key="item.key">

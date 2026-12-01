@@ -150,7 +150,7 @@
                     ]" :key="tab.id">
                         <button
                             @click="householdTab = tab.id"
-                            class="shrink-0 sm:w-full flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl text-[13px] font-medium transition-colors whitespace-nowrap sm:whitespace-normal text-left"
+                            class="shrink-0 sm:w-full flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl text-[12.5px] font-medium transition-colors whitespace-nowrap sm:whitespace-normal text-left"
                             :class="householdTab === tab.id ? 'bg-white text-brand-700 shadow-sm ring-1 ring-slate-200' : 'text-ink-muted hover:bg-white/70 hover:text-slate-700'"
                         >
                             <i :data-lucide="tab.icon" class="w-4 h-4 shrink-0" :class="householdTab === tab.id ? 'text-brand-600' : 'text-ink-muted'"></i>
@@ -174,7 +174,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {{-- Left column --}}
                         <x-ui.card class="p-4">
-                            <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Location & Identification</h4>
+                            <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Location & Identification</h4>
                             <dl class="space-y-2.5">
                                 <div class="flex justify-between items-start gap-2">
                                     <dt class="text-xs text-ink-muted">Address</dt>
@@ -206,7 +206,7 @@
                         {{-- Right column --}}
                         <div class="space-y-3">
                             <x-ui.card class="p-4">
-                                <h4 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Dwelling & Tenure</h4>
+                                <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Dwelling & Tenure</h4>
                                 <dl class="space-y-2.5">
                                     <div class="flex justify-between items-start gap-2">
                                         <dt class="text-xs text-ink-muted">Dwelling Type</dt>
@@ -262,15 +262,15 @@
                                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="hh-edit-head">Head of Household <span class="text-ink-muted font-normal">(leave blank to keep current)</span></label>
                                 <input id="hh-edit-head" type="text" x-model="edit.head_name" @input.debounce.300ms="lookHead()" autocomplete="off" placeholder="Full name" class="w-full rounded-2xl py-2.5 px-4 text-sm text-ink-body placeholder-slate-400 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all border-0 surface-pressed-sm">
                                 <div x-show="heads.length && !headPicked" x-cloak class="mt-1.5 rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-48 overflow-y-auto">
-                                    <p class="px-3 pt-2 pb-1 text-[10.5px] font-semibold text-ink-muted">Already on file — pick to link them</p>
+                                    <p class="px-3 pt-2 pb-1 text-[10px] font-semibold text-ink-muted">Already on file — pick to link them</p>
                                     <template x-for="r in heads" :key="r.ref">
                                         <button type="button" @click="pickHead(r)" class="w-full text-left px-3 py-2 hover:bg-indigo-50 transition-colors">
                                             <span class="block text-xs font-semibold text-ink truncate" x-text="r.name"></span>
-                                            <span class="block text-[10.5px] text-ink-muted font-mono truncate" x-text="r.ref + (r.age != null ? ' · ' + r.age + ' yrs' : '')"></span>
+                                            <span class="block text-[10px] text-ink-muted font-mono truncate" x-text="r.ref + (r.age != null ? ' · ' + r.age + ' yrs' : '')"></span>
                                         </button>
                                     </template>
                                 </div>
-                                <p x-show="headPicked" x-cloak class="text-[10.5px] text-emerald-700 mt-1" x-text="headPicked ? ('Linked to ' + head.ref + ', already a resident on file.') : ''"></p>
+                                <p x-show="headPicked" x-cloak class="text-[10px] text-emerald-700 mt-1" x-text="headPicked ? ('Linked to ' + head.ref + ', already a resident on file.') : ''"></p>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
@@ -469,7 +469,7 @@
                             ></i>
                         </div>
                         <div>
-                            <p class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em]">Flood Risk Level</p>
+                            <p class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em]">Flood Risk Level</p>
                             <p class="text-sm font-bold mt-0.5"
                                 :class="{
                                     'text-emerald-700': selectedHousehold.flood_risk === 'Low',

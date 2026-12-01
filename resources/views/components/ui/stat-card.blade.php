@@ -74,14 +74,14 @@
     style="animation-delay: {{ $delay }}ms"
 >
     <div class="flex items-start justify-between gap-2">
-        <p class="text-[13px] font-bold leading-snug text-[var(--k-ink)]" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
+        <p class="text-[12.5px] font-bold leading-snug text-[var(--k-ink)]" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
         <span aria-hidden="true" class="w-[34px] h-[34px] rounded-full grid place-items-center shrink-0 bg-[var(--k-main)] text-white">
             <i data-lucide="{{ $glyph }}" class="w-[17px] h-[17px]"></i>
         </span>
     </div>
     <div class="flex items-baseline gap-2 flex-wrap">
         {{-- Long values step down so a peso total like ₱1,284,500 stays on one line. --}}
-        <p class="font-extrabold tracking-[-.02em] leading-[1.1] tabular-nums whitespace-nowrap text-ink text-[32px]"
+        <p class="font-extrabold tracking-[-.02em] leading-[1.1] tabular-nums whitespace-nowrap text-ink text-[29.5px]"
             @if($valueBind)
                 x-text="{{ $valueBind }}"
                 :style="String({{ $valueBind }} ?? '').length > 9 ? 'font-size: 23px' : (String({{ $valueBind }} ?? '').length > 7 ? 'font-size: 27px' : '')"
@@ -97,7 +97,7 @@
     </div>
     {{-- The note: always one line; a long one ends in an ellipsis instead of wrapping. --}}
     @if($sublabelBind || $sublabel)
-        <p class="mt-auto pt-1 flex items-center gap-1.5 min-w-0 text-[12px] font-medium leading-snug text-ink-body">
+        <p class="mt-auto pt-1 flex items-center gap-1.5 min-w-0 text-[11.5px] font-medium leading-snug text-ink-body">
             <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full shrink-0 bg-[var(--k-main)]"></span>
             @if($sublabelBind && $sublabelShortBind)
                 <span class="@container flex-1 min-w-0 flex">

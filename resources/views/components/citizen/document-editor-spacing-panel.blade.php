@@ -58,12 +58,12 @@
 
     <div x-show="!floatingPanels.spacing.collapsed">
         <div class="doc-floating-panel-body">
-            <p class="text-[11px] text-slate-500 leading-relaxed" x-show="!selectedSectionEl"><x-ui.t fil="I-click ang alinmang bahagi ng dokumento para piliin ito." en="Click any part of the document to select it." /></p>
+            <p class="text-[10.5px] text-slate-500 leading-relaxed" x-show="!selectedSectionEl"><x-ui.t fil="I-click ang alinmang bahagi ng dokumento para piliin ito." en="Click any part of the document to select it." /></p>
 
             <template x-if="selectedSectionEl">
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <p class="text-[11px] text-slate-500 truncate"><x-ui.t fil="Napili" en="Selected" />: <span class="font-medium text-navy-900" x-text="selectedSectionLabel"></span></p>
+                        <p class="text-[10.5px] text-slate-500 truncate"><x-ui.t fil="Napili" en="Selected" />: <span class="font-medium text-navy-900" x-text="selectedSectionLabel"></span></p>
                         <button type="button" class="doc-spacing-mini-btn shrink-0" x-show="!isMajorSection" @click="selectParentSection()"><x-ui.t fil="Buong seksyon" en="Whole section" /></button>
                     </div>
 
@@ -141,7 +141,7 @@
 
             <div class="doc-spacing-warning" x-show="documentOverflow" x-cloak>
                 <i data-lucide="triangle-alert" class="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"></i>
-                <p class="text-[11px] text-amber-700"><x-ui.t fil="Ang nilalaman ng dokumento ay lumampas sa isang pahinang A4." en="Document content exceeds one A4 page." /></p>
+                <p class="text-[10.5px] text-amber-700"><x-ui.t fil="Ang nilalaman ng dokumento ay lumampas sa isang pahinang A4." en="Document content exceeds one A4 page." /></p>
             </div>
         </div>
     </div>

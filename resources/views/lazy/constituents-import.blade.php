@@ -16,7 +16,7 @@
         <ol x-show="panel==='import'" class="flex items-center gap-2 text-xs" aria-label="Import steps">
             <template x-for="(label, i) in ['Choose a file','Match columns','Review','Import']" :key="i">
                 <li class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full grid place-items-center text-[11px] font-bold border" :class="step > i+1 ? 'bg-brand-600 border-brand-600 text-white' : step === i+1 ? 'border-brand-600 text-brand-600 bg-white' : 'border-slate-200 text-ink-muted bg-white'" x-text="step > i+1 ? '✓' : i+1"></span>
+                    <span class="w-6 h-6 rounded-full grid place-items-center text-[10.5px] font-bold border" :class="step > i+1 ? 'bg-brand-600 border-brand-600 text-white' : step === i+1 ? 'border-brand-600 text-brand-600 bg-white' : 'border-slate-200 text-ink-muted bg-white'" x-text="step > i+1 ? '✓' : i+1"></span>
                     <span class="hidden sm:inline font-medium" :class="step === i+1 ? 'text-ink' : 'text-ink-muted'" x-text="label"></span>
                     <span x-show="i < 3" class="w-6 h-px bg-slate-200 hidden sm:block"></span>
                 </li>
@@ -97,12 +97,12 @@
 
         <div class="grid xl:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
             <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
-                <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-3 px-4 py-2.5 bg-slate-50 text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+                <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-3 px-4 py-2.5 bg-slate-50 text-[10.5px] font-bold uppercase tracking-wide text-ink-muted">
                     <span>Column in your file</span><span>Examples</span><span>Import as</span>
                 </div>
                 <template x-for="(h, i) in headers" :key="i">
                     <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-3 items-center px-4 py-2.5 border-t border-slate-100" :class="mapping[i] ? '' : 'opacity-70'">
-                        <p class="text-sm font-semibold text-ink truncate" :title="h"><span class="text-[11px] font-bold text-ink-muted mr-1.5" x-text="letter(i)"></span><span x-text="h"></span></p>
+                        <p class="text-sm font-semibold text-ink truncate" :title="h"><span class="text-[10.5px] font-bold text-ink-muted mr-1.5" x-text="letter(i)"></span><span x-text="h"></span></p>
                         <p class="text-xs text-ink-muted truncate" :title="samples(i).join(' · ')" x-text="samples(i).join(' · ') || '(empty)'"></p>
                         <select class="text-xs rounded-lg py-1.5" :class="mapping[i] ? 'border-brand-300 bg-brand-50/50 text-brand-800 font-semibold' : 'border-slate-200'" @change="setField(i, $event.target.value)" :aria-label="'Import column ' + h + ' as'">
                             <option value="" :selected="!mapping[i]">Don’t import</option>
@@ -214,7 +214,7 @@
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs">
-                    <thead class="text-[11px] uppercase tracking-wide text-ink-muted">
+                    <thead class="text-[10.5px] uppercase tracking-wide text-ink-muted">
                         <tr class="border-b border-slate-100"><th class="text-left font-bold px-4 py-2">Row</th><th class="text-left font-bold px-2 py-2">Name</th><th class="text-left font-bold px-2 py-2">Sex</th><th class="text-left font-bold px-2 py-2">Birth date</th><th class="text-left font-bold px-2 py-2">Barangay</th><th class="text-left font-bold px-2 py-2">Household</th><th class="text-left font-bold px-2 py-2 min-w-[16rem]">What happens</th></tr>
                     </thead>
                     <template x-for="r in pageRows" :key="r.row">
@@ -254,7 +254,7 @@
                                             <button type="button" x-show="editing!==r.row" @click="startEdit(r)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700"><i data-lucide="pencil" class="w-3 h-3"></i>Fix</button>
                                         </div>
                                     </template>
-                                    <button type="button" x-show="r.status!=='error' && editing!==r.row" @click="startEdit(r)" class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700 hover:underline"><i data-lucide="pencil" class="w-3 h-3"></i>Edit</button>
+                                    <button type="button" x-show="r.status!=='error' && editing!==r.row" @click="startEdit(r)" class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-semibold text-brand-700 hover:underline"><i data-lucide="pencil" class="w-3 h-3"></i>Edit</button>
                                 </td>
                             </tr>
                             {{-- Correct the row here; it is checked again on save. --}}
@@ -262,34 +262,34 @@
                                 <tr class="border-b border-slate-200 bg-brand-50/50">
                                     <td colspan="7" class="px-4 pb-4 pt-1">
                                         <div class="rounded-xl bg-white border border-brand-200 p-4 space-y-3">
-                                            <p class="text-[11px] text-ink-muted"><span class="font-semibold text-ink" x-text="'Row ' + r.row + ' in the file:'"></span> <span x-text="r.cells.filter(Boolean).join(' · ')"></span></p>
+                                            <p class="text-[10.5px] text-ink-muted"><span class="font-semibold text-ink" x-text="'Row ' + r.row + ' in the file:'"></span> <span x-text="r.cells.filter(Boolean).join(' · ')"></span></p>
                                             <div x-show="draftErrors.length" class="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-800" role="alert" x-text="draftErrors.join('; ')"></div>
                                             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                                <label class="text-[11px] font-semibold text-slate-600">First name <span class="text-rose-500">*</span><input type="text" x-model="draft.first_name" maxlength="100" aria-label="First name" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Middle name<input type="text" x-model="draft.middle_name" maxlength="100" aria-label="Middle name" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Last name <span class="text-rose-500">*</span><input type="text" x-model="draft.last_name" maxlength="100" aria-label="Last name" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Suffix
+                                                <label class="text-[10.5px] font-semibold text-slate-600">First name <span class="text-rose-500">*</span><input type="text" x-model="draft.first_name" maxlength="100" aria-label="First name" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Middle name<input type="text" x-model="draft.middle_name" maxlength="100" aria-label="Middle name" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Last name <span class="text-rose-500">*</span><input type="text" x-model="draft.last_name" maxlength="100" aria-label="Last name" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Suffix
                                                     <select x-model="draft.suffix" aria-label="Suffix" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"><option value="">None</option><option>Jr.</option><option>Sr.</option><option>II</option><option>III</option><option>IV</option><option>V</option></select></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Sex
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Sex
                                                     <select x-model="draft.sex" aria-label="Sex" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"><option value="">Not given</option><option>Male</option><option>Female</option></select></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Birth date
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Birth date
                                                     <input type="date" x-model="draft.dob" min="1900-01-02" :max="new Date().toISOString().slice(0, 10)" aria-label="Birth date" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60">
                                                     <span x-show="fileValue(r, 'dob')" class="block font-normal text-ink-muted mt-0.5" x-text="'In the file: ' + fileValue(r, 'dob')"></span></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Civil status
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Civil status
                                                     <select x-model="draft.civil_status" aria-label="Civil status" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"><option value="">Not given</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option><option>Annulled</option><option>Live-in</option><template x-if="draft.civil_status && !['Single','Married','Widowed','Separated','Annulled','Live-in'].includes(draft.civil_status)"><option :value="draft.civil_status" x-text="draft.civil_status"></option></template></select></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Barangay <span class="text-rose-500">*</span>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Barangay <span class="text-rose-500">*</span>
                                                     <select x-model="draft.barangay" aria-label="Barangay" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60" :disabled="!!scope"><option value="">Choose the barangay</option><template x-for="b in barangays" :key="b"><option :value="b" x-text="b" :selected="b===draft.barangay"></option></template></select>
                                                     <span x-show="fileValue(r, 'barangay') && !draft.barangay" class="block font-normal text-ink-muted mt-0.5" x-text="'In the file: ' + fileValue(r, 'barangay')"></span></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Purok / Sitio<input type="text" x-model="draft.sitio" maxlength="120" aria-label="Purok or sitio" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Relationship to head
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Purok / Sitio<input type="text" x-model="draft.sitio" maxlength="120" aria-label="Purok or sitio" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Relationship to head
                                                     <select x-model="draft.relation" aria-label="Relationship to head" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"><option value="">Not given</option><option>Head</option><option>Spouse</option><option>Son</option><option>Daughter</option><option>Child</option><option>Grandchild</option><option>Other</option><template x-if="draft.relation && !['Head','Spouse','Son','Daughter','Child','Grandchild','Other'].includes(draft.relation)"><option :value="draft.relation" x-text="draft.relation"></option></template></select></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Household number<input type="text" x-model="draft.household_key" maxlength="80" aria-label="Household number" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
-                                                <label class="text-[11px] font-semibold text-slate-600">Contact number<input type="text" x-model="draft.contact" maxlength="40" aria-label="Contact number" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Household number<input type="text" x-model="draft.household_key" maxlength="80" aria-label="Household number" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
+                                                <label class="text-[10.5px] font-semibold text-slate-600">Contact number<input type="text" x-model="draft.contact" maxlength="40" aria-label="Contact number" class="mt-1 w-full px-3 py-2 rounded-lg text-xs font-normal text-ink border-0 surface-pressed-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 disabled:opacity-60"></label>
                                             </div>
                                             <div class="flex flex-wrap items-center gap-2">
                                                 <button type="button" @click="saveEdit(r)" :disabled="checkingRow" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold clay-blue disabled:opacity-50"><i data-lucide="check" class="w-3.5 h-3.5"></i><span x-text="checkingRow ? 'Checking…' : 'Save and check again'"></span></button>
                                                 <button type="button" @click="cancelEdit()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-slate-100">Cancel</button>
-                                                <p class="text-[11px] text-ink-muted">The file is not changed; the corrected row is what gets imported.</p>
+                                                <p class="text-[10.5px] text-ink-muted">The file is not changed; the corrected row is what gets imported.</p>
                                             </div>
                                         </div>
                                     </td>
@@ -330,10 +330,10 @@
                 </div>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-                <div class="rounded-2xl bg-emerald-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-emerald-700">Added</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.created ?? 0).toLocaleString()"></dd></div>
-                <div class="rounded-2xl bg-sky-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-sky-700">Details filled in</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.filled ?? 0).toLocaleString()"></dd></div>
-                <div class="rounded-2xl bg-slate-50 px-3 py-2.5">{{-- It counts residents already in the registry and rows left out in review (new people, twins, other barangays): "Left as they were" said they were all in (bug hunt 25 Nov, #26). --}}<dt class="text-[11px] font-semibold text-slate-600">Unchanged or left out</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.skipped ?? 0).toLocaleString()"></dd></div>
-                <div class="rounded-2xl bg-rose-50 px-3 py-2.5"><dt class="text-[11px] font-semibold text-rose-700">Not imported</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.failed ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-emerald-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-emerald-700">Added</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.created ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-sky-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-sky-700">Details filled in</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.filled ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-slate-50 px-3 py-2.5">{{-- It counts residents already in the registry and rows left out in review (new people, twins, other barangays): "Left as they were" said they were all in (bug hunt 25 Nov, #26). --}}<dt class="text-[10.5px] font-semibold text-slate-600">Unchanged or left out</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.skipped ?? 0).toLocaleString()"></dd></div>
+                <div class="rounded-2xl bg-rose-50 px-3 py-2.5"><dt class="text-[10.5px] font-semibold text-rose-700">Not imported</dt><dd class="text-xl font-extrabold text-ink tabular-nums" x-text="(summary?.failed ?? 0).toLocaleString()"></dd></div>
             </dl>
             <p x-show="summary?.stopped" class="text-xs text-ink-muted mb-4">The rest of the file was not sent. To add it, import the same file again: the residents already in are recognised and left as they are.</p>
             <p x-show="summary?.households" class="text-xs text-ink-muted mb-4" x-text="summary?.households + (summary?.households === 1 ? ' household and its family was' : ' households and their families were') + ' made from the household numbers.'"></p>
@@ -361,7 +361,7 @@
                 <div class="flex flex-wrap items-start gap-3">
                     <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600 mt-0.5"></i>
                     <div class="min-w-0 flex-1">
-                        <p class="text-sm font-bold text-ink"><span x-text="h.filename"></span> <span class="ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ring-1" :class="{'Completed':'bg-emerald-50 text-emerald-700 ring-emerald-200','In Progress':'bg-sky-50 text-sky-700 ring-sky-200','Undone':'bg-slate-100 text-slate-600 ring-slate-200'}[h.status]" x-text="h.status"></span></p>
+                        <p class="text-sm font-bold text-ink"><span x-text="h.filename"></span> <span class="ml-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ring-1" :class="{'Completed':'bg-emerald-50 text-emerald-700 ring-emerald-200','In Progress':'bg-sky-50 text-sky-700 ring-sky-200','Undone':'bg-slate-100 text-slate-600 ring-slate-200'}[h.status]" x-text="h.status"></span></p>
                         <p class="text-xs text-ink-muted" x-text="h.ref + ' · ' + (h.created_by || '—') + ' · ' + new Date(h.created_at).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }) + (h.scope ? ' · Brgy. ' + h.scope : '')"></p>
                         <p class="text-xs text-ink mt-1" x-text="h.created + ' added · ' + h.filled + ' filled in · ' + h.skipped + ' unchanged or left out · ' + h.failed + ' not imported' + (h.households_created ? ' · ' + h.households_created + (h.households_created === 1 ? ' household' : ' households') : '')"></p>
                         <p x-show="h.status==='In Progress' && !(running && h.ref===importRef)" class="text-xs text-sky-700 mt-1">Not finished. If it was left part way (the page was closed or the connection dropped), import the same file again to add the rest: the residents already in are left as they are.</p>

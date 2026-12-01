@@ -27,7 +27,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit" role="group" aria-label="Which sessions">
                 <template x-for="t in slTabs" :key="t[0]">
-                    <button type="button" @click="slSetTab(t[0])" :aria-pressed="slTab === t[0]" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="slTab === t[0] ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" x-text="t[1]"></button>
+                    <button type="button" @click="slSetTab(t[0])" :aria-pressed="slTab === t[0]" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="slTab === t[0] ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" x-text="t[1]"></button>
                 </template>
             </div>
             <select x-model="slService" @change="slLoad()" aria-label="Tulong type" class="text-xs rounded-2xl py-2 px-3 border-0 surface-pressed-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
@@ -53,8 +53,8 @@
                         </span>
                         <span class="min-w-0 flex-1">
                             <span class="block text-sm font-semibold text-ink" x-text="s.title || s.service_name"></span>
-                            <span class="block text-[11px] text-ink-muted" x-text="[s.service_name !== s.title ? s.service_name : '', day(s.date), time(s.start_time) + (s.end_time ? ' – ' + time(s.end_time) : ''), s.venue].filter(Boolean).join(' · ')"></span>
-                            <span class="block text-[11px] text-ink-muted mt-0.5" x-text="slCount(s)"></span>
+                            <span class="block text-[10.5px] text-ink-muted" x-text="[s.service_name !== s.title ? s.service_name : '', day(s.date), time(s.start_time) + (s.end_time ? ' – ' + time(s.end_time) : ''), s.venue].filter(Boolean).join(' · ')"></span>
+                            <span class="block text-[10.5px] text-ink-muted mt-0.5" x-text="slCount(s)"></span>
                         </span>
                         <span class="shrink-0 text-[10px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset" :class="s.status === 'Done' ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : (s.status === 'Cancelled' ? 'bg-slate-100 text-slate-600 ring-slate-200' : 'bg-indigo-50 text-indigo-700 ring-indigo-200')" x-text="s.status"></span>
                     </button>

@@ -31,10 +31,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit max-w-full">
                 <template x-for="s in ['All', 'Draft', 'Pending Review', 'Approved', 'Released', 'Archived']" :key="s">
-                    <button type="button" @click="statusFilter = s" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="statusFilter === s ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" x-text="s === 'All' ? 'All' : statusLabel(s)"></button>
+                    <button type="button" @click="statusFilter = s" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="statusFilter === s ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" x-text="s === 'All' ? 'All' : statusLabel(s)"></button>
                 </template>
             </div>
-            <p class="text-[11px] text-ink-muted shrink-0" x-text="filtered.length + ' of ' + banners.length + ' banners'"></p>
+            <p class="text-[10.5px] text-ink-muted shrink-0" x-text="filtered.length + ' of ' + banners.length + ' banners'"></p>
         </div>
     </div>
 
@@ -60,19 +60,19 @@
                         </div>
                         <p class="text-sm font-semibold text-ink truncate" x-text="b.title"></p>
                         <p class="text-xs text-ink-muted mt-0.5 truncate" x-text="b.subtitle"></p>
-                        <p class="text-[11px] text-ink-muted mt-1.5 flex items-center gap-1.5 flex-wrap">
+                        <p class="text-[10.5px] text-ink-muted mt-1.5 flex items-center gap-1.5 flex-wrap">
                             <i data-lucide="calendar" class="w-3 h-3"></i><span x-text="(b.start_date || 'Any time') + ' – ' + (b.end_date || 'no end')"></span>
                             <span class="text-ink-faint">·</span>
                             <i data-lucide="users" class="w-3 h-3"></i><span x-text="audienceText(b)"></span>
                         </p>
-                        <p x-show="(b.used_by || []).length" x-cloak class="text-[11px] text-gold-700 mt-1 flex items-center gap-1.5"><i data-lucide="party-popper" class="w-3 h-3"></i><span x-text="'Used by ' + (b.used_by || []).map(o => o.name).join(', ')"></span></p>
+                        <p x-show="(b.used_by || []).length" x-cloak class="text-[10.5px] text-gold-700 mt-1 flex items-center gap-1.5"><i data-lucide="party-popper" class="w-3 h-3"></i><span x-text="'Used by ' + (b.used_by || []).map(o => o.name).join(', ')"></span></p>
                         {{-- Send back with remarks: the server takes it, the page had no way to (2026-11-13). --}}
                         <div x-show="b._back" x-cloak class="mt-2 space-y-1.5">
-                            <label class="block text-[11px] font-semibold text-ink-body" :for="'back-' + b.id">Remarks for the writer (required to send it back)</label>
+                            <label class="block text-[10.5px] font-semibold text-ink-body" :for="'back-' + b.id">Remarks for the writer (required to send it back)</label>
                             <textarea :id="'back-' + b.id" x-model="b._remarks" rows="2" class="w-full text-xs rounded-xl px-3 py-2 border-0 surface-pressed-sm focus:ring-4 focus:ring-brand-100 outline-none" placeholder="What to change, at least 5 characters"></textarea>
                             <div class="flex justify-end gap-2">
-                                <button type="button" @click="b._back = false" class="px-3 py-1.5 rounded-xl text-[11px] font-medium text-ink-muted hover:bg-white/70">Cancel</button>
-                                <button type="button" @click="sendBack(b)" :disabled="(b._remarks || '').trim().length < 5" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-40">Send back</button>
+                                <button type="button" @click="b._back = false" class="px-3 py-1.5 rounded-xl text-[10.5px] font-medium text-ink-muted hover:bg-white/70">Cancel</button>
+                                <button type="button" @click="sendBack(b)" :disabled="(b._remarks || '').trim().length < 5" class="px-3 py-1.5 rounded-xl text-[10.5px] font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-40">Send back</button>
                             </div>
                         </div>
                     </div>
@@ -123,7 +123,7 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1" for="banner-alt">Picture description (alt text) <span x-show="image.id" class="text-rose-500">*</span></label>
                     <input id="banner-alt" type="text" x-model="form.alt_text" maxlength="255" placeholder="e.g. Street dancers in the plaza during the fiesta" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body placeholder:text-ink-faint focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
-                    <p class="text-[10.5px] text-ink-muted mt-1">Read aloud to residents who use a screen reader.</p>
+                    <p class="text-[10px] text-ink-muted mt-1">Read aloud to residents who use a screen reader.</p>
                 </div>
 
                 <div>
@@ -158,22 +158,22 @@
                         <input id="banner-end" type="date" x-model="form.end_date" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                     </div>
                 </div>
-                <p class="text-[10.5px] text-ink-muted -mt-2">Dates are Pilar's. Empty: from now on, or with no end. Status follows review: Draft, Waiting for review, Approved, Published, Archived.</p>
+                <p class="text-[10px] text-ink-muted -mt-2">Dates are Pilar's. Empty: from now on, or with no end. Status follows review: Draft, Waiting for review, Approved, Published, Archived.</p>
 
                 <fieldset>
                     <legend class="block text-xs font-medium text-slate-700 mb-1.5">Audience</legend>
                     <details class="rounded-2xl border border-slate-200 bg-white/70 px-3 py-2">
                         <summary class="cursor-pointer text-xs text-ink-body" x-text="formAudience"></summary>
                         <div class="mt-2 space-y-2">
-                            <p class="text-[10.5px] text-ink-muted">Choose nothing for every resident. Visitors who are not signed in see only banners for everyone.</p>
+                            <p class="text-[10px] text-ink-muted">Choose nothing for every resident. Visitors who are not signed in see only banners for everyone.</p>
                             <div class="flex flex-wrap gap-1.5">
                                 <template x-for="s in contract.audience_sectors" :key="s.key">
-                                    <button type="button" @click="toggle('sectors', s.key)" :aria-pressed="form.sectors.includes(s.key)" class="rounded-full border px-2.5 py-1 text-[11px] font-medium" :class="form.sectors.includes(s.key) ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-slate-200 text-ink-muted hover:border-slate-300'" x-text="s.en"></button>
+                                    <button type="button" @click="toggle('sectors', s.key)" :aria-pressed="form.sectors.includes(s.key)" class="rounded-full border px-2.5 py-1 text-[10.5px] font-medium" :class="form.sectors.includes(s.key) ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-slate-200 text-ink-muted hover:border-slate-300'" x-text="s.en"></button>
                                 </template>
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-1 max-h-40 overflow-y-auto scrollbar-thin">
                                 <template x-for="b in barangayNames" :key="b">
-                                    <label class="flex items-center gap-1.5 text-[11px] text-ink-body"><input type="checkbox" :checked="form.barangays.includes(b)" @change="toggle('barangays', b)" class="rounded border-slate-300 text-brand-600 focus:ring-brand-200"><span x-text="b"></span></label>
+                                    <label class="flex items-center gap-1.5 text-[10.5px] text-ink-body"><input type="checkbox" :checked="form.barangays.includes(b)" @change="toggle('barangays', b)" class="rounded border-slate-300 text-brand-600 focus:ring-brand-200"><span x-text="b"></span></label>
                                 </template>
                             </div>
                         </div>
@@ -197,10 +197,10 @@
             {{-- The crop residents see --}}
             <aside class="space-y-3 lg:sticky lg:top-0" aria-label="Preview">
                 <div class="flex items-center justify-between gap-2">
-                    <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Preview</p>
+                    <p class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Preview</p>
                     <div class="flex items-center gap-1 surface-pressed rounded-xl p-1">
-                        <button type="button" @click="previewDevice = 'desktop'" :aria-pressed="previewDevice === 'desktop'" class="px-2.5 py-1 text-[11px] font-medium rounded-lg inline-flex items-center gap-1" :class="previewDevice === 'desktop' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted'"><i data-lucide="monitor" class="w-3 h-3"></i>Website</button>
-                        <button type="button" @click="previewDevice = 'mobile'" :aria-pressed="previewDevice === 'mobile'" class="px-2.5 py-1 text-[11px] font-medium rounded-lg inline-flex items-center gap-1" :class="previewDevice === 'mobile' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted'"><i data-lucide="smartphone" class="w-3 h-3"></i>App</button>
+                        <button type="button" @click="previewDevice = 'desktop'" :aria-pressed="previewDevice === 'desktop'" class="px-2.5 py-1 text-[10.5px] font-medium rounded-lg inline-flex items-center gap-1" :class="previewDevice === 'desktop' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted'"><i data-lucide="monitor" class="w-3 h-3"></i>Website</button>
+                        <button type="button" @click="previewDevice = 'mobile'" :aria-pressed="previewDevice === 'mobile'" class="px-2.5 py-1 text-[10.5px] font-medium rounded-lg inline-flex items-center gap-1" :class="previewDevice === 'mobile' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted'"><i data-lucide="smartphone" class="w-3 h-3"></i>App</button>
                     </div>
                 </div>
                 <div :class="previewDevice === 'mobile' ? 'mx-auto w-[280px] rounded-[28px] border-[6px] border-navy-900 bg-slate-50 p-2.5' : ''">
@@ -211,11 +211,11 @@
                         <div class="relative h-full flex flex-col justify-end" :class="previewDevice === 'mobile' ? 'p-3' : 'p-4 sm:px-8'">
                             <p class="text-white font-bold leading-tight drop-shadow-sm" :class="previewDevice === 'mobile' ? 'text-sm' : 'text-base sm:text-lg'" x-text="form.title || 'Banner title'"></p>
                             <p x-show="previewDevice === 'desktop' && form.subtitle" class="text-white/85 text-xs mt-1 leading-snug" x-text="form.subtitle"></p>
-                            <span x-show="form.cta_label" class="inline-flex items-center gap-1 mt-2 w-fit bg-white/95 text-ink text-[11px] font-semibold px-2.5 py-1.5 rounded-lg"><span x-text="form.cta_label"></span><i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+                            <span x-show="form.cta_label" class="inline-flex items-center gap-1 mt-2 w-fit bg-white/95 text-ink text-[10.5px] font-semibold px-2.5 py-1.5 rounded-lg"><span x-text="form.cta_label"></span><i data-lucide="arrow-right" class="w-3 h-3"></i></span>
                         </div>
                     </div>
                 </div>
-                <p class="text-[10.5px] text-ink-muted" x-text="previewDevice === 'mobile' ? 'The app shows the middle of the picture, about 2.3 : 1, under the overlay.' : 'The website shows the middle of the picture at 3 : 1 (at most 240 pixels tall), under the overlay. Keep faces and words away from the edges.'"></p>
+                <p class="text-[10px] text-ink-muted" x-text="previewDevice === 'mobile' ? 'The app shows the middle of the picture, about 2.3 : 1, under the overlay.' : 'The website shows the middle of the picture at 3 : 1 (at most 240 pixels tall), under the overlay. Keep faces and words away from the edges.'"></p>
             </aside>
         </div>
         </div>

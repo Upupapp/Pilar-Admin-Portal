@@ -35,12 +35,12 @@
                 <button type="button" @click="drPick(r)" class="w-full text-left surface-glass rounded-2xl px-4 py-3 hover:shadow-card-hover focus-visible:ring-4 focus-visible:ring-brand-100 outline-none transition">
                     <span class="flex flex-wrap items-center gap-2">
                         <span class="font-mono text-xs font-semibold text-ink" x-text="r.ref"></span>
-                        <span class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-slate-100 text-slate-700" x-text="drKindLabel(r.kind)"></span>
+                        <span class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-slate-100 text-slate-700" x-text="drKindLabel(r.kind)"></span>
                         <span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ring-1 ring-inset whitespace-nowrap" :class="drTone(r.status)"><span class="w-1.5 h-1.5 rounded-full" :class="drDot(r.status)"></span><span x-text="r.status"></span></span>
                     </span>
                     <span class="block text-sm font-medium text-ink mt-1 break-words" x-text="[r.citizen?.name || 'Resident', r.citizen?.account_no, r.citizen?.barangay ? 'Brgy. ' + r.citizen.barangay : null].filter(Boolean).join(' · ')"></span>
                     <span class="block text-xs text-ink-muted mt-0.5 line-clamp-2 break-words" x-text="r.kind === 'name_change' && r.requested ? drReasonLabel(r.reason) + ': ' + (r.current_name || '') + ' → ' + drNewName(r) : r.detail"></span>
-                    <span class="block text-[11px] text-ink-muted mt-1" x-text="'Filed ' + when(r.submitted_at) + (r.resolved_at ? ' · closed ' + when(r.resolved_at) : '')"></span>
+                    <span class="block text-[10.5px] text-ink-muted mt-1" x-text="'Filed ' + when(r.submitted_at) + (r.resolved_at ? ' · closed ' + when(r.resolved_at) : '')"></span>
                 </button>
             </li>
         </template>
@@ -56,7 +56,7 @@
                 <div class="space-y-4">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="font-mono text-sm font-bold text-ink" x-text="drSel.ref"></span>
-                        <span class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-slate-100 text-slate-700" x-text="drKindLabel(drSel.kind)"></span>
+                        <span class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 bg-slate-100 text-slate-700" x-text="drKindLabel(drSel.kind)"></span>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ring-1 ring-inset whitespace-nowrap" :class="drTone(drSel.status)"><span class="w-1.5 h-1.5 rounded-full" :class="drDot(drSel.status)"></span><span x-text="drSel.status"></span></span>
                     </div>
                     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
@@ -78,14 +78,14 @@
                             <span x-show="drSel.proof && !drSel.proof.url" class="text-xs text-amber-700">The proof is still being scanned; reopen the request in a minute.</span>
                             <span x-show="!drSel.proof" class="text-xs text-rose-700">No proof was attached.</span>
                         </div>
-                        <p x-show="drIsOpen(drSel)" class="text-[11px] text-ink-muted">Check the proof against the name asked for. To apply it, use Apply the new name: the account's Correct details opens with it filled in, and saving there changes the name, keeps the old one in the history, and closes this request. To decline, choose Rejected below and say why.</p>
+                        <p x-show="drIsOpen(drSel)" class="text-[10.5px] text-ink-muted">Check the proof against the name asked for. To apply it, use Apply the new name: the account's Correct details opens with it filled in, and saving there changes the name, keeps the old one in the history, and closes this request. To decline, choose Rejected below and say why.</p>
                     </div>
                     <div>
-                        <p class="text-[11px] font-semibold text-ink-muted uppercase tracking-wide mb-1">What they asked</p>
+                        <p class="text-[10.5px] font-semibold text-ink-muted uppercase tracking-wide mb-1">What they asked</p>
                         <p class="text-sm text-slate-700 whitespace-pre-line break-words rounded-xl bg-slate-50 border border-brand-600/10 p-3" x-text="drSel.detail"></p>
                     </div>
                     <div x-show="drSel.resolution" class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
-                        <p class="text-[11px] font-semibold text-emerald-800" x-text="(drIsOpen(drSel) ? 'Note' : 'Closed') + (drSel.handled_by ? ' by ' + drSel.handled_by : '') + (drSel.resolved_at ? ', ' + when(drSel.resolved_at) : '')"></p>
+                        <p class="text-[10.5px] font-semibold text-emerald-800" x-text="(drIsOpen(drSel) ? 'Note' : 'Closed') + (drSel.handled_by ? ' by ' + drSel.handled_by : '') + (drSel.resolved_at ? ', ' + when(drSel.resolved_at) : '')"></p>
                         <p class="text-sm text-slate-700 whitespace-pre-line break-words mt-1" x-text="drSel.resolution"></p>
                     </div>
                     <p x-show="drSel.kind === 'correction' && drIsOpen(drSel)" class="text-xs text-ink-muted flex items-start gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i><span>A verified account's name, birth date, sex and barangay are corrected in the account: Open account, then Correct details. Saving there closes this request.</span></p>
@@ -96,7 +96,7 @@
                                 <template x-for="o in drOutcomes" :key="o[0]">
                                     <label class="flex items-start gap-2 rounded-xl border px-3 py-2 cursor-pointer transition-colors" :class="drOutcome === o[0] ? 'border-brand-300 bg-brand-50/60' : 'border-slate-200 hover:border-slate-300'">
                                         <input type="radio" name="dr-outcome" :value="o[0]" x-model="drOutcome" class="mt-0.5 text-brand-600 focus:ring-brand-200">
-                                        <span><span class="block text-xs font-semibold text-ink" x-text="o[0]"></span><span class="block text-[11px] text-ink-muted" x-text="o[1]"></span></span>
+                                        <span><span class="block text-xs font-semibold text-ink" x-text="o[0]"></span><span class="block text-[10.5px] text-ink-muted" x-text="o[1]"></span></span>
                                     </label>
                                 </template>
                             </div>
@@ -104,7 +104,7 @@
                         <div>
                             <label for="dr-note" class="block text-xs font-semibold text-ink mb-1">What was done <span class="font-normal text-ink-muted">(the resident reads this)</span></label>
                             <textarea id="dr-note" x-model="drNote" rows="3" maxlength="2000" placeholder="e.g. We sent a copy of your records to your email on file." class="w-full text-sm rounded-xl px-3 py-2 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition"></textarea>
-                            <p class="text-[11px] text-ink-muted mt-0.5" x-show="drNote.trim().length < 5">At least 5 characters.</p>
+                            <p class="text-[10.5px] text-ink-muted mt-0.5" x-show="drNote.trim().length < 5">At least 5 characters.</p>
                         </div>
                         <p x-show="drError" class="text-xs text-rose-600" role="alert" x-text="drError"></p>
                     </form>

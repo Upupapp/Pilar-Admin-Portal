@@ -104,7 +104,7 @@
                         <td class="px-4 py-2.5 text-right tabular-nums" x-text="row.accounts"></td>
                         <td class="px-4 py-2.5 text-right">
                             <button type="button" x-show="row.residents > 0 || row.accounts > 0" @click="review(row)" class="text-xs font-medium text-brand-600 hover:text-brand-700">Review</button>
-                            <span x-show="row.residents === 0 && !(row.accounts > 0)" class="text-[11px] text-ink-muted">Follows the registry</span>
+                            <span x-show="row.residents === 0 && !(row.accounts > 0)" class="text-[10.5px] text-ink-muted">Follows the registry</span>
                         </td>
                     </tr>
                 </template>

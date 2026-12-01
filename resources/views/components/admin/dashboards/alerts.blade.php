@@ -14,15 +14,15 @@
             <template x-for="alert in {{ $rows }}" :key="alert.ref">
                 <a href="{{ route('admin.sakuna.alerts') }}" class="flex-1 flex flex-col justify-center rounded-2xl bg-white/[.07] border border-white/10 px-3.5 py-3 hover:bg-white/[.11] transition-colors duration-200">
                     <span class="flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center min-h-[22px] px-2.5 rounded-full text-[11.5px] font-semibold" :class="{ Critical: 'bg-rose-500/25 text-rose-200', Warning: 'bg-orange-500/25 text-orange-200', Watch: 'bg-amber-500/25 text-amber-200', Advisory: 'bg-teal-500/25 text-teal-200', Information: 'bg-sky-500/25 text-sky-200' }[alert.level] || 'bg-white/15 text-white'" x-text="alert.level"></span>
+                        <span class="inline-flex items-center min-h-[22px] px-2.5 rounded-full text-[11px] font-semibold" :class="{ Critical: 'bg-rose-500/25 text-rose-200', Warning: 'bg-orange-500/25 text-orange-200', Watch: 'bg-amber-500/25 text-amber-200', Advisory: 'bg-teal-500/25 text-teal-200', Information: 'bg-sky-500/25 text-sky-200' }[alert.level] || 'bg-white/15 text-white'" x-text="alert.level"></span>
                         <span class="text-xs text-[#a9b8dd]" x-text="alert.published_at ? new Date(alert.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''"></span>
                     </span>
-                    <span class="mt-2 text-[14px] font-bold leading-snug" x-text="alert.title?.en"></span>
-                    <span class="mt-0.5 text-[12.5px] text-[#c3cfea]" x-text="alert.type"></span>
+                    <span class="mt-2 text-[13px] font-bold leading-snug" x-text="alert.title?.en"></span>
+                    <span class="mt-0.5 text-[12px] text-[#c3cfea]" x-text="alert.type"></span>
                 </a>
             </template>
             <p class="flex-1 grid place-items-center py-6 text-center text-sm text-[#c3cfea]" x-show="!{{ $rows }}.length">No alerts in effect.</p>
         </div>
-        <a href="{{ route('admin.sakuna.alerts') }}" class="inline-flex items-center gap-1 text-[13.5px] font-bold text-gold-400 hover:text-gold-300">View All Alerts <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="{{ route('admin.sakuna.alerts') }}" class="inline-flex items-center gap-1 text-[13px] font-bold text-gold-400 hover:text-gold-300">View All Alerts <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
 </div>

@@ -19,7 +19,7 @@
         <template x-if="selected && documentReady">
             <div>
                 <div class="flex items-center justify-between mb-3 dp-no-print" x-show="!editingDocument">
-                    <p class="text-[11px] text-ink-muted leading-relaxed">Review the prepared document below, or edit its wording and formatting before printing or downloading.</p>
+                    <p class="text-[10.5px] text-ink-muted leading-relaxed">Review the prepared document below, or edit its wording and formatting before printing or downloading.</p>
                     <x-ui.button size="sm" variant="secondary" icon="pencil" x-show="mayEditDocument" @click="startEditingDocument()">Edit document</x-ui.button>
                 </div>
 
@@ -38,7 +38,7 @@
                     <x-citizen.document-editor-template-sidebar />
                     <div class="flex-1 min-w-0">
                 <div id="dp-print-area">
-                    <div class="flex items-center justify-between mb-4 text-[11px] text-ink-muted dp-no-print">
+                    <div class="flex items-center justify-between mb-4 text-[10.5px] text-ink-muted dp-no-print">
                         <span x-text="selected.ref"></span>
                         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-medium ring-1 ring-inset"
                               :class="selected.status === 'Released' ? 'bg-cyan-50 text-cyan-700 ring-cyan-200' : 'bg-emerald-50 text-emerald-700 ring-emerald-200'"
@@ -140,8 +140,8 @@
             {{-- While editing: keep or drop the changes. Closing the window drops them too. --}}
             <x-ui.button size="sm" variant="secondary" x-show="editingDocument" x-cloak @click="cancelDocumentEdits()">Cancel</x-ui.button>
             <x-ui.button size="sm" icon="check" x-show="editingDocument" x-cloak @click="saveDocumentEdits()">Save changes</x-ui.button>
-            <p class="mr-auto text-[11px] leading-snug text-amber-700" x-show="!editingDocument && editedInWindow && editedInWindow === selected?.ref" x-cloak>Not saved: this edit is in this window only. Save again, or print or download it before you leave.</p>
-            <div class="mr-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] leading-snug text-ink-muted" x-show="!editingDocument && selected?.prepared && editedInWindow !== selected?.ref" x-cloak>
+            <p class="mr-auto text-[10.5px] leading-snug text-amber-700" x-show="!editingDocument && editedInWindow && editedInWindow === selected?.ref" x-cloak>Not saved: this edit is in this window only. Save again, or print or download it before you leave.</p>
+            <div class="mr-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] leading-snug text-ink-muted" x-show="!editingDocument && selected?.prepared && editedInWindow !== selected?.ref" x-cloak>
                 <span x-text="'Edited by ' + (selected?.prepared?.by || 'an officer') + (selected?.prepared?.at ? ' on ' + new Date(selected.prepared.at).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '') + '. Staff see this copy; the resident sees the template.'"></span>
                 <button type="button" x-show="selected?.prepared?.editable && mayEditDocument" @click="useTemplateAgain()" class="font-medium text-brand-600 hover:text-brand-700 hover:underline">Use the template again</button>
             </div>

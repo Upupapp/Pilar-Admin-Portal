@@ -98,8 +98,8 @@
         {{-- Option A (redesign 2026-12): a large title and one line under it;
              the portal's name, the flag stripe and the ICT Office note are in
              the panel around the form. --}}
-        <h1 class="text-[30px] font-extrabold leading-[1.15] tracking-[-.02em] text-ink animate-fade-up">LGU Personnel Login</h1>
-        <p class="mt-2 text-[15px] leading-normal text-ink-muted animate-fade-up" style="animation-delay: 40ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password. Restricted to LGU personnel.' : 'Signing in to ' + (scope === 'Municipal' ? 'Municipal-wide access.' : 'Brgy. ' + scope + '.')))"></p>
+        <h1 class="text-[27.5px] font-extrabold leading-[1.15] tracking-[-.02em] text-ink animate-fade-up">LGU Personnel Login</h1>
+        <p class="mt-2 text-[14px] leading-normal text-ink-muted animate-fade-up" style="animation-delay: 40ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password. Restricted to LGU personnel.' : 'Signing in to ' + (scope === 'Municipal' ? 'Municipal-wide access.' : 'Brgy. ' + scope + '.')))"></p>
 
 
         <!-- Step 1: choose access scope (informational only — the server returns the account's real scope) -->
@@ -111,7 +111,7 @@
                 <span class="w-8 h-8 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center shrink-0"><i data-lucide="landmark" class="w-4 h-4"></i></span>
                 <span>
                     <span class="block text-xs font-semibold text-ink">Municipal-wide</span>
-                    <span class="block text-[10.5px] text-ink-muted">Municipal Hall departments &amp; offices</span>
+                    <span class="block text-[10px] text-ink-muted">Municipal Hall departments &amp; offices</span>
                 </span>
             </button>
 
@@ -130,7 +130,7 @@
                 </template>
                 <div class="col-span-2 flex flex-col items-center text-center py-6" x-show="filteredScopes.length === 0">
                     <span class="w-9 h-9 rounded-full bg-slate-100 text-ink-muted flex items-center justify-center mb-2"><i data-lucide="search-x" class="w-4 h-4"></i></span>
-                    <p class="text-[11px] text-ink-muted">No barangay matches "<span x-text="scopeSearch"></span>".</p>
+                    <p class="text-[10.5px] text-ink-muted">No barangay matches "<span x-text="scopeSearch"></span>".</p>
                 </div>
             </div>
         </div>
@@ -145,7 +145,7 @@
                     <i :data-lucide="scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-4 h-4 shrink-0"></i>
                     <span class="truncate" x-text="scope === 'Municipal' ? 'Municipal-wide' : 'Brgy. ' + scope"></span>
                 </span>
-                <span class="text-[11px] font-medium text-navy-600 flex items-center gap-0.5 shrink-0">Change <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
+                <span class="text-[10.5px] font-medium text-navy-600 flex items-center gap-0.5 shrink-0">Change <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
             </button>
 
             <form class="space-y-3.5" @submit.prevent="submit">
@@ -177,7 +177,7 @@
 
                 <button
                     type="submit"
-                    class="btn-shine w-full mt-6 inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[15px] font-bold select-none transition-colors duration-[160ms] ease-standard focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 active:duration-[80ms] active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none animate-fade-up"
+                    class="btn-shine w-full mt-6 inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[14px] font-bold select-none transition-colors duration-[160ms] ease-standard focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 active:duration-[80ms] active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none animate-fade-up"
                     style="animation-delay: 120ms"
                     :disabled="loading"
                 >
@@ -207,7 +207,7 @@
 
                 <button
                     type="submit"
-                    class="btn-shine w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[15px] font-bold select-none transition-colors duration-[160ms] ease-standard disabled:opacity-50 disabled:pointer-events-none"
+                    class="btn-shine w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[14px] font-bold select-none transition-colors duration-[160ms] ease-standard disabled:opacity-50 disabled:pointer-events-none"
                     :disabled="loading"
                 >
                     <svg x-show="loading" x-cloak class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">

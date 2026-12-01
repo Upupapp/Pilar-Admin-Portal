@@ -113,7 +113,7 @@
             </div>
             <div class="mt-4">
                 <label class="block text-xs font-medium text-slate-700 mb-1">Introduction</label>
-                <p class="text-[11px] text-ink-muted mb-1.5">The opening paragraph citizens read before the numbered sections below.</p>
+                <p class="text-[10.5px] text-ink-muted mb-1.5">The opening paragraph citizens read before the numbered sections below.</p>
                 <textarea aria-label="Intro" rows="3" x-model="doc.intro" :disabled="!can('set_site_content','edit')" class="w-full rounded-2xl border-0 surface-pressed py-2.5 px-4 text-sm text-ink-body leading-relaxed focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard disabled:opacity-60 disabled:cursor-not-allowed"></textarea>
             </div>
         </x-ui.card>
@@ -129,7 +129,7 @@
         tabindex="0"
         @keydown.enter.prevent="expandedSection = expandedSection === i ? null : i"
         @keydown.space.prevent="expandedSection = expandedSection === i ? null : i">
-                        <span class="w-6 h-6 rounded-lg bg-slate-100 text-ink-muted text-[11px] font-bold flex items-center justify-center shrink-0" x-text="i + 1"></span>
+                        <span class="w-6 h-6 rounded-lg bg-slate-100 text-ink-muted text-[10.5px] font-bold flex items-center justify-center shrink-0" x-text="i + 1"></span>
                         <div class="flex-1 min-w-0">
                             <p class="text-sm font-semibold text-ink truncate" x-text="section.heading || 'Untitled section'"></p>
                             <p class="text-xs text-ink-muted truncate" x-show="expandedSection !== i" x-text="section.body || 'No content yet'"></p>
@@ -158,7 +158,7 @@
                             rows="5" x-model="section.body" placeholder="Write what citizens need to know in this section…" :disabled="!can('set_site_content','edit')"
                             class="w-full rounded-2xl py-2.5 px-3.5 text-sm text-slate-700 leading-relaxed focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard resize-none disabled:opacity-60 disabled:cursor-not-allowed border-0 surface-pressed-sm"
                         ></textarea>
-                        <p class="text-[11px] text-ink-muted mt-1.5" x-text="(section.body || '').length + ' characters'"></p>
+                        <p class="text-[10.5px] text-ink-muted mt-1.5" x-text="(section.body || '').length + ' characters'"></p>
                     </div>
                 </div>
             </template>

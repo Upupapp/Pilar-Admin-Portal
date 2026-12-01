@@ -11,11 +11,11 @@
     <div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
-                <p class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Barangay dashboard</p>
+                <p class="text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Barangay dashboard</p>
                 <h3 class="text-xl font-extrabold text-ink leading-tight" x-text="'Barangay ' + (barangay || '')"></h3>
             </div>
             <div x-show="choosesBarangay" class="flex items-center gap-2.5">
-                <label class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted" for="brgy-pick">Barangay</label>
+                <label class="text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted" for="brgy-pick">Barangay</label>
                 <select id="brgy-pick" x-model="barangay" @change="load()" class="text-xs rounded-2xl py-2 px-3 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                     <template x-for="b in subjects.barangays" :key="b">
                         <option :value="b" x-text="'Brgy. ' + b" :selected="b === barangay"></option>
@@ -25,12 +25,12 @@
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5">
-                <span class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Period</span>
+                <span class="text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Period</span>
                 <x-admin.dashboards.period-picker />
             </div>
             {{-- The Barangay Summary Report (this dashboard on paper, 2026-10-28)
                  is the Download Report button on the tabs row (redesign 2026-12). --}}
-            <p class="text-[12.5px] font-semibold text-ink-muted" x-show="data" x-text="data ? 'Period: ' + data.period.label : ''"></p>
+            <p class="text-[12px] font-semibold text-ink-muted" x-show="data" x-text="data ? 'Period: ' + data.period.label : ''"></p>
         </div>
     </div>
 
@@ -78,9 +78,9 @@
                     <div class="flex items-center gap-4">
                         <img src="{{ asset('images/pilar/pilar-seal-128.png') }}" alt="" class="w-14 h-14 rounded-full ring-2 ring-gold-400 bg-white shrink-0">
                         <div class="min-w-0">
-                            <p class="text-[11.5px] font-bold uppercase tracking-[.12em] text-gold-400">Barangay dashboard</p>
-                            <h3 class="font-display text-[30px] font-semibold leading-tight truncate" x-text="'Brgy. ' + (barangay || '')"></h3>
-                            <p class="text-[13.5px] text-white/80">Municipality of Pilar, Sorsogon</p>
+                            <p class="text-[11px] font-bold uppercase tracking-[.12em] text-gold-400">Barangay dashboard</p>
+                            <h3 class="font-display text-[27.5px] font-semibold leading-tight truncate" x-text="'Brgy. ' + (barangay || '')"></h3>
+                            <p class="text-[13px] text-white/80">Municipality of Pilar, Sorsogon</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-5">
@@ -90,30 +90,30 @@
                                 <circle cx="56" cy="56" r="47" fill="none" stroke="#f7b733" stroke-width="11" stroke-linecap="round" stroke-dasharray="295.3" :stroke-dashoffset="295.3 * (1 - Math.min(100, Math.max(0, people ? people.profiling_pct : 0)) / 100)" class="transition-[stroke-dashoffset] duration-[800ms] ease-standard"></circle>
                             </svg>
                             <div class="absolute inset-0 grid place-content-center text-center">
-                                <p class="text-[26px] font-extrabold leading-none tabular-nums" x-text="(people ? people.profiling_pct : 0) + '%'"></p>
-                                <p class="mt-1 text-[11.5px] text-white/75">profiled</p>
+                                <p class="text-[24px] font-extrabold leading-none tabular-nums" x-text="(people ? people.profiling_pct : 0) + '%'"></p>
+                                <p class="mt-1 text-[11px] text-white/75">profiled</p>
                             </div>
                         </div>
                         <div class="flex-1 min-w-[220px] grid grid-cols-2 gap-2.5">
                             <div x-show="people" class="rounded-2xl bg-white/[.08] border border-white/15 px-3.5 py-2.5">
-                                <p class="text-[12px] text-white/75">Residents</p>
-                                <p class="text-[22px] font-extrabold leading-tight tabular-nums" x-text="num(people && people.residents)"></p>
+                                <p class="text-[11.5px] text-white/75">Residents</p>
+                                <p class="text-[20px] font-extrabold leading-tight tabular-nums" x-text="num(people && people.residents)"></p>
                             </div>
                             <div x-show="people" class="rounded-2xl bg-white/[.08] border border-white/15 px-3.5 py-2.5">
-                                <p class="text-[12px] text-white/75">Households</p>
-                                <p class="text-[22px] font-extrabold leading-tight tabular-nums" x-text="num(people && people.households)"></p>
+                                <p class="text-[11.5px] text-white/75">Households</p>
+                                <p class="text-[20px] font-extrabold leading-tight tabular-nums" x-text="num(people && people.households)"></p>
                             </div>
                             <div x-show="aid" class="rounded-2xl bg-white/[.08] border border-white/15 px-3.5 py-2.5">
-                                <p class="text-[12px] text-white/75">Residents helped</p>
-                                <p class="text-[22px] font-extrabold leading-tight tabular-nums" x-text="num(aid && aid.people)"></p>
+                                <p class="text-[11.5px] text-white/75">Residents helped</p>
+                                <p class="text-[20px] font-extrabold leading-tight tabular-nums" x-text="num(aid && aid.people)"></p>
                             </div>
                             <div x-show="sakuna" class="rounded-2xl px-3.5 py-2.5 border" :class="sakuna && sakuna.active_incidents ? 'bg-rose-500/20 border-rose-300/30' : 'bg-white/[.08] border-white/15'">
-                                <p class="text-[12px] text-white/75">Active incidents</p>
-                                <p class="text-[22px] font-extrabold leading-tight tabular-nums" x-text="num(sakuna && sakuna.active_incidents)"></p>
+                                <p class="text-[11.5px] text-white/75">Active incidents</p>
+                                <p class="text-[20px] font-extrabold leading-tight tabular-nums" x-text="num(sakuna && sakuna.active_incidents)"></p>
                             </div>
                         </div>
                     </div>
-                    <p class="mt-auto text-[12.5px] leading-relaxed text-white/80">Reports from this view are prepared by the Barangay Secretary and approved by the Punong Barangay.</p>
+                    <p class="mt-auto text-[12px] leading-relaxed text-white/80">Reports from this view are prepared by the Barangay Secretary and approved by the Punong Barangay.</p>
                 </section>
 
                 <div class="xl:col-span-7 flex flex-col gap-[18px]">
@@ -122,9 +122,9 @@
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <h3 class="text-lg font-extrabold text-ink">Certificate requests by stage</h3>
-                                <p class="text-[13px] text-ink-muted" x-text="docs ? num(docs.open) + ' open · ' + num(docs.needs_action) + ' waiting on the barangay' : ''"></p>
+                                <p class="text-[12.5px] text-ink-muted" x-text="docs ? num(docs.open) + ' open · ' + num(docs.needs_action) + ' waiting on the barangay' : ''"></p>
                             </div>
-                            <a href="{{ route('admin.document-requests') }}?open=1" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
+                            <a href="{{ route('admin.document-requests') }}?open=1" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
                         </div>
                         <div x-show="stages.length" role="img" :aria-label="stages.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-3 rounded-full overflow-hidden">
                             <template x-for="r in stages" :key="r.key">
@@ -142,33 +142,33 @@
                                 <h3 class="text-lg font-extrabold text-ink">Residents</h3>
                                 <span class="inline-flex items-center min-h-6 px-2.5 rounded-full surface-pressed-sm text-xs font-semibold text-ink-body" x-text="people ? num(people.residents) + ' active' : ''"></span>
                             </div>
-                            <div x-show="residentsDemo.sex.length" role="img" :aria-label="residentsDemo.sex.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-7 rounded-full overflow-hidden text-[12px] font-bold text-white">
+                            <div x-show="residentsDemo.sex.length" role="img" :aria-label="residentsDemo.sex.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-7 rounded-full overflow-hidden text-[11.5px] font-bold text-white">
                                 <template x-for="r in residentsDemo.sex" :key="r.label">
                                     <div class="min-w-[44px] flex items-center px-2.5 whitespace-nowrap overflow-hidden" :style="'flex:' + r.value + ';background:' + r.color" x-text="r.label.charAt(0) + ' ' + num(r.value)"></div>
                                 </template>
                             </div>
                             <p x-show="!residentsDemo.sex.length" class="py-3 text-center text-sm text-ink-muted">No residents on record yet.</p>
-                            <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Age group</p>
+                            <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Age group</p>
                             <x-ui.clay-bars rows="residentsDemo.ages" tone="brand" />
-                            <p class="text-[11.5px] text-ink-faint" x-show="residentsDemo.unknownAge" x-text="plural(residentsDemo.unknownAge, 'resident', 'residents') + ' with no birth date on record'"></p>
+                            <p class="text-[11px] text-ink-faint" x-show="residentsDemo.unknownAge" x-text="plural(residentsDemo.unknownAge, 'resident', 'residents') + ' with no birth date on record'"></p>
                             <div x-show="residentsDemo.sectors.some((r) => r.value)" class="flex flex-wrap gap-1.5">
                                 <template x-for="r in residentsDemo.sectors.filter((r) => r.value)" :key="r.label">
-                                    <span class="inline-flex items-center rounded-full bg-brand-50 border border-brand-100 px-2.5 py-1 text-[12px] font-semibold text-brand-700" x-text="r.label + ' ' + num(r.value)"></span>
+                                    <span class="inline-flex items-center rounded-full bg-brand-50 border border-brand-100 px-2.5 py-1 text-[11.5px] font-semibold text-brand-700" x-text="r.label + ' ' + num(r.value)"></span>
                                 </template>
                             </div>
                         </x-ui.card>
 
                         <x-ui.card class="flex flex-col" x-show="aid">
                             <h3 class="text-lg font-extrabold text-ink">Assistance received</h3>
-                            <p class="text-[12.5px] text-ink-muted mb-2">From every office, for residents of this barangay.</p>
+                            <p class="text-[12px] text-ink-muted mb-2">From every office, for residents of this barangay.</p>
                             <div class="flex-1 flex flex-col divide-y divide-brand-600/[.08]">
                                 <template x-for="p in (aid ? aid.by_program : []).slice(0, 5)" :key="p.program">
                                     <div class="flex-1 flex items-center justify-between gap-3 py-2.5">
                                         <div class="min-w-0">
-                                            <p class="text-[14px] font-bold text-ink truncate" x-text="p.program"></p>
-                                            <p class="text-[12px] text-ink-muted tabular-nums" x-text="Number(p.amount_released) ? peso(p.amount_released) : p.office"></p>
+                                            <p class="text-[13px] font-bold text-ink truncate" x-text="p.program"></p>
+                                            <p class="text-[11.5px] text-ink-muted tabular-nums" x-text="Number(p.amount_released) ? peso(p.amount_released) : p.office"></p>
                                         </div>
-                                        <p class="text-[15px] font-extrabold text-ink tabular-nums shrink-0" x-text="p.served"></p>
+                                        <p class="text-[14px] font-extrabold text-ink tabular-nums shrink-0" x-text="p.served"></p>
                                     </div>
                                 </template>
                                 <div x-show="aid && !aid.by_program.length" class="flex-1 grid place-content-center py-6 text-center text-sm text-ink-muted">No assistance completed in this period.</div>
@@ -190,12 +190,12 @@
                         ]" :key="r.key">
                             <div class="flex-1 flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-white/60 border border-white/90">
                                 <span class="w-9 h-9 rounded-xl grid place-items-center shrink-0" :class="r.tone"><i :data-lucide="r.icon" class="w-[18px] h-[18px]"></i></span>
-                                <span class="flex-1 min-w-0 text-[13.5px] font-semibold text-ink leading-snug" x-text="r.label"></span>
-                                <span class="text-[18px] font-extrabold text-ink tabular-nums" x-text="num(r.value)"></span>
+                                <span class="flex-1 min-w-0 text-[13px] font-semibold text-ink leading-snug" x-text="r.label"></span>
+                                <span class="text-[16.5px] font-extrabold text-ink tabular-nums" x-text="num(r.value)"></span>
                             </div>
                         </template>
                         <div class="rounded-2xl surface-pressed-sm px-3.5 py-3">
-                            <div class="flex items-center justify-between gap-3 text-[13.5px]">
+                            <div class="flex items-center justify-between gap-3 text-[13px]">
                                 <span class="font-bold text-ink">Households profiled</span>
                                 <span class="font-semibold text-ink-body tabular-nums" x-text="people && people.households_profiled_pct !== null ? people.households_profiled_pct + '%' : '—'"></span>
                             </div>
@@ -207,7 +207,7 @@
                 <x-ui.card class="xl:col-span-4 flex flex-col gap-3" x-show="trend.series.length">
                     <div>
                         <h3 class="text-lg font-extrabold text-ink">Twelve months</h3>
-                        <p class="mt-1 flex items-center gap-3 text-[13px] font-semibold text-ink-body">
+                        <p class="mt-1 flex items-center gap-3 text-[12.5px] font-semibold text-ink-body">
                             <span x-show="data.trend && data.trend.documents" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#14b8a6]"></span>Certificates</span>
                             <span x-show="data.trend && data.trend.assistance" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#f59e0b]"></span>Assistance</span>
                         </p>
@@ -232,18 +232,18 @@
             <x-ui.card x-show="reports().length" x-cloak>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <h3 class="text-lg font-extrabold text-ink">Printable reports</h3>
-                    <span class="text-[12.5px] font-semibold text-ink-muted" x-text="'Brgy. ' + barangay + ' · ' + data.period.label"></span>
+                    <span class="text-[12px] font-semibold text-ink-muted" x-text="'Brgy. ' + barangay + ' · ' + data.period.label"></span>
                 </div>
-                <p class="text-[13px] text-ink-muted mb-4">Ready to print in the LGU's report format: prepared by the Barangay Secretary, approved by the Punong Barangay.</p>
+                <p class="text-[12.5px] text-ink-muted mb-4">Ready to print in the LGU's report format: prepared by the Barangay Secretary, approved by the Punong Barangay.</p>
                 <div class="flex flex-wrap gap-3">
                     <template x-for="r in reports()" :key="r.key">
                         <button type="button" @click="print(r.key)" class="group grow basis-[300px] flex items-start text-left rounded-[18px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200">
                             <span class="flex items-start gap-3">
                                 <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                 <span class="min-w-0">
-                                    <span class="block text-[14px] font-bold text-ink" x-text="r.title"></span>
-                                    <span class="block text-[12px] text-ink-muted mt-0.5" x-text="info(r.key).desc"></span>
-                                    <span class="block text-[11.5px] font-semibold mt-1.5 text-brand-600">Preview and print</span>
+                                    <span class="block text-[13px] font-bold text-ink" x-text="r.title"></span>
+                                    <span class="block text-[11.5px] text-ink-muted mt-0.5" x-text="info(r.key).desc"></span>
+                                    <span class="block text-[11px] font-semibold mt-1.5 text-brand-600">Preview and print</span>
                                 </span>
                             </span>
                         </button>

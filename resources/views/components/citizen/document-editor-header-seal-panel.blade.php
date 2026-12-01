@@ -40,7 +40,7 @@
         <div class="doc-floating-panel-body space-y-4">
             <template x-for="side in ['left', 'right']" :key="side">
                 <div class="space-y-2.5 pb-3 border-b border-slate-100 last:border-0 last:pb-0" x-show="side === 'left' || hasRightSeal()">
-                    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500" x-text="$store.lang.current === 'en'
+                    <p class="text-[10.5px] font-semibold uppercase tracking-wide text-slate-500" x-text="$store.lang.current === 'en'
                         ? side + ' seal'
                         : 'selyo sa ' + (side === 'left' ? 'kaliwa' : 'kanan')"></p>
 
@@ -54,7 +54,7 @@
                     </div>
 
                     <div>
-                        <p class="text-[11px] font-medium text-slate-500 mb-1.5"><x-ui.t fil="Laki" en="Size" /></p>
+                        <p class="text-[10.5px] font-medium text-slate-500 mb-1.5"><x-ui.t fil="Laki" en="Size" /></p>
                         <div class="flex gap-1.5">
                             <template x-for="opt in ['small', 'medium', 'large']" :key="opt">
                                 <button type="button" class="doc-toolbar-btn border capitalize" :class="'border-slate-200'" @click="setSealSize(side, opt)"
@@ -67,14 +67,14 @@
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <p class="text-[11px] font-medium text-slate-500 mb-1"><x-ui.t fil="Pahalang" en="Horizontal" /> — <span x-text="sealOffsets[side].x"></span>px</p>
+                            <p class="text-[10.5px] font-medium text-slate-500 mb-1"><x-ui.t fil="Pahalang" en="Horizontal" /> — <span x-text="sealOffsets[side].x"></span>px</p>
                             <div class="flex items-center gap-1">
                                 <button type="button" class="doc-toolbar-btn border border-slate-200" @click="adjustSealOffset(side, 'x', -5)" :aria-label="$store.lang.current === 'en' ? 'Decrease horizontal' : 'Bawasan ang pahalang'">−</button>
                                 <button type="button" class="doc-toolbar-btn border border-slate-200" @click="adjustSealOffset(side, 'x', 5)" :aria-label="$store.lang.current === 'en' ? 'Increase horizontal' : 'Dagdagan ang pahalang'">+</button>
                             </div>
                         </div>
                         <div>
-                            <p class="text-[11px] font-medium text-slate-500 mb-1"><x-ui.t fil="Patayo" en="Vertical" /> — <span x-text="sealOffsets[side].y"></span>px</p>
+                            <p class="text-[10.5px] font-medium text-slate-500 mb-1"><x-ui.t fil="Patayo" en="Vertical" /> — <span x-text="sealOffsets[side].y"></span>px</p>
                             <div class="flex items-center gap-1">
                                 <button type="button" class="doc-toolbar-btn border border-slate-200" @click="adjustSealOffset(side, 'y', -5)" :aria-label="$store.lang.current === 'en' ? 'Decrease vertical' : 'Bawasan ang patayo'">−</button>
                                 <button type="button" class="doc-toolbar-btn border border-slate-200" @click="adjustSealOffset(side, 'y', 5)" :aria-label="$store.lang.current === 'en' ? 'Increase vertical' : 'Dagdagan ang patayo'">+</button>

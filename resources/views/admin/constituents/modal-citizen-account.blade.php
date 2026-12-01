@@ -52,7 +52,7 @@
                 <p x-show="!icOpen && !icLocked && icMismatch.length" class="text-xs text-ink-muted">The ID differs from the account (see Identity verification below). Correct the account here to match the ID, with the reason.</p>
                 {{-- The names the account has had (2026-10-16). --}}
                 <div x-show="icHistory.length" class="text-xs" data-testid="name-history">
-                    <p class="text-[11px] font-semibold text-ink-muted uppercase tracking-wide">Previous names</p>
+                    <p class="text-[10.5px] font-semibold text-ink-muted uppercase tracking-wide">Previous names</p>
                     <ul class="mt-1 space-y-1">
                         <template x-for="(h, k) in icHistory" :key="k">
                             <li class="break-words"><span class="text-ink-muted line-through" x-text="h.from"></span> → <span class="font-semibold text-ink" x-text="h.to"></span> <span class="text-ink-muted" x-text="'· ' + when(h.at) + (h.by ? ' by ' + h.by : '') + (h.reason ? ': ' + h.reason : '')"></span></li>
@@ -66,8 +66,8 @@
                     </ul>
                 </div>
                 <form x-show="icOpen" x-cloak @submit.prevent="icSave()" class="space-y-3" novalidate>
-                    <p class="text-[11px] text-ink-muted break-words" x-text="'On the account now: ' + [accountDetail?.name, accountDetail?.birthdate ? 'born ' + accountDetail.birthdate : null, accountDetail?.barangay ? 'Brgy. ' + accountDetail.barangay : null].filter(Boolean).join(' · ')"></p>
-                    <p x-show="!icNameKnown" class="text-[11px] text-amber-700">The middle name and suffix could not be read from the account's name. Fill them in from the ID, or they are saved empty.</p>
+                    <p class="text-[10.5px] text-ink-muted break-words" x-text="'On the account now: ' + [accountDetail?.name, accountDetail?.birthdate ? 'born ' + accountDetail.birthdate : null, accountDetail?.barangay ? 'Brgy. ' + accountDetail.barangay : null].filter(Boolean).join(' · ')"></p>
+                    <p x-show="!icNameKnown" class="text-[10.5px] text-amber-700">The middle name and suffix could not be read from the account's name. Fill them in from the ID, or they are saved empty.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="ic-first" class="block text-xs font-medium text-slate-700 mb-1">First name</label>
@@ -96,7 +96,7 @@
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
                             </select>
-                            <p x-show="icSexHint" class="text-[11px] text-ink-muted mt-1" x-text="icSexHint"></p>
+                            <p x-show="icSexHint" class="text-[10.5px] text-ink-muted mt-1" x-text="icSexHint"></p>
                         </div>
                         <div class="sm:col-span-2">
                             <label for="ic-barangay" class="block text-xs font-medium text-slate-700 mb-1">Barangay</label>
@@ -105,7 +105,7 @@
                                     <option value="{{ $b }}">{{ $b }}</option>
                                 @endforeach
                             </select>
-                            <p x-show="!isMunicipalScope" class="text-[11px] text-ink-muted mt-1">Only the municipal office can move an account to another barangay.</p>
+                            <p x-show="!isMunicipalScope" class="text-[10.5px] text-ink-muted mt-1">Only the municipal office can move an account to another barangay.</p>
                         </div>
                     </div>
                     <div x-show="icRequests.length">
@@ -119,7 +119,7 @@
                     <div>
                         <label for="ic-reason" class="block text-xs font-medium text-slate-700 mb-1">Reason <span class="font-normal text-ink-muted">(kept on the record; the resident reads it)</span></label>
                         <textarea id="ic-reason" x-model="icForm.reason" rows="2" maxlength="500" placeholder="e.g. Birth date was typed wrong at registration; checked against the PSA birth certificate." class="w-full text-sm rounded-xl px-3 py-2 border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none"></textarea>
-                        <p x-show="icForm.reason.trim().length < 10" class="text-[11px] text-ink-muted mt-0.5">At least 10 characters.</p>
+                        <p x-show="icForm.reason.trim().length < 10" class="text-[10.5px] text-ink-muted mt-0.5">At least 10 characters.</p>
                     </div>
                     <p x-show="icError" class="text-xs text-rose-600" role="alert" x-text="icError"></p>
                     <div class="flex flex-wrap items-center gap-2">
@@ -140,7 +140,7 @@
                         <p class="text-xs text-ink-muted" x-text="[registryMatch.record.age != null ? registryMatch.record.age + ' yrs' : null, registryMatch.record.sex, registryMatch.record.household?.label, registryMatch.record.imported_from ? 'imported from ' + registryMatch.record.imported_from.filename : null].filter(Boolean).join(' · ')"></p>
                         <p x-show="registryMatch.reasons?.length" class="text-xs text-emerald-700 mt-1" x-text="'Matched on: ' + window.registryReasonText(registryMatch.reasons)"></p>
                         <template x-if="registryMatch.record.comparison?.length">
-                            <table class="mt-2 w-full text-[11px]">
+                            <table class="mt-2 w-full text-[10.5px]">
                                 <thead class="text-ink-muted"><tr><th class="text-left font-semibold py-1 pr-2">&nbsp;</th><th class="text-left font-semibold py-1 pr-2">Registered as</th><th class="text-left font-semibold py-1 pr-2">In the registry</th><th></th></tr></thead>
                                 <tbody>
                                     <template x-for="c in registryMatch.record.comparison" :key="c.field">
@@ -176,7 +176,7 @@
                         <template x-for="c in registryMatch.claimed" :key="c.ref">
                             <p class="text-xs text-amber-900"><span class="font-semibold" x-text="c.name"></span> <span class="font-mono" x-text="c.ref"></span> belongs to <span class="font-mono" x-text="c.account_no"></span> (<span x-text="c.account_status"></span>) · <span x-text="window.registryReasonText(c.reasons)"></span></p>
                         </template>
-                        <p class="text-[11px] text-amber-800">This may be a second account of the same person, or someone registering as them. Check the ID before approving.</p>
+                        <p class="text-[10.5px] text-amber-800">This may be a second account of the same person, or someone registering as them. Check the ID before approving.</p>
                     </div>
                 </template>
                 <template x-if="registryMatch?.candidates?.length">
@@ -186,10 +186,10 @@
                             <div class="flex flex-wrap items-start gap-3 rounded-xl bg-white border border-slate-200 px-3 py-2.5">
                                 <div class="min-w-0 flex-1">
                                     <p class="text-sm font-semibold text-ink"><span x-text="c.name"></span> <span class="text-xs font-mono text-ink-muted" x-text="c.ref"></span>
-                                        <span class="ml-1 text-[11px] font-semibold rounded-full px-2 py-0.5 ring-1" :class="c.strength === 'strong' ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-amber-50 text-amber-700 ring-amber-200'" x-text="c.strength === 'strong' ? 'Strong match' : 'Possible match'"></span></p>
+                                        <span class="ml-1 text-[10.5px] font-semibold rounded-full px-2 py-0.5 ring-1" :class="c.strength === 'strong' ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-amber-50 text-amber-700 ring-amber-200'" x-text="c.strength === 'strong' ? 'Strong match' : 'Possible match'"></span></p>
                                     <p class="text-xs text-ink-muted" x-text="[c.age != null ? c.age + ' yrs' : null, c.sex, c.household?.label, c.imported_from ? 'imported from ' + c.imported_from.filename : null].filter(Boolean).join(' · ')"></p>
                                     <p class="text-xs text-ink-muted mt-0.5" x-text="window.registryReasonText(c.reasons)"></p>
-                                    <details x-show="c.comparison?.length" class="mt-1 text-[11px]">
+                                    <details x-show="c.comparison?.length" class="mt-1 text-[10.5px]">
                                         <summary class="cursor-pointer text-brand-700">Compare</summary>
                                         <table class="mt-1 w-full">
                                             <tbody>
@@ -218,15 +218,15 @@
             <section class="rounded-2xl border border-slate-200 p-4 space-y-3" x-show="accountDetail?.identity">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <p class="text-xs font-semibold text-ink uppercase tracking-wide flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Identity verification</p>
-                    <span class="inline-flex items-center text-[11px] font-semibold rounded-full px-2 py-0.5 ring-1" :class="identityPillClass(accountDetail?.identity?.status)" x-text="accountDetail?.identity?.status || 'Not checked'"></span>
+                    <span class="inline-flex items-center text-[10.5px] font-semibold rounded-full px-2 py-0.5 ring-1" :class="identityPillClass(accountDetail?.identity?.status)" x-text="accountDetail?.identity?.status || 'Not checked'"></span>
                 </div>
-                <p class="text-[11px] text-ink-muted" x-text="accountDetail?.identity?.note"></p>
+                <p class="text-[10.5px] text-ink-muted" x-text="accountDetail?.identity?.note"></p>
                 <p x-show="accountDetail?.identity?.needs_officer" x-cloak class="text-xs text-rose-700">Revoked earlier: only an officer can restore this identity, whatever a new check says.</p>
 
                 {{-- The latest check, exactly as it found it. --}}
                 <template x-if="accountDetail?.identity?.checks?.length">
                     <div class="rounded-xl bg-slate-50 border border-brand-600/10 p-3 space-y-2" x-data="{ get c() { return accountDetail.identity.checks[0] } }">
-                        <div class="flex flex-wrap items-center gap-2 text-[11px] text-ink-muted">
+                        <div class="flex flex-wrap items-center gap-2 text-[10.5px] text-ink-muted">
                             <span class="font-semibold text-ink">Latest check</span>
                             <span x-text="c.completed_at ? new Date(c.completed_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'not finished'"></span>
                             <span class="font-bold uppercase tracking-wide rounded px-1.5 py-0.5" x-show="c.environment !== 'live'" :class="c.environment === 'sandbox' ? 'bg-amber-100 text-amber-800' : 'bg-violet-100 text-violet-800'" x-text="c.environment === 'sandbox' ? 'Sandbox - not a real check' : 'Simulated - not a real check'"></span>
@@ -237,7 +237,7 @@
                             <div><dt class="text-ink-muted">Liveness</dt><dd class="font-semibold text-ink" x-text="(c.liveness?.status || 'Not run') + (c.liveness?.score != null ? ' (' + c.liveness.score + ')' : '')"></dd></div>
                         </dl>
                         <p x-show="(c.reasons || []).length" class="text-xs text-slate-700" x-text="'Reasons: ' + (c.reasons || []).map(r => window.cvWords(r)).join(', ')"></p>
-                        <p x-show="[...(c.document?.warnings || []), ...(c.face_match?.warnings || []), ...(c.liveness?.warnings || [])].length" class="text-[11px] text-ink-muted" x-text="'Provider warnings: ' + [...(c.document?.warnings || []), ...(c.face_match?.warnings || []), ...(c.liveness?.warnings || [])].join(', ')"></p>
+                        <p x-show="[...(c.document?.warnings || []), ...(c.face_match?.warnings || []), ...(c.liveness?.warnings || [])].length" class="text-[10.5px] text-ink-muted" x-text="'Provider warnings: ' + [...(c.document?.warnings || []), ...(c.face_match?.warnings || []), ...(c.liveness?.warnings || [])].join(', ')"></p>
                         <p x-show="c.error" class="text-xs text-amber-700" x-text="c.error === 'abandoned' ? 'The resident did not finish this check (attempt ' + c.attempts + '). They can start a new one.' : 'Could not run (' + window.cvWords(c.error) + '), attempt ' + c.attempts + '.'"></p>
                         {{-- What the ID says, beside what the account says (2026-10-16):
                              the ID never overwrites the account; a difference
@@ -306,13 +306,13 @@
             <section class="rounded-2xl border border-slate-200 p-4">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <p class="text-xs font-semibold text-ink uppercase tracking-wide flex items-center gap-1.5"><i data-lucide="id-card" class="w-3.5 h-3.5"></i> Valid ID</p>
-                    <span x-show="accountDetail?.valid_id" class="text-[11px] text-ink-muted" x-text="(accountDetail?.valid_id?.id_type || '') + ' · ' + (accountDetail?.valid_id?.status || '')"></span>
+                    <span x-show="accountDetail?.valid_id" class="text-[10.5px] text-ink-muted" x-text="(accountDetail?.valid_id?.id_type || '') + ' · ' + (accountDetail?.valid_id?.status || '')"></span>
                 </div>
                 <p x-show="!accountDetail?.valid_id" class="text-xs text-ink-muted">No ID sent yet. The resident can send one from their profile on the portal or in the app.</p>
                 <div x-show="accountDetail?.valid_id" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <template x-for="part in [['Front', accountDetail?.valid_id?.front], ['Back', accountDetail?.valid_id?.back], ['Selfie', accountDetail?.valid_id?.selfie]]" :key="part[0]">
                         <div class="rounded-xl border border-brand-600/10 bg-slate-50 p-2">
-                            <p class="text-[11px] font-medium text-slate-600 mb-1.5" x-text="part[0]"></p>
+                            <p class="text-[10.5px] font-medium text-slate-600 mb-1.5" x-text="part[0]"></p>
                             <template x-if="part[1] && part[1].url && (part[1].mime || '').startsWith('image/')">
                                 <a :href="part[1].url" target="_blank" rel="noopener"><img :src="part[1].url" :alt="part[0] + ' of the ID'" class="w-full h-32 object-contain rounded-lg bg-white"></a>
                             </template>
@@ -322,7 +322,7 @@
                                     <p x-show="loading" class="text-xs text-ink-muted py-3 text-center">Opening…</p>
                                     <p x-show="failed" x-cloak class="text-xs text-rose-600 py-3 text-center">This file could not be shown here.</p>
                                     <div x-ref="pages"></div>
-                                    <a :href="part[1].url" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-medium text-brand-600 hover:underline px-1 pb-1"><i data-lucide="download" class="w-3 h-3"></i> Download</a>
+                                    <a :href="part[1].url" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[10.5px] font-medium text-brand-600 hover:underline px-1 pb-1"><i data-lucide="download" class="w-3 h-3"></i> Download</a>
                                 </div>
                             </template>
                             <p x-show="part[1] && !part[1].url" class="text-xs leading-snug" :class="part[1]?.scan_status === 'pending' ? 'text-ink-muted' : 'text-rose-600'" x-text="window.fileNotice(part[1])"></p>
@@ -338,13 +338,13 @@
                 <p class="text-xs font-semibold text-ink uppercase tracking-wide flex items-center gap-1.5 mb-3"><i data-lucide="user-round" class="w-3.5 h-3.5"></i> Profile photo</p>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <p class="text-[11px] font-medium text-slate-600 mb-1.5">On the Digital ID</p>
+                        <p class="text-[10.5px] font-medium text-slate-600 mb-1.5">On the Digital ID</p>
                         <img x-show="accountDetail?.photo?.current?.file?.url" :src="accountDetail?.photo?.current?.file?.url" alt="Approved photo" class="w-28 h-28 rounded-xl object-cover border border-slate-200">
                         <p x-show="accountDetail?.photo?.current?.file && !accountDetail?.photo?.current?.file?.url" class="text-xs leading-snug text-rose-600" x-text="window.fileNotice(accountDetail?.photo?.current?.file)"></p>
                         <p x-show="!accountDetail?.photo?.current" class="text-xs text-ink-muted">None yet.</p>
                     </div>
                     <div>
-                        <p class="text-[11px] font-medium text-slate-600 mb-1.5">Waiting for approval</p>
+                        <p class="text-[10.5px] font-medium text-slate-600 mb-1.5">Waiting for approval</p>
                         <img x-show="accountDetail?.photo?.pending?.file?.url" :src="accountDetail?.photo?.pending?.file?.url" alt="New photo" class="w-28 h-28 rounded-xl object-cover border border-amber-300">
                         <p x-show="accountDetail?.photo?.pending?.file && !accountDetail?.photo?.pending?.file?.url" class="text-xs leading-snug" :class="accountDetail?.photo?.pending?.file?.scan_status === 'pending' ? 'text-ink-muted' : 'text-rose-600'" x-text="window.fileNotice(accountDetail?.photo?.pending?.file)"></p>
                         <p x-show="!accountDetail?.photo?.pending" class="text-xs text-ink-muted">Nothing pending.</p>
@@ -420,23 +420,23 @@
                     <div x-show="cmLoading" class="space-y-2" aria-busy="true"><x-ui.skeleton class="h-14" /><x-ui.skeleton class="h-14 opacity-80" /></div>
                     <p x-show="cmFailed" class="text-xs text-rose-700" role="alert">Could not load the messages. <button type="button" class="underline" @click="cmLoad(1)">Try again</button></p>
                     <p x-show="!cmLoading && !cmFailed && !cmRows.length" class="text-xs text-ink-muted">Nothing has been sent to this resident yet.</p>
-                    <p x-show="cmRows.length" class="text-[11px] text-ink-muted" x-text="cmTotal + (cmTotal === 1 ? ' message' : ' messages') + ', newest first'"></p>
+                    <p x-show="cmRows.length" class="text-[10.5px] text-ink-muted" x-text="cmTotal + (cmTotal === 1 ? ' message' : ' messages') + ', newest first'"></p>
                     <ul x-show="cmRows.length" class="divide-y divide-brand-600/[.08]">
                         <template x-for="m in cmRows" :key="m.id">
                             <li class="py-2.5">
                                 <div class="flex flex-wrap items-start gap-2">
                                     <p class="text-sm font-semibold text-ink flex-1 min-w-0 break-words" x-text="m.title"></p>
-                                    <span class="text-[11px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset whitespace-nowrap" :class="m.read ? 'bg-slate-50 text-slate-600 ring-slate-200' : 'bg-sky-50 text-sky-700 ring-sky-200'" x-text="m.read ? 'Read' : 'Not read yet'"></span>
+                                    <span class="text-[10.5px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset whitespace-nowrap" :class="m.read ? 'bg-slate-50 text-slate-600 ring-slate-200' : 'bg-sky-50 text-sky-700 ring-sky-200'" x-text="m.read ? 'Read' : 'Not read yet'"></span>
                                 </div>
                                 <p x-show="m.body" class="text-xs text-slate-700 whitespace-pre-line break-words mt-0.5" x-text="m.body"></p>
-                                <p class="text-[11px] text-ink-muted mt-1" x-text="[when(m.sent_at), m.category ? m.category.charAt(0).toUpperCase() + m.category.slice(1) : null, m.ref].filter(Boolean).join(' · ')"></p>
+                                <p class="text-[10.5px] text-ink-muted mt-1" x-text="[when(m.sent_at), m.category ? m.category.charAt(0).toUpperCase() + m.category.slice(1) : null, m.ref].filter(Boolean).join(' · ')"></p>
                                 <div x-show="(m.deliveries || []).length" class="flex flex-wrap gap-1.5 mt-1.5">
                                     <template x-for="(d, k) in (m.deliveries || [])" :key="k">
-                                        <span class="inline-flex items-center text-[11px] font-medium rounded-full px-2 py-0.5 ring-1 ring-inset break-all" :class="cmTone(d)" x-text="cmLabel(d)"></span>
+                                        <span class="inline-flex items-center text-[10.5px] font-medium rounded-full px-2 py-0.5 ring-1 ring-inset break-all" :class="cmTone(d)" x-text="cmLabel(d)"></span>
                                     </template>
                                 </div>
                                 <template x-for="(d, k) in cmProblems(m)" :key="'p' + k">
-                                    <p class="text-[11px] text-rose-700 mt-1 break-words" x-text="cmChannel(d) + ': ' + d.error"></p>
+                                    <p class="text-[10.5px] text-rose-700 mt-1 break-words" x-text="cmChannel(d) + ': ' + d.error"></p>
                                 </template>
                             </li>
                         </template>

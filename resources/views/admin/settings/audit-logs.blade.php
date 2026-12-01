@@ -70,7 +70,7 @@
                 <x-ui.button variant="secondary" size="sm" icon="file-down" x-show="canExport" x-bind:disabled="exportingPdf || !!dateProblem" @click="exportPdf()"><span x-text="exportingPdf ? 'Exporting…' : 'Export PDF'"></span></x-ui.button>
             </div>
             <p x-show="dateProblem" x-cloak x-text="dateProblem" role="alert" class="{{ $ui['error'] }} mt-2"></p>
-            <p x-show="canExport && total > 10000" x-cloak class="text-[11px] text-ink-muted mt-2">An export holds the newest 10,000 matching entries; narrow the filters for older ones.</p>
+            <p x-show="canExport && total > 10000" x-cloak class="text-[10.5px] text-ink-muted mt-2">An export holds the newest 10,000 matching entries; narrow the filters for older ones.</p>
         </x-ui.card>
 
         <div x-show="loading && !loaded" class="space-y-2" aria-busy="true"><x-ui.skeleton class="h-12" /><x-ui.skeleton class="h-12 opacity-80" /><x-ui.skeleton class="h-12 opacity-60" /></div>
@@ -95,14 +95,14 @@
                             <td class="px-4 py-2.5 text-xs text-ink-muted min-w-[7.5rem] hidden sm:table-cell" x-text="when(log.time) || '—'"></td>
                             <td class="px-4 py-2.5 min-w-[7rem]">
                                 <p class="text-slate-700 font-medium" x-text="log.user || (log.actor_type === 'system' ? 'System' : '—')"></p>
-                                <p class="text-[11px] text-ink-muted" x-show="log.role" x-text="log.role ? log.role.replace(/_/g, ' ') : ''"></p>
+                                <p class="text-[10.5px] text-ink-muted" x-show="log.role" x-text="log.role ? log.role.replace(/_/g, ' ') : ''"></p>
                             </td>
                             <td class="px-4 py-2.5 min-w-[9rem]">
                                 <p class="text-slate-700" x-text="actionLabel(log.action)"></p>
-                                <p class="text-[11px] text-ink-muted lg:hidden break-words" x-text="targetLine(log)"></p>
-                                <p class="text-[11px] text-ink-muted sm:hidden" x-text="when(log.time)"></p>
+                                <p class="text-[10.5px] text-ink-muted lg:hidden break-words" x-text="targetLine(log)"></p>
+                                <p class="text-[10.5px] text-ink-muted sm:hidden" x-text="when(log.time)"></p>
                             </td>
-                            <td class="px-4 py-2.5 hidden md:table-cell"><span class="text-[11px] font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap" x-text="moduleLabel(log.module)"></span></td>
+                            <td class="px-4 py-2.5 hidden md:table-cell"><span class="text-[10.5px] font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap" x-text="moduleLabel(log.module)"></span></td>
                             <td class="px-4 py-2.5 hidden lg:table-cell text-xs text-ink-muted break-words max-w-xs" x-text="targetLine(log)"></td>
                             <td class="px-4 py-2.5 text-right">
                                 <button type="button" @click.stop="show(log)" :aria-label="'Details of ' + actionLabel(log.action) + ', ' + (when(log.time) || '')" class="p-1.5 rounded-lg text-ink-muted hover:text-brand-600 hover:bg-white/70 transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
@@ -124,12 +124,12 @@
         <template x-if="sel">
             <div class="space-y-4">
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
-                    <div><dt class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">When</dt><dd class="text-slate-700" x-text="when(sel.time) || '—'"></dd></div>
-                    <div><dt class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">Person</dt><dd class="text-slate-700 break-words" x-text="actorLine(sel)"></dd></div>
-                    <div><dt class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">Action</dt><dd class="text-slate-700 break-words"><span x-text="actionLabel(sel.action)"></span> <span class="font-mono text-[11px] text-ink-muted" x-text="'(' + sel.action + ')'"></span></dd></div>
-                    <div><dt class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">Module</dt><dd class="text-slate-700" x-text="moduleLabel(sel.module)"></dd></div>
-                    <div class="sm:col-span-2"><dt class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">Record</dt><dd class="text-slate-700 break-words" x-text="targetLine(sel)"></dd></div>
-                    <div x-show="sel.row_count != null"><dt class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">Rows</dt><dd class="text-slate-700" x-text="sel.row_count"></dd></div>
+                    <div><dt class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">When</dt><dd class="text-slate-700" x-text="when(sel.time) || '—'"></dd></div>
+                    <div><dt class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">Person</dt><dd class="text-slate-700 break-words" x-text="actorLine(sel)"></dd></div>
+                    <div><dt class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">Action</dt><dd class="text-slate-700 break-words"><span x-text="actionLabel(sel.action)"></span> <span class="font-mono text-[10.5px] text-ink-muted" x-text="'(' + sel.action + ')'"></span></dd></div>
+                    <div><dt class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">Module</dt><dd class="text-slate-700" x-text="moduleLabel(sel.module)"></dd></div>
+                    <div class="sm:col-span-2"><dt class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">Record</dt><dd class="text-slate-700 break-words" x-text="targetLine(sel)"></dd></div>
+                    <div x-show="sel.row_count != null"><dt class="text-[10.5px] font-semibold uppercase tracking-wide text-ink-muted">Rows</dt><dd class="text-slate-700" x-text="sel.row_count"></dd></div>
                 </dl>
 
                 <div>

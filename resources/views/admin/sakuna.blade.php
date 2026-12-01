@@ -2004,7 +2004,7 @@
     {{-- Full width like every other staff page, no max-width: a 1480px cap
          left an empty band on the right of wide screens (QA 2026-11-18). --}}
     {{-- What an (i) button says, on a press as well as a hover (critique, eighth run). --}}
-    <div x-show="infoTip" x-cloak role="status" class="fixed z-50 w-80 max-w-[calc(100vw-32px)] rounded-xl bg-navy-900 text-white text-[13px] leading-snug px-3 py-2 shadow-float"
+    <div x-show="infoTip" x-cloak role="status" class="fixed z-50 w-80 max-w-[calc(100vw-32px)] rounded-xl bg-navy-900 text-white text-[12.5px] leading-snug px-3 py-2 shadow-float"
         :style="infoTip ? 'top:' + infoTip.top + 'px; left:' + infoTip.left + 'px' : ''" x-text="infoTip?.text || ''"></div>
     {{-- ── Sakuna header (owner's Sakuna Redesign, 2026-11-02) ────────────────
          One white band: the live status and the emergency actions, then the

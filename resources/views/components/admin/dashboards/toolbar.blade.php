@@ -6,7 +6,7 @@
 <div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-col gap-3">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
-            <p class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">{{ $eyebrow }}</p>
+            <p class="text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">{{ $eyebrow }}</p>
             <h3 class="text-xl font-extrabold text-ink leading-tight text-balance" x-text="{{ $title }}"></h3>
             {{ $slot }}
         </div>
@@ -28,6 +28,6 @@
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3">
         <x-admin.dashboards.period-picker />
-        <p class="text-[12.5px] font-semibold text-ink-muted" x-show="data" x-text="periodText"></p>
+        <p class="text-[12px] font-semibold text-ink-muted" x-show="data" x-text="periodText"></p>
     </div>
 </div>

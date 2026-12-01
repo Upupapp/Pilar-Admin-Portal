@@ -110,13 +110,13 @@
 
     <div class="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
         <button type="button" class="doc-toolbar-btn shrink-0" :class="activePanel === 'spacing' ? 'bg-slate-200' : ''" :title="$store.lang.current === 'en' ? 'Adjust spacing between sections' : 'Ayusin ang espasyo sa pagitan ng mga seksyon'" :aria-label="$store.lang.current === 'en' ? 'Adjust spacing between sections' : 'Ayusin ang espasyo sa pagitan ng mga seksyon'" @click="activePanel = activePanel === 'spacing' ? null : 'spacing'">
-            <i data-lucide="move-vertical" class="w-3.5 h-3.5"></i> <span class="text-[11px] font-medium"><x-ui.t fil="Espasyo" en="Spacing" /></span>
+            <i data-lucide="move-vertical" class="w-3.5 h-3.5"></i> <span class="text-[10.5px] font-medium"><x-ui.t fil="Espasyo" en="Spacing" /></span>
         </button>
         <button type="button" class="doc-toolbar-btn shrink-0" :class="activePanel === 'seals' ? 'bg-slate-200' : ''" :title="$store.lang.current === 'en' ? 'Replace or adjust the header seals' : 'Palitan o ayusin ang mga selyo sa header'" :aria-label="$store.lang.current === 'en' ? 'Replace or adjust the header seals' : 'Palitan o ayusin ang mga selyo sa header'" @click="activePanel = activePanel === 'seals' ? null : 'seals'; refreshSealOffsets()">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i> <span class="text-[11px] font-medium"><x-ui.t fil="Mga Selyo sa Header" en="Header Seals" /></span>
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i> <span class="text-[10.5px] font-medium"><x-ui.t fil="Mga Selyo sa Header" en="Header Seals" /></span>
         </button>
         <button type="button" class="doc-toolbar-btn shrink-0" :class="activePanel === 'background' ? 'bg-slate-200' : ''" :title="$store.lang.current === 'en' ? 'Change the paper\'s watermark and background color' : 'Palitan ang watermark at kulay ng papel'" :aria-label="$store.lang.current === 'en' ? 'Change the paper\'s watermark and background color' : 'Palitan ang watermark at kulay ng papel'" @click="activePanel = activePanel === 'background' ? null : 'background'">
-            <i data-lucide="image" class="w-3.5 h-3.5"></i> <span class="text-[11px] font-medium"><x-ui.t fil="Background" en="Background" /></span>
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> <span class="text-[10.5px] font-medium"><x-ui.t fil="Background" en="Background" /></span>
         </button>
 
         {{-- Cancel and Save Changes are in the window's footer, which is always

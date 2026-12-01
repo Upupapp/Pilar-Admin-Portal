@@ -38,9 +38,9 @@
                 <option value="">All categories</option>
                 <template x-for="c in categories" :key="c"><option :value="c" x-text="c"></option></template>
             </select>
-            <p class="text-[11px] text-ink-muted" x-text="countLine"></p>
+            <p class="text-[10.5px] text-ink-muted" x-text="countLine"></p>
         </div>
-        <p x-show="filtering && canEdit" x-cloak class="text-[11px] text-ink-muted">Clear the search and the category to change the order.</p>
+        <p x-show="filtering && canEdit" x-cloak class="text-[10.5px] text-ink-muted">Clear the search and the category to change the order.</p>
         <datalist id="{{ $helpDoc }}-categories"><template x-for="c in categories" :key="c"><option :value="c"></option></template></datalist>
 
         <div class="rounded-2xl border border-brand-600/10 bg-white shadow-card divide-y divide-brand-600/[.08] overflow-hidden">
@@ -49,7 +49,7 @@
                     <div class="flex items-start gap-2 px-3 sm:px-4 py-3">
                         <button type="button" class="flex-1 min-w-0 flex items-start gap-3 text-left rounded-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100" @click="toggle(item)" :aria-expanded="expanded === item.uid ? 'true' : 'false'" :aria-controls="'{{ $helpDoc }}-body-' + item.uid">
                             @if($isFaq)
-                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-ink-muted text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" x-text="indexOf(item) + 1"></span>
+                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-ink-muted text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5" x-text="indexOf(item) + 1"></span>
                             @else
                                 {{-- Keyed on the icon, so a new choice draws a new icon. --}}
                                 <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -58,7 +58,7 @@
                             @endif
                             <span class="flex-1 min-w-0">
                                 <span class="block text-sm font-semibold text-ink" :class="expanded === item.uid ? 'break-words' : 'truncate'" x-text="item.{{ $titleField }} || 'New {{ $noun }}'"></span>
-                                <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-muted">
+                                <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] text-ink-muted">
                                     @if($isFaq)
                                         <span x-text="item.category || 'No category'"></span>
                                     @else
@@ -119,7 +119,7 @@
                             <div class="sm:col-span-2">
                                 <label :for="'tut-url-' + item.uid" class="{{ $ui['label'] }}">Video link</label>
                                 <input :id="'tut-url-' + item.uid" type="url" inputmode="url" x-model="item.url" @input="clearErr(item, 'url')" maxlength="500" placeholder="https://" :disabled="!canEdit" class="{{ $ui['input'] }}">
-                                <p class="text-[11px] text-ink-muted mt-1">The full https:// address of the video.</p>
+                                <p class="text-[10.5px] text-ink-muted mt-1">The full https:// address of the video.</p>
                                 <p x-show="err(item, 'url')" x-text="err(item, 'url')" class="{{ $ui['error'] }}"></p>
                             </div>
                             <div>
@@ -157,7 +157,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3" x-show="canEdit">
             <button type="button" @click="add()" class="inline-flex items-center gap-1.5 text-xs font-medium text-brand-600 hover:underline"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Add a {{ $noun }}</button>
             <div class="flex items-center gap-3">
-                <span x-show="dirty" x-cloak class="text-[11px] font-medium text-amber-700">Unsaved changes</span>
+                <span x-show="dirty" x-cloak class="text-[10.5px] font-medium text-amber-700">Unsaved changes</span>
                 <x-ui.button size="sm" icon="check" x-bind:disabled="saving || !dirty" @click="publish()"><span x-text="saving ? 'Publishing…' : 'Publish'"></span></x-ui.button>
             </div>
         </div>

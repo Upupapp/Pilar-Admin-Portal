@@ -16,11 +16,11 @@
         <div class="space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0">
-                    <p class="text-[11px] font-mono text-ink-muted" x-text="ses.ref"></p>
+                    <p class="text-[10.5px] font-mono text-ink-muted" x-text="ses.ref"></p>
                     <p class="text-base font-bold text-ink" x-text="ses.title || ses.service_name"></p>
                     <p class="text-xs text-ink-muted" x-text="ses.service_name"></p>
                 </div>
-                <span class="text-[11px] font-semibold rounded-full px-2.5 py-0.5 ring-1 ring-inset" :class="ses.status === 'Done' ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : (ses.status === 'Cancelled' ? 'bg-slate-100 text-slate-600 ring-slate-200' : 'bg-indigo-50 text-indigo-700 ring-indigo-200')" x-text="ses.status"></span>
+                <span class="text-[10.5px] font-semibold rounded-full px-2.5 py-0.5 ring-1 ring-inset" :class="ses.status === 'Done' ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : (ses.status === 'Cancelled' ? 'bg-slate-100 text-slate-600 ring-slate-200' : 'bg-indigo-50 text-indigo-700 ring-indigo-200')" x-text="ses.status"></span>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div><dt class="text-ink-muted">Date</dt><dd class="font-semibold text-ink" x-text="day(ses.date)"></dd></div>
@@ -34,13 +34,13 @@
             <p x-show="ses.notes" class="text-xs text-slate-600 whitespace-pre-line" x-text="ses.notes"></p>
 
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5">Facilitators</p>
+                <p class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5">Facilitators</p>
                 <ul class="flex flex-wrap gap-2">
                     <template x-for="(f, fi) in ses.facilitators" :key="fi">
                         <li class="rounded-xl border border-slate-200 bg-white/70 px-3 py-1.5 text-xs">
                             <span class="font-semibold text-ink" x-text="f.name"></span>
                             <span class="text-ink-muted" x-text="' · ' + [f.position, facRole(f.role)].filter(Boolean).join(' · ')"></span>
-                            <span x-show="f.accreditation_no" class="block text-[11px] text-ink-muted" x-text="'DSWD Accreditation No. ' + f.accreditation_no + (f.accreditation_valid_until ? ', valid until ' + day(f.accreditation_valid_until) : '')"></span>
+                            <span x-show="f.accreditation_no" class="block text-[10.5px] text-ink-muted" x-text="'DSWD Accreditation No. ' + f.accreditation_no + (f.accreditation_valid_until ? ', valid until ' + day(f.accreditation_valid_until) : '')"></span>
                         </li>
                     </template>
                 </ul>
@@ -49,7 +49,7 @@
             {{-- Participants --}}
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted">Participants</p>
+                    <p class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Participants</p>
                     <div class="flex flex-wrap gap-2" x-show="sdScheduled() && sdCan('edit')">
                         <x-ui.button size="sm" variant="secondary" icon="list-plus" x-bind:disabled="sdBusy" @click="sdLoadWaiting()">Add waiting cases</x-ui.button>
                         <x-ui.button size="sm" variant="secondary" icon="user-plus" x-bind:disabled="sdBusy" @click="sdWalkIn()">Add a walk-in</x-ui.button>
@@ -58,7 +58,7 @@
                 <p x-show="!ses.participants.length" class="text-xs text-ink-muted">No one is in this session yet.</p>
                 <div x-show="ses.participants.length" class="overflow-x-auto rounded-xl border border-slate-200">
                     <table class="w-full text-xs">
-                        <thead><tr class="bg-slate-50 text-left text-[10.5px] uppercase tracking-wide text-ink-muted">
+                        <thead><tr class="bg-slate-50 text-left text-[10px] uppercase tracking-wide text-ink-muted">
                             <th class="px-3 py-2">Attended</th><th class="px-3 py-2">Name</th><th class="px-3 py-2">Case</th><th class="px-3 py-2 hidden sm:table-cell">Account</th><th class="px-3 py-2">Certificate</th><th class="px-3 py-2"><span class="sr-only">Remove</span></th>
                         </tr></thead>
                         <tbody class="divide-y divide-slate-100">
@@ -70,7 +70,7 @@
                                     <td class="px-3 py-2">
                                         <span class="font-semibold text-ink" x-text="p.name"></span>
                                         <span class="ml-1 text-[10px] font-semibold rounded-full px-1.5 py-0.5" :class="p.role === 'partner' ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-600'" x-text="roleLabel(p.role)"></span>
-                                        <span x-show="ses.status === 'Done' && p.attended === false" class="block text-[10.5px] text-amber-700">Did not attend</span>
+                                        <span x-show="ses.status === 'Done' && p.attended === false" class="block text-[10px] text-amber-700">Did not attend</span>
                                     </td>
                                     <td class="px-3 py-2"><button type="button" x-show="p.request_ref" @click="sdOpenCase(p)" class="font-mono text-brand-600 hover:underline" x-text="p.request_ref"></button></td>
                                     <td class="px-3 py-2 hidden sm:table-cell font-mono text-ink-muted" x-text="p.account_no || '—'"></td>
@@ -96,7 +96,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p x-show="sdScheduled() && sdDirty()" x-cloak class="mt-1.5 text-[11px] text-amber-700">The attendance on screen is not saved yet.</p>
+                <p x-show="sdScheduled() && sdDirty()" x-cloak class="mt-1.5 text-[10.5px] text-amber-700">The attendance on screen is not saved yet.</p>
             </div>
 
             {{-- Add waiting cases --}}
@@ -111,7 +111,7 @@
                             <input type="checkbox" x-model="c._pick" class="mt-0.5 rounded text-brand-600 focus:ring-brand-200">
                             <span class="min-w-0">
                                 <span class="font-semibold text-ink" x-text="[c.applicant || c.citizen, c.partner_name].filter(Boolean).join(' and ')"></span>
-                                <span class="block text-[11px] text-ink-muted" x-text="[c.ref, c.barangay ? 'Brgy. ' + c.barangay : '', c.status, c.submitted ? 'filed ' + day(c.submitted) : ''].filter(Boolean).join(' · ')"></span>
+                                <span class="block text-[10.5px] text-ink-muted" x-text="[c.ref, c.barangay ? 'Brgy. ' + c.barangay : '', c.status, c.submitted ? 'filed ' + day(c.submitted) : ''].filter(Boolean).join(' · ')"></span>
                             </span>
                         </label></li>
                     </template>
@@ -145,7 +145,7 @@
                     <li>The attendance on screen is saved first. Finishing cannot be undone.</li>
                 </ul>
                 <p class="text-xs font-semibold text-emerald-900" x-text="((n, m) => (n === 1 ? '1 case receives' : n + ' cases receive') + ' a certificate; ' + (m === 0 ? 'none waits' : (m === 1 ? '1 case waits' : m + ' cases wait')) + ' for a new session.')(sdCases().filter((c) => c.complete).length, sdCases().filter((c) => !c.complete).length)"></p>
-                <ul class="text-[11px] text-emerald-900 space-y-0.5 max-h-32 overflow-y-auto">
+                <ul class="text-[10.5px] text-emerald-900 space-y-0.5 max-h-32 overflow-y-auto">
                     <template x-for="c in sdCases()" :key="c.ref || c.names.join()">
                         <li x-text="(c.complete ? '✓ ' : '✗ ') + c.names.join(' and ') + (c.ref ? ' (' + c.ref + ')' : '')"></li>
                     </template>
@@ -217,7 +217,7 @@
 
             <fieldset>
                 <legend class="text-xs font-bold text-ink mb-1">Facilitators *</legend>
-                <p class="text-[11px] text-ink-muted mb-2" x-text="sdType(sf.service_key)?.certificate?.signedBy === 'counselor' ? 'The certificate is signed by the counselor: add the DSWD-accredited counselor with the accreditation number.' : 'The certificate lists every facilitator, name and position, as signatories.'"></p>
+                <p class="text-[10.5px] text-ink-muted mb-2" x-text="sdType(sf.service_key)?.certificate?.signedBy === 'counselor' ? 'The certificate is signed by the counselor: add the DSWD-accredited counselor with the accreditation number.' : 'The certificate lists every facilitator, name and position, as signatories.'"></p>
                 <div class="space-y-2">
                     <template x-for="(f, i) in sf.facilitators" :key="i">
                         <div class="rounded-xl border border-slate-200 p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 relative">
@@ -237,7 +237,7 @@
                 </div>
                 <button type="button" @click="sfAdd()" class="mt-2 text-xs font-semibold text-brand-700 hover:underline">Add a facilitator</button>
             </fieldset>
-            <p x-show="sfNeedsAccreditation() && !sfAccredited()" class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">No counselor with an accreditation valid on the session day yet. The session can be scheduled, but it cannot be finished, nor its certificates issued, without one (DSWD MC 01 s. 2019). A counselor takes at most 6 couples a session.</p>
+            <p x-show="sfNeedsAccreditation() && !sfAccredited()" class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[10.5px] text-amber-800">No counselor with an accreditation valid on the session day yet. The session can be scheduled, but it cannot be finished, nor its certificates issued, without one (DSWD MC 01 s. 2019). A counselor takes at most 6 couples a session.</p>
         </div>
     </template>
     <x-slot:footer>

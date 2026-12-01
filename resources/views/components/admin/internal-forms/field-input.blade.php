@@ -48,5 +48,5 @@
             </div>
         </div>
     </template>
-    <p x-show="f.help" x-cloak class="text-[11px] text-ink-muted mt-1" x-text="f.help"></p>
+    <p x-show="f.help" x-cloak class="text-[10.5px] text-ink-muted mt-1" x-text="f.help"></p>
 </div>

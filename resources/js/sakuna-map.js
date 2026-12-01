@@ -571,12 +571,12 @@ function sakunaCommandMap() {
         incidentPopup(m) {
             const when = m.reported ? new Date(m.reported).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
             return popup([
-                [m.title || m.ref, 'font-semibold text-slate-800 text-[13px]'],
+                [m.title || m.ref, 'font-semibold text-slate-800 text-[12.5px]'],
                 [[m.type, severityKey(m.severity)].filter(Boolean).join(' · ')],
                 ['Status: ' + (this.incidentStatusLabel ? this.incidentStatusLabel(m.status) : m.status)],
                 [[m.sitio, m.barangay ? 'Brgy. ' + m.barangay : ''].filter(Boolean).join(', ')],
-                [[m.ref, when].filter(Boolean).join(' · '), 'text-slate-500 font-mono text-[11px]'],
-                [['Citizen Portal', 'Mobile App'].includes(m.source) ? 'Reported by a resident' : '', 'text-sky-800 text-[11px] font-semibold'],
+                [[m.ref, when].filter(Boolean).join(' · '), 'text-slate-500 font-mono text-[10.5px]'],
+                [['Citizen Portal', 'Mobile App'].includes(m.source) ? 'Reported by a resident' : '', 'text-sky-800 text-[10.5px] font-semibold'],
             ], {
                 label: 'Open incident',
                 run: () => {
@@ -590,7 +590,7 @@ function sakunaCommandMap() {
             const people = c.capacity > 0 ? c.individuals + ' of ' + c.capacity + ' people' : c.individuals + ' people';
             const may = this.tabAllowed ? this.tabAllowed('evacuation-centers') : false;
             return popup([
-                [c.name, 'font-semibold text-slate-800 text-[13px]'],
+                [c.name, 'font-semibold text-slate-800 text-[12.5px]'],
                 [c.open ? 'Open, taking evacuees' : 'Not open (' + c.status + ')', c.open ? 'text-emerald-700 font-semibold' : 'text-slate-500 font-semibold'],
                 [[c.address, c.barangay ? 'Brgy. ' + c.barangay : ''].filter(Boolean).join(', ')],
                 [c.open ? 'Now here: ' + people + (c.families ? ', ' + c.families + ' families' : '') : ''],
@@ -731,7 +731,7 @@ function sakunaCentresMap() {
             rows.forEach((c) => {
                 L.marker([Number(c.lat), Number(c.lng)], { icon: centreIcon(c.open), title: c.name, alt: c.name })
                     .bindPopup(() => popup([
-                        [c.name, 'font-semibold text-slate-800 text-[13px]'],
+                        [c.name, 'font-semibold text-slate-800 text-[12.5px]'],
                         [c.open ? this.t('Open now', 'Bukas ngayon') : this.t('Not open', 'Hindi bukas'), c.open ? 'text-emerald-700 font-semibold' : 'text-slate-500 font-semibold'],
                         [[c.address, c.barangay ? 'Brgy. ' + c.barangay : ''].filter(Boolean).join(', ')],
                         [this.distanceLabel(c), 'text-slate-700'],

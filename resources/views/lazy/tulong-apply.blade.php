@@ -13,10 +13,10 @@
     <ol class="grid grid-cols-4 gap-2 mb-5" aria-label="Steps">
         <template x-for="(label, i) in apSteps" :key="i">
             <li class="flex flex-col items-center text-center gap-1" :aria-current="apStep === i + 1 ? 'step' : null">
-                <span class="w-7 h-7 rounded-full grid place-items-center text-[11px] font-bold transition-colors"
+                <span class="w-7 h-7 rounded-full grid place-items-center text-[10.5px] font-bold transition-colors"
                       :class="apStep > i + 1 ? 'bg-emerald-500 text-white' : (apStep === i + 1 ? 'bg-brand-600 text-white ring-4 ring-brand-100' : 'bg-slate-100 text-ink-muted')"
                       x-text="apStep > i + 1 ? '✓' : i + 1"></span>
-                <span class="text-[11px] leading-tight" :class="apStep === i + 1 ? 'text-ink font-semibold' : 'text-ink-muted'" x-text="label"></span>
+                <span class="text-[10.5px] leading-tight" :class="apStep === i + 1 ? 'text-ink font-semibold' : 'text-ink-muted'" x-text="label"></span>
             </li>
         </template>
     </ol>
@@ -49,7 +49,7 @@
                                 <span x-show="p.has_account || p.account_no" class="text-[10px] font-semibold rounded-full px-1.5 py-0.5 bg-emerald-50 text-emerald-700">Has an account</span>
                                 <span x-show="p.individual_ref" class="text-[10px] font-semibold rounded-full px-1.5 py-0.5 bg-slate-100 text-slate-600">Registry</span>
                             </span>
-                            <span class="block text-[11px] text-ink-muted" x-text="pLine(p)"></span>
+                            <span class="block text-[10.5px] text-ink-muted" x-text="pLine(p)"></span>
                         </button>
                     </li>
                 </template>
@@ -106,7 +106,7 @@
         <div class="space-y-4 max-h-[48vh] overflow-y-auto pr-1">
             <template x-for="g in apGroups()" :key="g.category">
                 <fieldset>
-                    <legend class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5" x-text="g.category"></legend>
+                    <legend class="text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-1.5" x-text="g.category"></legend>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <template x-for="t in g.items" :key="t.key">
                             <label class="flex items-start gap-2.5 rounded-xl border px-3 py-2 cursor-pointer transition-colors" :class="apKey === t.key ? 'border-brand-400 bg-brand-50' : 'border-slate-200 hover:border-brand-200'">
@@ -258,7 +258,7 @@
                                 </label>
                             </span>
                         </div>
-                        <div x-show="r.file" x-cloak class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+                        <div x-show="r.file" x-cloak class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px]">
                             <i data-lucide="file-check" class="w-3.5 h-3.5 shrink-0 text-brand-600"></i>
                             <span class="min-w-0 max-w-[16rem] truncate text-slate-700" x-text="r.file?.name"></span>
                             <span class="text-ink-muted" x-text="fileSize(r.file?.size)"></span>
@@ -269,7 +269,7 @@
                         <div x-show="r.state === 'uploading'" x-cloak class="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" :aria-valuenow="r.progress" aria-valuemin="0" aria-valuemax="100" :aria-label="'Uploading ' + r.label">
                             <div class="h-full rounded-full bg-brand-500 transition-all duration-200" :style="'width: ' + r.progress + '%'"></div>
                         </div>
-                        <p x-show="r.error" x-cloak class="mt-1 text-[11px] text-rose-700" role="alert" x-text="r.error"></p>
+                        <p x-show="r.error" x-cloak class="mt-1 text-[10.5px] text-rose-700" role="alert" x-text="r.error"></p>
                     </li>
                 </template>
             </ul>

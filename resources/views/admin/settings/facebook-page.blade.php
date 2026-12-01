@@ -119,7 +119,7 @@
                         </button>
                     </div>
                     <p x-show="fieldError('access_token')" class="{{ $ui['error'] }}" x-text="fieldError('access_token')"></p>
-                    <p class="text-[11px] text-ink-muted mt-1">The server checks it with Facebook before saving and keeps it encrypted. It is never shown again.</p>
+                    <p class="text-[10.5px] text-ink-muted mt-1">The server checks it with Facebook before saving and keeps it encrypted. It is never shown again.</p>
                 </div>
                 <p x-show="connectError" role="alert" class="text-xs text-rose-700" x-text="connectError"></p>
                 <div class="flex flex-wrap items-center gap-2">

@@ -44,7 +44,7 @@
                             <template x-for="s in d.series" :key="s.label">
                                 <div class="w-full first:rounded-b-[4px] last:rounded-t-[8px] transition-[height] duration-[600ms] ease-standard" :style="'height:' + pct(val(s, i)) + '%;background:' + s.color"></div>
                             </template>
-                            <span x-show="total(i)" class="absolute left-1/2 -translate-x-1/2 text-[11px] font-bold text-ink-body tabular-nums" :style="'bottom:' + pct(total(i)) + '%;margin-bottom:4px'" x-text="total(i)"></span>
+                            <span x-show="total(i)" class="absolute left-1/2 -translate-x-1/2 text-[10.5px] font-bold text-ink-body tabular-nums" :style="'bottom:' + pct(total(i)) + '%;margin-bottom:4px'" x-text="total(i)"></span>
                         </div>
                     @else
                         <div class="w-full max-w-[40px] h-full flex items-end justify-center gap-[3px]">
@@ -59,7 +59,7 @@
     </div>
     <div class="mt-2 flex gap-[6px]">
         <template x-for="(l, i) in d.labels" :key="i">
-            <span class="flex-1 min-w-0 text-center text-[11.5px] font-semibold tabular-nums truncate"
+            <span class="flex-1 min-w-0 text-center text-[11px] font-semibold tabular-nums truncate"
                   :class="i === d.labels.length - 1 ? 'text-brand-600 font-bold' : 'text-ink-muted'"
                   x-text="(i % step === 0 || i === d.labels.length - 1) ? text(i) : ''"></span>
         </template>

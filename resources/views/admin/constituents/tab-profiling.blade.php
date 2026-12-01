@@ -61,7 +61,7 @@
                     get d() { return coverageMunicipal?.residents ?? barangayCoverage.reduce((s,b) => s + b.residents, 0) },
                     get pct() { return this.d === 0 ? 0 : Math.round((this.n / this.d) * 100) },
                 }">
-                    <div class="flex justify-between gap-3 text-[13.5px] font-semibold text-ink-body mb-2">
+                    <div class="flex justify-between gap-3 text-[13px] font-semibold text-ink-body mb-2">
                         <span>Residents Profiled</span>
                         <span class="font-semibold text-ink">
                             <span x-text="n.toLocaleString()"></span> / <span x-text="d.toLocaleString()"></span> &mdash;
@@ -78,7 +78,7 @@
                     get d() { return barangayCoverage.reduce((s,b) => s + b.hh, 0) },
                     get pct() { return this.d === 0 ? 0 : Math.round((this.n / this.d) * 100) },
                 }">
-                    <div class="flex justify-between gap-3 text-[13.5px] font-semibold text-ink-body mb-2">
+                    <div class="flex justify-between gap-3 text-[13px] font-semibold text-ink-body mb-2">
                         <span>Households Profiled</span>
                         <span class="font-semibold text-ink">
                             <span x-text="n.toLocaleString()"></span> / <span x-text="d.toLocaleString()"></span> &mdash;
@@ -95,7 +95,7 @@
                     get d() { return barangayCoverage.length },
                     get pct() { return this.d === 0 ? 0 : Math.round((this.n / this.d) * 100) },
                 }">
-                    <div class="flex justify-between gap-3 text-[13.5px] font-semibold text-ink-body mb-2">
+                    <div class="flex justify-between gap-3 text-[13px] font-semibold text-ink-body mb-2">
                         <span>Barangays &ge; 80% Complete</span>
                         <span class="font-semibold text-ink">
                             <span x-text="n"></span> / <span x-text="d"></span> &mdash;
@@ -108,7 +108,7 @@
                 </div>
             </div>
 
-            <p class="text-[11px] text-ink-muted mt-auto pt-2 border-t border-brand-600/10" x-data="{ today: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) }">
+            <p class="text-[10.5px] text-ink-muted mt-auto pt-2 border-t border-brand-600/10" x-data="{ today: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) }">
                 <i data-lucide="info" class="w-3 h-3 inline -mt-0.5 mr-0.5"></i>
                 Data as of <span x-text="today"></span>. Figures are computed live from resident, household and barangay-profiling records.
             </p>
@@ -146,14 +146,14 @@
             <table class="min-w-full divide-y divide-brand-600/[.08] text-sm">
                 <thead class="bg-well/70">
                     <tr>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Barangay</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Residents Profiled</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Households Profiled</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap w-32">Coverage %</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Last Visit</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Assigned Encoder</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Status</th>
-                        <th class="px-4 py-3 text-left text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Barangay</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">Residents Profiled</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Households Profiled</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap w-32">Coverage %</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Last Visit</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">Assigned Encoder</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Status</th>
+                        <th class="px-4 py-3 text-left text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-600/[.08]">
@@ -212,7 +212,7 @@
 
                             {{-- Status chip --}}
                             <td class="px-4 py-3 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ring-1"
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-medium ring-1"
                                       :class="{
                                           'text-emerald-700 bg-emerald-50 ring-emerald-200': b.status === 'Complete',
                                           'text-blue-700 bg-blue-50 ring-blue-200': b.status === 'In Progress',
@@ -226,7 +226,7 @@
                             <td class="px-4 py-3 text-left whitespace-nowrap">
                                 <button
                                     @click="goToBarangayResidents(b.name)"
-                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 ring-1 ring-brand-200 transition"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[10.5px] font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 ring-1 ring-brand-200 transition"
                                     :title="'View residents in Brgy. ' + b.name"
                                 >
                                     <i data-lucide="users" class="w-3 h-3"></i> View residents

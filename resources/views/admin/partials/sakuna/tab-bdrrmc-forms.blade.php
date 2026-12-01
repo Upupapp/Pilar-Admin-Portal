@@ -214,7 +214,7 @@
                     </span>
                     <div class="flex-grow min-w-0">
                         <p class="text-xs font-semibold tracking-[.06em] uppercase text-[#5F6B80]">{{ $f['code'] }}</p>
-                        <p class="sk-b text-[13px] leading-snug text-pretty">{{ $f['name'] }}</p>
+                        <p class="sk-b text-[12.5px] leading-snug text-pretty">{{ $f['name'] }}</p>
                         <p class="sk-sub text-pretty">{{ $f['desc'] }}</p>
                     </div>
                     <button
@@ -565,7 +565,7 @@
                     <div class="overflow-x-auto rounded-xl border border-slate-200">
                         <table class="w-full text-xs">
                             <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10.5px]">
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px]">
                                     <th class="px-2 py-2 text-left font-semibold text-ink-muted">No.</th>
                                     <template x-for="c in viewColumns()" :key="c.key"><th class="px-2 py-2 text-left font-semibold text-ink-muted align-bottom" x-text="c.label"></th></template>
                                     <th x-show="viewing.form === 'evacuees'" class="px-2 py-2 text-center font-semibold text-ink-muted align-bottom">Total M</th>

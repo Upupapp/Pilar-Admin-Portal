@@ -61,7 +61,7 @@
             placeholder="{{ $placeholderFil ?? $placeholderEn }}"
             class="w-full min-w-0 bg-transparent border-0 p-0 text-sm text-ink placeholder:text-ink-faint focus:ring-0 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         >
-        <kbd x-show="!q" class="hidden lg:grid place-items-center w-5 h-5 rounded-md bg-white/70 text-[11px] font-semibold text-ink-faint shadow-[0_1px_0_rgb(29_71_214/.12)] shrink-0" aria-hidden="true">/</kbd>
+        <kbd x-show="!q" class="hidden lg:grid place-items-center w-5 h-5 rounded-md bg-white/70 text-[10.5px] font-semibold text-ink-faint shadow-[0_1px_0_rgb(29_71_214/.12)] shrink-0" aria-hidden="true">/</kbd>
     </label>
     @if($mobile)
         <button type="button" x-show="phoneSearch" x-cloak @click="phoneSearch = false; open = false" class="md:hidden w-11 h-11 rounded-2xl grid place-items-center text-ink-muted hover:text-ink hover:bg-slate-100 shrink-0" :aria-label="$store.lang?.current === 'en' ? 'Close search' : 'Isara ang paghahanap'">
@@ -86,7 +86,7 @@
     >
         <template x-for="(it, i) in results" :key="it.group + '|' + it.href + '|' + i">
             <div>
-                <p x-show="i === 0 || results[i - 1].group !== it.group" class="px-4 pt-2.5 pb-1 text-[11px] font-bold uppercase tracking-[.07em] text-ink-faint" x-text="groupLabel(it.group)"></p>
+                <p x-show="i === 0 || results[i - 1].group !== it.group" class="px-4 pt-2.5 pb-1 text-[10.5px] font-bold uppercase tracking-[.07em] text-ink-faint" x-text="groupLabel(it.group)"></p>
                 <a
                     :href="it.href"
                     role="option"

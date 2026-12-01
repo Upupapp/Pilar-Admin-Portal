@@ -23,22 +23,22 @@
         <table class="w-full text-sm">
             <thead>
                 <tr class="bg-well/70">
-                    <th class="text-left px-4 py-3 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
+                    <th class="text-left px-4 py-3 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
                         Resident
                     </th>
-                    <th class="text-left px-4 py-3 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">
+                    <th class="text-left px-4 py-3 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden xl:table-cell">
                         Barangay / Sitio
                     </th>
-                    <th class="text-left px-4 py-3 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">
+                    <th class="text-left px-4 py-3 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap hidden 2xl:table-cell">
                         Household
                     </th>
-                    <th class="text-left px-4 py-3 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
+                    <th class="text-left px-4 py-3 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
                         Record
                     </th>
-                    <th class="text-left px-4 py-3 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
+                    <th class="text-left px-4 py-3 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
                         Status
                     </th>
-                    <th class="text-left px-4 py-3 text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
+                    <th class="text-left px-4 py-3 text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] whitespace-nowrap">
                         Actions
                     </th>
                 </tr>

@@ -19,7 +19,7 @@
                 <option value="on">Active</option>
                 <option value="off">Switched off</option>
             </select>
-            <p class="text-[11px] text-ink-muted shrink-0" x-show="loaded" x-text="plural(rows.length, 'office', 'offices') + ' · ' + activeCount + ' active' + (offCount ? ' · ' + offCount + ' switched off' : '')"></p>
+            <p class="text-[10.5px] text-ink-muted shrink-0" x-show="loaded" x-text="plural(rows.length, 'office', 'offices') + ' · ' + activeCount + ' active' + (offCount ? ' · ' + offCount + ' switched off' : '')"></p>
             <x-ui.button size="sm" icon="plus" x-show="canCreate" @click="create()" class="shrink-0">Add office</x-ui.button>
         </div>
         <div class="{{ $ui['note'] }}">
@@ -47,16 +47,16 @@
                         <tr class="hover:bg-white/60 transition-colors">
                             <td class="px-4 py-3 min-w-[10rem]">
                                 <p class="text-slate-700 font-medium" x-text="o.name"></p>
-                                <p class="text-[11px] text-ink-muted" x-text="o.short ? 'Short name: ' + o.short : 'No short name'"></p>
-                                <p class="text-[11px] text-ink-muted sm:hidden" x-text="plural(o.staff, 'staff account', 'staff accounts') + ' · ' + plural(o.services, 'service', 'services')"></p>
-                                <p class="text-[11px] text-ink-muted md:hidden" x-text="headLine(o)"></p>
-                                <p class="text-[11px] font-semibold sm:hidden" :class="o.active ? 'text-emerald-700' : 'text-slate-500'" x-text="o.active ? 'Active' : 'Switched off'"></p>
+                                <p class="text-[10.5px] text-ink-muted" x-text="o.short ? 'Short name: ' + o.short : 'No short name'"></p>
+                                <p class="text-[10.5px] text-ink-muted sm:hidden" x-text="plural(o.staff, 'staff account', 'staff accounts') + ' · ' + plural(o.services, 'service', 'services')"></p>
+                                <p class="text-[10.5px] text-ink-muted md:hidden" x-text="headLine(o)"></p>
+                                <p class="text-[10.5px] font-semibold sm:hidden" :class="o.active ? 'text-emerald-700' : 'text-slate-500'" x-text="o.active ? 'Active' : 'Switched off'"></p>
                             </td>
                             <td class="px-4 py-3 hidden md:table-cell text-xs" :class="o.head ? 'text-slate-700' : 'text-ink-muted'" x-text="headLine(o)"></td>
                             <td class="px-4 py-3 hidden sm:table-cell text-right tabular-nums text-slate-700" x-text="o.staff"></td>
                             <td class="px-4 py-3 hidden sm:table-cell text-right tabular-nums text-slate-700" x-text="o.services"></td>
                             <td class="px-4 py-3 hidden sm:table-cell">
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset whitespace-nowrap" :class="o.active ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-slate-100 text-slate-600 ring-slate-200'">
+                                <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold rounded-full px-2 py-0.5 ring-1 ring-inset whitespace-nowrap" :class="o.active ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-slate-100 text-slate-600 ring-slate-200'">
                                     <span class="w-1.5 h-1.5 rounded-full" :class="o.active ? 'bg-emerald-500' : 'bg-slate-400'"></span>
                                     <span x-text="o.active ? 'Active' : 'Switched off'"></span>
                                 </span>

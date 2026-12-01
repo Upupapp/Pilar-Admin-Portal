@@ -8,7 +8,7 @@
     <x-ui.card class="h-full flex flex-col gap-3.5">
         <div class="flex items-center justify-between gap-3">
             <h3 class="text-lg font-extrabold text-ink">Needs your action</h3>
-            <span x-show="shownInbox.length" x-cloak class="h-[26px] px-2.5 rounded-full clay-gold inline-flex items-center text-[12.5px] font-extrabold tabular-nums" x-text="Number(inboxTotal).toLocaleString('en-PH') + ' waiting'"></span>
+            <span x-show="shownInbox.length" x-cloak class="h-[26px] px-2.5 rounded-full clay-gold inline-flex items-center text-[12px] font-extrabold tabular-nums" x-text="Number(inboxTotal).toLocaleString('en-PH') + ' waiting'"></span>
         </div>
         <div x-show="!inboxReady" class="space-y-3 py-1">
             @for ($i = 0; $i < 3; $i++)
@@ -24,18 +24,18 @@
                         <i :data-lucide="inboxIcon(item)" class="w-[18px] h-[18px]"></i>
                     </span>
                     <span class="min-w-0 flex-1">
-                        <span class="block text-[14px] font-bold text-ink leading-snug" x-text="item.label"></span>
-                        <span x-show="item.sublabel" class="block text-[12.5px] text-ink-muted leading-snug" x-text="item.sublabel"></span>
+                        <span class="block text-[13px] font-bold text-ink leading-snug" x-text="item.label"></span>
+                        <span x-show="item.sublabel" class="block text-[12px] text-ink-muted leading-snug" x-text="item.sublabel"></span>
                     </span>
-                    <span class="shrink-0 min-w-[30px] h-7 px-2 rounded-[10px] grid place-items-center text-[13.5px] font-extrabold tabular-nums" :class="inboxTone(item).pill" x-text="Number(item.count).toLocaleString('en-PH')"></span>
+                    <span class="shrink-0 min-w-[30px] h-7 px-2 rounded-[10px] grid place-items-center text-[13px] font-extrabold tabular-nums" :class="inboxTone(item).pill" x-text="Number(item.count).toLocaleString('en-PH')"></span>
                 </a>
             </template>
             <div x-show="!shownInbox.length" class="flex-1 surface-pressed rounded-2xl px-4 py-5 text-center grid place-content-center">
                 <span class="mx-auto mb-2 w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center"><i data-lucide="circle-check" class="w-5 h-5"></i></span>
-                <p class="text-[14.5px] font-bold text-ink">Nothing waiting on you.</p>
-                <p class="mt-1 text-[12.5px] text-ink-muted">New work shows here as soon as it comes in.</p>
+                <p class="text-[13.5px] font-bold text-ink">Nothing waiting on you.</p>
+                <p class="mt-1 text-[12px] text-ink-muted">New work shows here as soon as it comes in.</p>
             </div>
         </div>
-        <p x-show="inboxReady && shownInbox.length" x-cloak class="text-[12.5px] text-ink-muted">New work shows here as soon as it comes in.</p>
+        <p x-show="inboxReady && shownInbox.length" x-cloak class="text-[12px] text-ink-muted">New work shows here as soon as it comes in.</p>
     </x-ui.card>
 </div>
