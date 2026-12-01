@@ -103,16 +103,18 @@
             >
                 <div class="px-4 py-3 border-b border-brand-600/10">
                     <p class="text-sm font-bold text-ink" x-text="$store.session.account?.name ?? 'Guest Preview'"></p>
-                    <p class="text-xs text-ink-muted font-mono" x-text="$store.session.account?.id ?? 'No account selected'"></p>
-                    <span
-                        x-show="$store.session.account"
-                        x-cloak
-                        class="inline-flex items-center gap-1 text-[10.5px] font-semibold rounded-full px-2 py-0.5 mt-1.5"
-                        :class="$store.session.account?.scope === 'Municipal' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
-                    >
-                        <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5"></i>
-                        <span x-text="$store.session.scopePill()"></span>
-                    </span>
+                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                        <p class="text-xs text-ink-muted font-mono truncate min-w-0" x-text="$store.session.account?.id ?? 'No account selected'"></p>
+                        <span
+                            x-show="$store.session.account"
+                            x-cloak
+                            class="inline-flex items-center gap-1 text-[10.5px] font-semibold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap"
+                            :class="$store.session.account?.scope === 'Municipal' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
+                        >
+                            <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5"></i>
+                            <span x-text="$store.session.scopePill()"></span>
+                        </span>
+                    </div>
                 </div>
                 <a href="#" @click.prevent="open = false; $dispatch('open-my-profile')" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ink-body hover:bg-white/60 transition-colors">
                     <i data-lucide="user" class="w-4 h-4 text-ink-muted"></i>My Profile
