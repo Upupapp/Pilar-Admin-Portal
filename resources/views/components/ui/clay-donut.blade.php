@@ -3,22 +3,23 @@
      the chart palette, largest slice first, unless keepColors (a severity scale
      whose colours mean something). Hovering a slice or its legend row lifts it;
      the centre then shows that row's count and share. --}}
-@props(['rows', 'totalLabel' => 'Total', 'empty' => 'No data yet.', 'keepColors' => false])
+@props(['rows', 'totalLabel' => 'Total', 'empty' => 'No data yet.', 'keepColors' => false, 'side' => false])
+{{-- side: the legend beside the doughnut from sm up, for a short card. --}}
 
-<div x-data="clayDonut({{ $keepColors ? '{ keep: true }' : '' }})" x-effect="draw({{ $rows }})" @mouseleave="hover = null" {{ $attributes->merge(['class' => 'flex flex-col items-center gap-5']) }}>
-    <div class="relative w-[200px] max-w-full aspect-square">
+<div x-data="clayDonut({{ $keepColors ? '{ keep: true }' : '' }})" x-effect="draw({{ $rows }})" @mouseleave="hover = null" {{ $attributes->merge(['class' => $side ? 'flex-1 flex flex-col sm:flex-row items-center justify-center gap-5' : 'flex-1 flex flex-col items-center justify-center gap-5']) }}>
+    <div class="relative max-w-full aspect-square shrink-0 {{ $side ? 'w-[168px]' : 'w-[200px]' }}">
         <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible" aria-hidden="true">
             <circle cx="100" cy="100" r="81" fill="none" stroke="rgb(23 102 196 / .08)" stroke-width="31"></circle>
             <g x-ref="segs"></g>
         </svg>
-        <div class="absolute inset-[42px] rounded-full surface-pressed grid place-items-center text-center pointer-events-none">
+        <div class="absolute {{ $side ? 'inset-[35px]' : 'inset-[42px]' }} rounded-full surface-pressed grid place-items-center text-center pointer-events-none">
             <div class="px-2 min-w-0">
                 <p class="text-[30px] font-extrabold leading-none tracking-[-.02em] text-ink tabular-nums" x-text="(hover !== null && rows[hover] ? rows[hover].value : total).toLocaleString()"></p>
                 <p class="mt-1.5 text-xs font-semibold leading-tight text-ink-muted" x-text="hover !== null && rows[hover] ? rows[hover].label + ' · ' + pct(rows[hover]) + '%' : @js($totalLabel)">{{ $totalLabel }}</p>
             </div>
         </div>
     </div>
-    <div class="w-full space-y-1">
+    <div class="w-full space-y-1 {{ $side ? 'sm:flex-1 sm:min-w-0' : '' }}">
         <template x-for="(row, i) in rows" :key="row.label">
             <div
                 class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all duration-200 cursor-default"

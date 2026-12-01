@@ -13,10 +13,12 @@
     {{-- First on the page: a keyboard or screen-reader user jumps past the navigation (WCAG 2.4.1, 2026-10-17). --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-200">Skip to content</a>
     {{-- Clay design (STYLE_GUIDE §2): the full-height shell stays (pop-ups and
-         the Dokyu print path depend on it) on a washed canvas. <main> reaches
+         the Dokyu print path depend on it) on a light canvas with the layered
+         background curves behind everything (redesign 2026-12). <main> reaches
          back over the shell's padding so the cards' shadows have a gutter
          inside the scroll area instead of being cut at its edges. --}}
-    <div class="flex h-screen overflow-hidden canvas-washed gap-5 p-4 lg:p-5" x-data="{ collapsed: false, mobileOpen: false }">
+    <div class="relative isolate flex h-screen overflow-hidden canvas-washed gap-5 p-4 lg:p-5" x-data="{ collapsed: false, mobileOpen: false }">
+        <x-ui.canvas-sheets />
         <x-admin.sidebar :active="$active" />
         <x-admin.my-profile />
 

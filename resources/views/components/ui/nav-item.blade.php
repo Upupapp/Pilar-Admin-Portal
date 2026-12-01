@@ -1,17 +1,21 @@
 @props(['href' => '#', 'icon', 'label', 'labelEn' => null, 'active' => false, 'badge' => null, 'badgeBind' => null, 'badgeTitle' => null, 'dense' => false, 'moduleKey' => null, 'showIf' => null])
 
-{{-- Clay design (STYLE_GUIDE §2): 40px items. The active one is blue clay whose
-     shadow falls straight down, so the scrolling nav cannot clip it sideways.
-     `dense` is still accepted; every sidebar item now has the same size. --}}
+{{-- Light glass sidebar (redesign 2026-12): 40px items. The active one is a
+     pale blue pill with a 3px blue bar on its left edge; the rest are ink text
+     that darkens on hover. `dense` is still accepted; every item is one size. --}}
 <a
     href="{{ $href }}"
-    class="group relative flex items-center gap-3 min-h-[40px] px-3.5 rounded-2xl font-semibold text-[14.5px] transition-all duration-200
-        {{ $active ? 'clay-blue font-bold shadow-[0_2px_6px_-3px_rgb(47_98_245/.3)]' : 'text-sidebar-text hover:bg-white/[.07] hover:text-white' }}"
+    @if($active) aria-current="page" @endif
+    class="group relative flex items-center gap-3 min-h-[40px] px-3 rounded-[14px] text-[14px] transition-colors duration-200
+        {{ $active ? 'bg-brand-100 text-brand-700 font-bold' : 'text-ink-body font-semibold hover:bg-white/80 hover:text-ink' }}"
     :class="collapsed && 'justify-center px-0'"
     :title="collapsed ? (($store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label))) : ''"
     @if($showIf) x-show="{{ $showIf }}" x-cloak @elseif($moduleKey) x-show="$store.session.can('{{ $moduleKey }}')" x-cloak @endif
 >
-    <i data-lucide="{{ $icon }}" class="w-[18px] h-[18px] shrink-0 {{ $active ? 'text-white' : 'text-sidebar-text group-hover:text-white' }} transition-colors"></i>
+    @if($active)
+        <span aria-hidden="true" class="absolute left-0 top-[9px] bottom-[9px] w-[3px] rounded-r-[3px] bg-brand-600"></span>
+    @endif
+    <i data-lucide="{{ $icon }}" class="w-[18px] h-[18px] shrink-0 {{ $active ? 'text-brand-700' : 'text-ink-muted group-hover:text-ink' }} transition-colors"></i>
     <span x-show="!collapsed" x-transition.opacity.duration.150ms class="truncate" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</span>
     {{-- badgeBind: a live count (an Alpine expression), hidden while it is
          unknown or zero. A count is a yellow clay pill, active or not. --}}

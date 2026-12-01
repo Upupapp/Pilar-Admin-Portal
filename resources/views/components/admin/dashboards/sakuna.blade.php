@@ -63,7 +63,7 @@
                         </p>
                     </x-ui.card>
 
-                    <x-ui.card class="xl:col-span-2">
+                    <x-ui.card class="flex flex-col xl:col-span-2">
                         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                             <h3 class="text-lg font-extrabold text-ink">Response pipeline</h3>
                             <span class="text-[12.5px] font-semibold text-ink-muted">Where each incident is now</span>
@@ -115,15 +115,15 @@
                                 <h3 class="text-lg font-extrabold text-ink">Incidents over time</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="(charts.trend || []).length > 62 ? 'By week' : 'By day'"></span>
                             </div>
-                            <x-ui.clay-trend class="my-auto" data="trend" label="Incidents reported in each day or week of the period" />
+                            <x-ui.clay-trend class="flex-1 flex flex-col justify-center" data="trend" label="Incidents reported in each day or week of the period" />
                         </x-ui.card>
-                        <x-ui.card class="flex-1" x-show="lists.feed">
+                        <x-ui.card class="flex flex-col flex-1" x-show="lists.feed">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                                 <h3 class="text-lg font-extrabold text-ink">Latest from the field</h3>
                                 <a href="{{ route('admin.sakuna.incidents') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                             </div>
-                            <div>
-                                <template x-for="(f, i) in feed" :key="i">
+                            <div class="flex-1 flex flex-col justify-between">
+                                <template x-for="(f, i) in feed.slice(0, 6)" :key="i">
                                     <a :href="'{{ route('admin.sakuna.incidents') }}?ref=' + encodeURIComponent(f.incident || '')" class="flex items-start gap-3 px-1 py-3 hover:bg-white/40 rounded-xl" :class="i && 'border-t border-brand-600/[.09]'">
                                         <span class="w-[38px] h-[38px] rounded-full bg-rose-50 text-rose-600 grid place-items-center shrink-0"><i data-lucide="radio" class="w-[17px] h-[17px]"></i></span>
                                         <span class="min-w-0">
@@ -138,16 +138,16 @@
                         </x-ui.card>
                     </div>
                     <div class="xl:col-span-2 flex flex-col gap-5">
-                        <x-ui.card x-show="has('incidents_open')">
+                        <x-ui.card class="flex flex-col" x-show="has('incidents_open')">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">Incidents by type</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="plural(k.incidents_in_period, 'report', 'reports') + ' in the period'"></span>
                             </div>
                             <x-ui.clay-donut rows="typeRows" total-label="Incidents" empty="No incidents reported in this period." />
                         </x-ui.card>
-                        <x-ui.card class="flex-1" x-show="charts.by_barangay">
+                        <x-ui.card class="flex flex-col flex-1" x-show="charts.by_barangay">
                             <h3 class="text-lg font-extrabold text-ink mb-4">Incidents by barangay</h3>
-                            <x-ui.clay-bars rows="barangayRows" tone="rose" empty="No incidents reported in this period." />
+                            <x-ui.clay-bars rows="barangayRows.slice(0, 6)" tone="rose" empty="No incidents reported in this period." />
                         </x-ui.card>
                     </div>
                 </div>
@@ -167,7 +167,7 @@
                      relief by barangay; the families' needs over the reports. --}}
                 <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
                     <div x-show="has('centers_open') || has('relief_released')" class="flex flex-col gap-5" :class="(needs || operationalReports.length) ? 'xl:col-span-3' : 'xl:col-span-5'">
-                        <x-ui.card x-show="has('centers_open')">
+                        <x-ui.card class="flex flex-col" x-show="has('centers_open')">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">Evacuation centre occupancy</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted">Persons inside / capacity</span>
@@ -179,7 +179,7 @@
                             </div>
                         </x-ui.card>
 
-                        <x-ui.card x-show="has('relief_released')" class="flex-1">
+                        <x-ui.card x-show="has('relief_released')" class="flex flex-col flex-1">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">Relief by barangay</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="num(k.relief_released) + ' released in the period'"></span>
@@ -189,7 +189,7 @@
 
                     </div>
                     <div x-show="needs || operationalReports.length" class="flex flex-col gap-5" :class="(has('centers_open') || has('relief_released')) ? 'xl:col-span-2' : 'xl:col-span-5'">
-                        <x-ui.card x-show="needs">
+                        <x-ui.card class="flex flex-col" x-show="needs">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                                 <h3 class="text-lg font-extrabold text-ink">Family support needs</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="needs ? plural(needs.persons, 'evacuee', 'evacuees') : ''"></span>
@@ -216,7 +216,7 @@
                     </div>
                 </div>
 
-                <x-ui.card x-show="(charts.damage_by_sector || []).length">
+                <x-ui.card class="flex flex-col" x-show="(charts.damage_by_sector || []).length">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Damage by sector</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Estimated cost of the reports in the period</span>

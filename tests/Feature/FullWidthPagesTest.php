@@ -23,13 +23,15 @@ class FullWidthPagesTest extends TestCase
     {
         $dash = $this->source('resources/views/admin/dashboard.blade.php');
         $cond = "\$store.session.can('constituents') || \$store.session.can('dokyu') || \$store.session.can('tulong')";
-        $this->assertStringContainsString('<p class="text-[14.5px] text-ink-body" x-show="'.$cond.'">Live counts, updated as they change.</p>', $dash);
+        // Redesign 2026-12: the "Live counts" line is gone; the report button
+        // shares the tabs row.
+        $this->assertStringNotContainsString('Live counts, updated as they change.', $dash);
         $this->assertStringContainsString('<div x-show="'.$cond.'" class="grid gap-4 grid-cols-2', $dash);
-        // The requests row only with Dokyu or Tulong (18 Nov: a residents-only
+        // The requests cards only with Dokyu or Tulong (18 Nov: a residents-only
         // account read "No open requests" forever beside one stretched tile).
-        $this->assertStringContainsString('<div x-show="hasCounts" class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $dash);
-        // A row of one card spans the page: Needs your action alone is not held to two fifths.
-        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $dash);
+        $this->assertStringContainsString('<div x-show="hasCounts" x-cloak class="md:col-span-2 xl:col-span-8">', $dash);
+        // A row of one card spans the page: Needs your action alone takes the whole row.
+        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'md:col-span-2 xl:col-span-4 xl:row-span-2' : 'md:col-span-2 xl:col-span-12'\" />", $dash);
     }
 
 }

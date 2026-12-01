@@ -1,4 +1,4 @@
-@props(['title' => 'Welcome', 'image' => 'pilar-aerial.jpg', 'fullscreen' => false, 'langSwitch' => true])
+@props(['title' => 'Welcome', 'image' => 'pilar-aerial.jpg', 'fullscreen' => false, 'langSwitch' => true, 'variant' => 'default'])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -7,10 +7,63 @@
     <title>{{ $title }} — Pilar LGU Portal</title>
     <link rel="icon" href="{{ asset('images/pilar/pilar-seal-64.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if ($variant === 'signin')
+        {{-- The loading screen shows once per session: skip it before first paint on a return visit. --}}
+        <script>try { if (sessionStorage.getItem('pilar.splash') === '1') document.documentElement.classList.add('splash-seen'); } catch (e) {}</script>
+    @endif
 </head>
 <body class="h-full font-sans antialiased {{ $fullscreen ? 'overflow-hidden' : '' }}">
     {{-- First on the page: a keyboard or screen-reader user jumps past the navigation (WCAG 2.4.1, 2026-10-17). --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-200"><span x-text="$store.lang.current === 'en' ? 'Skip to content' : 'Lumaktaw sa nilalaman'">Lumaktaw sa nilalaman</span></a>
+    @if ($variant === 'signin')
+    {{-- The sign-in (redesign 2026-12): the loading screen first, then the
+         photo on the left and a light panel on the right with the form, the
+         seal's flag stripe and the layered background curves. --}}
+    <x-ui.splash />
+    <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
+        <div class="hidden lg:flex flex-1 relative overflow-hidden">
+            <img
+                src="{{ asset('images/pilar/' . $image) }}"
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover object-[center_30%]"
+            >
+            <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_18_46/0)_26%,rgb(0_18_46/.72)_52%,rgb(0_18_46/.94)_74%,rgb(0_18_46/.97)_100%)]" aria-hidden="true"></div>
+            <div class="absolute inset-x-0 bottom-0 h-1 seal-stripe" aria-hidden="true"></div>
+
+            <div class="relative z-10 mt-auto w-full px-14 pt-12 pb-[52px] text-white">
+                <div class="flex items-center gap-4 animate-fade-up">
+                    <img src="{{ asset('images/pilar/pilar-seal.png') }}" class="w-20 h-20 p-[3px] rounded-full bg-white object-cover shrink-0" alt="Municipality of Pilar seal">
+                    <div>
+                        <p class="text-2xl font-bold leading-tight">Municipality of Pilar</p>
+                        <p class="mt-1 text-[15px] font-medium text-white/90">Province of Sorsogon</p>
+                    </div>
+                </div>
+                <p class="mt-7 max-w-[540px] font-display text-3xl leading-[1.375] animate-fade-up" style="animation-delay: 80ms">One platform for every resident, family, and frontliner of Pilar.</p>
+                <p class="mt-3 max-w-[460px] text-[15px] leading-relaxed text-white/80 animate-fade-up" style="animation-delay: 120ms">Request documents, follow up assistance programs, and stay informed on municipal announcements — all in one place.</p>
+                <p class="mt-[22px] pt-[18px] border-t border-white/20 text-[13px] text-white/75 animate-fade-up" style="animation-delay: 160ms">49 barangays · 76,900+ residents · LGU Digital Platform</p>
+            </div>
+        </div>
+
+        <div class="signin relative isolate w-full lg:w-[min(560px,42vw)] lg:min-w-[440px] shrink-0 flex flex-col justify-between gap-8 px-6 py-10 sm:px-14 bg-[#f5f8fc] {{ $fullscreen ? 'h-full overflow-y-auto scrollbar-thin' : '' }}">
+            <x-ui.canvas-sheets variant="panel" />
+            <div class="absolute inset-x-0 top-0 h-1 seal-stripe" aria-hidden="true"></div>
+
+            <div class="w-full max-w-[400px] mx-auto">
+                <p class="text-[15px] font-bold text-ink">Pilar Admin Portal</p>
+                <p class="mt-0.5 text-[12.5px] text-ink-muted">Municipality of Pilar · Sorsogon</p>
+            </div>
+
+            <main id="main-content" tabindex="-1" class="focus:outline-none w-full max-w-[400px] mx-auto">
+                {{ $slot }}
+            </main>
+
+            <div class="w-full max-w-[400px] mx-auto flex items-start gap-3 rounded-[14px] bg-[#f1f6fc] border border-[#dde7f3] px-4 py-3.5">
+                <span class="w-8 h-8 rounded-[10px] bg-brand-100 text-brand-600 grid place-items-center shrink-0"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+                <p class="text-[13px] leading-relaxed text-ink-body"><strong class="font-bold text-ink">No account yet?</strong> Personnel accounts cannot self-register. Contact the ICT Office for access.</p>
+            </div>
+        </div>
+    </div>
+    @else
     <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex" x-data="{ time: '' }" x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000)">
         <div class="hidden lg:flex lg:w-[46%] relative overflow-hidden shrink-0">
             <img
@@ -71,6 +124,8 @@
             </main>
         </div>
     </div>
+
+    @endif
 
     <x-ui.toast-container />
 </body>

@@ -7,7 +7,7 @@
      from md up, for a card as wide as the page. --}}
 @props(['rows', 'empty' => 'Nothing to show yet.', 'valueSuffix' => '', 'tone' => 'brand', 'columns' => false])
 
-<div {{ $attributes->merge(['class' => $columns ? 'grid gap-x-8 gap-y-3.5 md:grid-cols-2' : 'space-y-3.5']) }}>
+<div {{ $attributes->merge(['class' => $columns ? 'grid gap-x-8 gap-y-3.5 md:grid-cols-2' : 'flex-1 flex flex-col justify-between gap-3.5']) }}>
     <template x-for="row in ({{ $rows }})" :key="row.key ?? row.label">
         <div>
             <div class="flex items-center justify-between gap-3 mb-1.5">
@@ -26,5 +26,8 @@
             <p x-show="row.sub" class="mt-1 text-[12px] text-ink-muted tabular-nums" x-text="row.sub"></p>
         </div>
     </template>
-    <p x-show="!({{ $rows }}).length" class="py-6 text-center text-sm text-ink-muted">{{ $empty }}</p>
+    <div x-show="!({{ $rows }}).length" class="my-auto py-6 text-center">
+        <span aria-hidden="true" class="mx-auto mb-2 w-10 h-10 rounded-full bg-brand-100 text-brand-600 grid place-items-center"><i data-lucide="chart-column" class="w-5 h-5"></i></span>
+        <p class="text-sm font-semibold text-ink-muted">{{ $empty }}</p>
+    </div>
 </div>

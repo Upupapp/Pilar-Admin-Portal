@@ -31,91 +31,128 @@
                 <div x-show="has('papeles_to_verify')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.papeles')" label="Papeles to verify" valueBind="num(k.papeles_to_verify)" icon="folder-open" color="gold" sublabelBind="num(k.papeles_verified) + ' verified in the period'" :delay="200" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-admin.dashboards.action-list />
-
-                <x-ui.card>
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
+            {{-- The redesign (2026-12): how well the records are evidenced on the
+                 left; what was added, what is wrong and who lives here on the right. --}}
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-[18px]">
+                <x-ui.card class="xl:col-span-4 flex flex-col gap-3">
+                    <div>
                         <h3 class="text-lg font-extrabold text-ink">Record verification</h3>
-                        <span class="text-[12.5px] font-semibold text-ink-muted">How well each record is evidenced</span>
+                        <p class="text-[13px] text-ink-muted">How well each record is evidenced</p>
                     </div>
                     <x-ui.clay-donut rows="ladderRows" total-label="Records" empty="No resident records yet." :keep-colors="true" />
+                    <p class="rounded-2xl surface-pressed-sm px-3.5 py-3 text-[12.5px] leading-relaxed text-ink-body"><strong class="text-ink">Four levels of evidence.</strong> Verified records carry a checked ID; Partially Verified hold some proof; For Validation wait on a staff check; Unverified were self-declared.</p>
                 </x-ui.card>
 
-                <x-ui.card x-show="(charts.coverage_by_barangay || []).length">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
-                        <h3 class="text-lg font-extrabold text-ink">Profiling by barangay</h3>
-                        <span class="text-[12.5px] font-semibold text-ink-muted">Lowest first</span>
-                    </div>
-                    <x-ui.clay-bars rows="coverageRows" empty="No profiling figures yet." />
-                </x-ui.card>
+                <div class="xl:col-span-8 flex flex-col gap-[18px]">
+                    <x-ui.card class="flex flex-col gap-3">
+                        <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+                            <div>
+                                <h3 class="text-lg font-extrabold text-ink">Residents and accounts added</h3>
+                                <p class="text-[13px] text-ink-muted">Each of the last twelve months</p>
+                            </div>
+                            <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-body">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#2a82e0]"></span>Residents</span>
+                                <span x-show="charts.trend && charts.trend.accounts_registered" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#a78bfa]"></span>Portal accounts</span>
+                            </p>
+                        </div>
+                        <x-ui.clay-columns class="min-h-[220px]" data="trendColumns" label="Residents added and portal accounts registered in each of the last twelve months" />
+                    </x-ui.card>
 
-                <x-ui.card x-show="!(charts.coverage_by_barangay || []).length && charts.demographics">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
-                        <h3 class="text-lg font-extrabold text-ink">Residents</h3>
-                        <span class="text-[12.5px] font-semibold text-ink-muted" x-text="plural(demo.people, 'person', 'persons')"></span>
+                    <div class="flex-1 grid gap-[18px] md:grid-cols-2">
+                        <x-ui.card class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="text-lg font-extrabold text-ink">Data quality issues</h3>
+                                <a href="{{ $people }}?tab=data-quality" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
+                            </div>
+                            <p class="flex items-baseline gap-2"><span class="text-[30px] font-extrabold leading-none text-rose-600 tabular-nums" x-text="num(dqTotal)"></span><span class="text-[13px] text-ink-muted">open, by type</span></p>
+                            <x-ui.clay-bars rows="dqRows.slice(0, 5)" tone="rose" empty="No open data quality issues." />
+                        </x-ui.card>
+
+                        <x-ui.card class="flex flex-col gap-3" x-show="charts.demographics">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="text-lg font-extrabold text-ink">Residents</h3>
+                                <span class="text-[12.5px] font-semibold text-ink-muted" x-text="plural(demo.people, 'person', 'persons')"></span>
+                            </div>
+                            <div x-show="demo.sex.length" role="img" :aria-label="demo.sex.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-7 rounded-full overflow-hidden text-[12px] font-bold text-white">
+                                <template x-for="r in demo.sex" :key="r.label">
+                                    <div class="min-w-[44px] flex items-center px-2.5 whitespace-nowrap overflow-hidden" :style="'flex:' + r.value + ';background:' + r.color" x-text="r.label + ' ' + num(r.value)"></div>
+                                </template>
+                            </div>
+                            <div class="flex-1 grid grid-cols-2 gap-2">
+                                <template x-for="r in demo.sectors.slice(0, 6)" :key="r.label">
+                                    <div class="rounded-2xl surface-pressed-sm px-3 py-2 flex flex-col justify-center">
+                                        <p class="text-[11.5px] text-ink-muted truncate" x-text="r.label"></p>
+                                        <p class="text-[17px] font-extrabold text-ink tabular-nums" x-text="num(r.value)"></p>
+                                    </div>
+                                </template>
+                            </div>
+                        </x-ui.card>
                     </div>
-                    <x-ui.clay-donut rows="demo.sex" total-label="Residents" empty="No residents on record yet." :keep-colors="true" />
-                </x-ui.card>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="flex flex-col xl:col-span-3">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                        <h3 class="text-lg font-extrabold text-ink">Residents and accounts added</h3>
-                        <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-500"></span>Residents</span>
-                            <span x-show="charts.trend && charts.trend.accounts_registered" class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Accounts</span>
-                        </p>
+            {{-- One height for the three (redesign 2026-12): a long list scrolls in its card. --}}
+            <div class="grid gap-[18px] grid-cols-[repeat(auto-fit,minmax(300px,1fr))] xl:auto-rows-[460px]">
+                <x-ui.card class="flex flex-col" x-show="(charts.coverage_by_barangay || []).length">
+                    <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 mb-3">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-ink">Profiling by barangay</h3>
+                            <p class="text-[13px] text-ink-muted">Lowest first</p>
+                        </div>
+                        <a href="{{ route('admin.resident-profiling') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="trend" label="Residents added and portal accounts registered in each of the last twelve months" />
+                    <x-ui.clay-bars class="min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5" rows="coverageRows" empty="No profiling figures yet." />
                 </x-ui.card>
-                <x-ui.card class="xl:col-span-2">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
-                        <h3 class="text-lg font-extrabold text-ink">Data quality issues by type</h3>
-                        <a href="{{ $people }}?tab=data-quality" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
-                    </div>
-                    <x-ui.clay-bars rows="dqRows" tone="orange" empty="No open data quality issues." />
-                </x-ui.card>
-            </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-ui.card x-show="lists.to_review">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
+                <x-ui.card class="flex flex-col gap-2" x-show="lists.to_review">
+                    <div class="flex items-center justify-between gap-3">
                         <h3 class="text-lg font-extrabold text-ink">Profiles to review</h3>
                         <a href="{{ $people }}?tab=registry&verification=For%20Validation" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <div>
+                    <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col">
                         <template x-for="(r, i) in toReview" :key="r.ref">
-                            <a :href="'{{ $people }}?ref=' + encodeURIComponent(r.ref)" class="flex items-center justify-between gap-3 px-1 py-2.5 rounded-xl hover:bg-white/40" :class="i && 'border-t border-brand-600/[.09]'">
-                                <span class="min-w-0">
+                            <a :href="'{{ $people }}?ref=' + encodeURIComponent(r.ref)" class="flex-1 flex items-center gap-3 px-1 py-2.5 rounded-xl hover:bg-white/40" :class="i && 'border-t border-brand-600/[.09]'">
+                                <span class="w-9 h-9 rounded-full grid place-items-center shrink-0 text-[12px] font-extrabold bg-brand-100 text-brand-700" x-text="initials(r.name)"></span>
+                                <span class="min-w-0 flex-1">
                                     <span class="block text-[14px] font-bold text-ink truncate" x-text="r.name"></span>
-                                    <span class="block text-[12px] text-ink-muted" x-text="r.ref + ' · Brgy. ' + r.barangay"></span>
+                                    <span class="block text-[12px] text-ink-muted truncate" x-text="'Brgy. ' + r.barangay + ' · ' + r.ref"></span>
                                 </span>
-                                <span class="shrink-0 text-[12px] font-semibold text-ink-muted" x-text="'Since ' + shortDate(r.since)"></span>
+                                <span class="shrink-0 text-[12px] font-semibold text-ink-muted" x-text="shortDate(r.since)"></span>
                             </a>
                         </template>
-                        <p x-show="!toReview.length" class="py-6 text-center text-sm text-ink-muted">No profile waits for review.</p>
+                        <div x-show="!toReview.length" class="flex-1 grid place-content-center py-6 text-center text-sm text-ink-muted">No profile waits for review.</div>
                     </div>
                 </x-ui.card>
 
-                <x-ui.card x-show="lists.dq_mine">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
+                <x-ui.card class="flex flex-col gap-2" x-show="lists.dq_mine">
+                    <div class="flex items-center justify-between gap-3">
                         <h3 class="text-lg font-extrabold text-ink">Your data issues</h3>
                         <a href="{{ $people }}?tab=data-quality&mine=1" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <div>
+                    <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col">
                         <template x-for="(r, i) in dqMine" :key="r.ref">
-                            <div class="px-1 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
-                                <p class="text-[14px] font-bold text-ink leading-snug" x-text="r.type"></p>
-                                <p class="text-[12.5px] text-ink-body break-words" x-text="r.description"></p>
-                                <p class="text-[11.5px] text-ink-faint mt-0.5" x-text="[r.ref, r.severity, r.barangay ? 'Brgy. ' + r.barangay : null, r.status].filter(Boolean).join(' · ')"></p>
+                            <div class="flex-1 flex items-start gap-3 px-1 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
+                                <span class="w-9 h-9 rounded-xl grid place-items-center shrink-0 bg-rose-50 text-rose-600"><i data-lucide="triangle-alert" class="w-[18px] h-[18px]"></i></span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-[14px] font-bold text-ink leading-snug" x-text="r.type"></span>
+                                    <span class="block text-[12.5px] text-ink-body break-words" x-text="r.description"></span>
+                                    <span class="block text-[11.5px] text-ink-faint mt-0.5" x-text="[r.ref, r.barangay ? 'Brgy. ' + r.barangay : null, r.status].filter(Boolean).join(' · ')"></span>
+                                </span>
+                                <span x-show="r.severity" class="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold" :class="severityPill(r.severity)" x-text="r.severity"></span>
                             </div>
                         </template>
-                        <p x-show="!dqMine.length" class="py-6 text-center text-sm text-ink-muted">No data issue is assigned to you.</p>
+                        <div x-show="!dqMine.length" class="flex-1 grid place-content-center py-6 text-center">
+                            <span class="mx-auto mb-2 w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center"><i data-lucide="circle-check" class="w-5 h-5"></i></span>
+                            <span class="text-sm font-semibold text-ink-muted">No data issue is assigned to you.</span>
+                        </div>
                     </div>
                 </x-ui.card>
+            </div>
 
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-[18px]">
+                <div class="fit-row flex flex-col">
+                    <x-admin.dashboards.action-list />
+                </div>
                 <x-admin.dashboards.activity />
             </div>
         </div>

@@ -1,5 +1,5 @@
 {{-- LGU personnel sign-in: the entry point of the Pilar Administrative Portal. --}}
-<x-layouts.guest title="LGU Personnel Login" image="pilar-mayon-road.jpg" fullscreen :lang-switch="false">
+<x-layouts.guest title="LGU Personnel Login" image="pilar-mayon-road.jpg" fullscreen :lang-switch="false" variant="signin">
     <div
         x-data="{
             barangayNames: [],
@@ -95,17 +95,11 @@
         }"
     >
 
-        <div class="flex items-center justify-between animate-fade-up">
-            <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-card">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-navy-700 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-1">
-                <i data-lucide="lock" class="w-3 h-3"></i> Restricted Access
-            </span>
-        </div>
-
-        <h1 class="text-xl font-semibold text-ink mt-3 animate-fade-up" style="animation-delay: 40ms">LGU Personnel Login</h1>
-        <p class="text-ink-muted text-sm mt-1 animate-fade-up" style="animation-delay: 60ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password.' : 'Signing in to ' + (scope === 'Municipal' ? 'Municipal-wide access.' : 'Brgy. ' + scope + '.')))"></p>
+        {{-- Option A (redesign 2026-12): a large title and one line under it;
+             the portal's name, the flag stripe and the ICT Office note are in
+             the panel around the form. --}}
+        <h1 class="text-[30px] font-extrabold leading-[1.15] tracking-[-.02em] text-ink animate-fade-up">LGU Personnel Login</h1>
+        <p class="mt-2 text-[15px] leading-normal text-ink-muted animate-fade-up" style="animation-delay: 40ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password. Restricted to LGU personnel.' : 'Signing in to ' + (scope === 'Municipal' ? 'Municipal-wide access.' : 'Brgy. ' + scope + '.')))"></p>
 
 
         <!-- Step 1: choose access scope (informational only — the server returns the account's real scope) -->
@@ -142,7 +136,7 @@
         </div>
 
         <!-- Step 2: credentials -->
-        <div x-show="step === 'credentials'" x-cloak x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="mt-5">
+        <div x-show="step === 'credentials'" x-cloak x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="mt-7">
             <button
                 type="button" x-show="scope" x-cloak @click="step = 'scope'; scope = ''; scopeSearch = ''"
                 class="w-full flex items-center justify-between gap-2 rounded-2xl border border-navy-200 bg-navy-50/60 px-3.5 py-2.5 text-left hover:bg-navy-50 transition-colors mb-3.5 animate-fade-up"
@@ -160,7 +154,7 @@
                 </div>
 
                 <div class="animate-fade-up" style="animation-delay: 80ms" x-data="passwordField">
-                    <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+                    <label for="password" class="block mb-1.5">Password</label>
                     <div class="relative">
                         <i data-lucide="lock" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-ink-muted pointer-events-none"></i>
                         <input
@@ -183,7 +177,7 @@
 
                 <button
                     type="submit"
-                    class="btn-shine w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gradient-to-b from-navy-800 to-navy-900 text-white py-3.5 text-sm font-medium select-none shadow-card hover:shadow-card-hover transition-all duration-[160ms] ease-standard focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-300 active:duration-[80ms] active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none animate-fade-up"
+                    class="btn-shine w-full mt-6 inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[15px] font-bold select-none transition-colors duration-[160ms] ease-standard focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 active:duration-[80ms] active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none animate-fade-up"
                     style="animation-delay: 120ms"
                     :disabled="loading"
                 >
@@ -213,7 +207,7 @@
 
                 <button
                     type="submit"
-                    class="btn-shine w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gradient-to-b from-navy-800 to-navy-900 text-white py-3.5 text-sm font-medium select-none shadow-card hover:shadow-card-hover transition-all duration-[160ms] ease-standard disabled:opacity-50 disabled:pointer-events-none"
+                    class="btn-shine w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-[15px] font-bold select-none transition-colors duration-[160ms] ease-standard disabled:opacity-50 disabled:pointer-events-none"
                     :disabled="loading"
                 >
                     <svg x-show="loading" x-cloak class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -229,8 +223,5 @@
             </form>
         </div>
 
-        <p class="text-center text-xs text-ink-muted mt-4">
-            Personnel accounts cannot self-register — contact the ICT Office for access.
-        </p>
     </div>
 </x-layouts.guest>

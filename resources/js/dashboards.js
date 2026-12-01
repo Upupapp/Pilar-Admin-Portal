@@ -552,6 +552,20 @@ export function deptDashboard() {
                 ],
             };
         },
+        /** The twelve months as pairs of columns (redesign 2026-12): received pale, served solid. */
+        get trendColumns() {
+            const t = this.trend;
+            const mon = (l) => { const m = /^(\d{4})-(\d{2})/.exec(String(l)); return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) : String(l); };
+            return { labels: t.labels.map(mon), series: t.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#1766c4' : '#bcdcfb' })) };
+        },
+        /** An overdue case's status as a coloured pill. */
+        statusPill(status) {
+            const s = String(status || '');
+            if (/Requirement|Returned|Resubmit/.test(s)) return 'bg-amber-50 text-amber-700';
+            if (/Approval|Ready|Release/.test(s)) return 'bg-orange-50 text-orange-700';
+            if (/Screening|Submitted|Verification/.test(s)) return 'bg-brand-50 text-brand-700';
+            return 'bg-violet-50 text-violet-700';
+        },
         get barangays() { return this.subjects?.barangays?.length ? this.subjects.barangays : (this.data?.by_barangay || []).map((r) => r.barangay).sort(); },
         reports() {
             return (this.catalog?.reports || []).filter((r) => r.kind === 'department');
@@ -718,6 +732,12 @@ export function brgyDashboard() {
                 ].filter(Boolean),
             };
         },
+        /** The twelve months as columns (redesign 2026-12): certificates teal, assistance amber. */
+        get trendColumns() {
+            const t = this.trend;
+            const mon = (l) => { const m = /^(\d{4})-(\d{2})/.exec(String(l)); return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) : String(l); };
+            return { labels: t.labels.map(mon), series: t.series.map((x) => ({ label: x.label, values: x.values, color: x.label === 'Assistance completed' ? '#f59e0b' : '#14b8a6' })) };
+        },
         reports() {
             return (this.catalog?.reports || []).filter((r) => r.kind === 'barangay' && r.can_view);
         },
@@ -883,6 +903,15 @@ const AREAS = {
             return t ? twoSeries(t.months || [], { label: 'Residents added', values: t.residents_added }, t.accounts_registered ? { label: 'Accounts registered', values: t.accounts_registered } : null) : { labels: [], series: [] };
         },
         get dqRows() { return bars((this.charts.dq_by_type || []).filter((r) => r.count > 0).map((r) => ({ label: r.type, value: r.count, tone: 'orange' }))); },
+        /** The twelve months as pairs of columns (redesign 2026-12): residents brand, accounts violet. */
+        get trendColumns() {
+            const t = this.trend;
+            const mon = (l) => { const m = /^(\d{4})-(\d{2})/.exec(String(l)); return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) : String(l); };
+            return { labels: t.labels.map(mon), series: t.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#a78bfa' : '#2a82e0' })) };
+        },
+        get dqTotal() { return (this.charts.dq_by_type || []).reduce((n, r) => n + (r.count || 0), 0); },
+        initials(name) { const w = String(name || '').split(/\s+/).filter((x) => /^[A-Za-zÑñ]{2,}/.test(x)); return ((w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() || '?'; },
+        severityPill(sev) { return { High: 'bg-rose-50 text-rose-700', Medium: 'bg-amber-50 text-amber-700', Low: 'bg-slate-100 text-ink-body' }[sev] || 'bg-slate-100 text-ink-body'; },
         get demo() { return demographics(this.charts.demographics); },
         get toReview() { return this.lists.to_review || []; },
         get dqMine() { return this.lists.dq_mine || []; },
@@ -910,12 +939,40 @@ const AREAS = {
         get officeRows() { return bars((this.charts.open_by_office || []).filter((r) => r.open > 0).map((r) => ({ label: r.office, value: r.open }))); },
         get barangayRows() {
             const key = this.brgyTab;
-            return bars((this.charts.open_by_barangay || []).map((r) => ({ label: 'Brgy. ' + r.barangay, value: (key === 'dokyu' ? r.dokyu : key === 'tulong' ? r.tulong : r.open) || 0 })).filter((r) => r.value > 0));
+            return bars((this.charts.open_by_barangay || []).map((r) => ({ label: 'Brgy. ' + r.barangay, value: (key === 'dokyu' ? r.dokyu : key === 'tulong' ? r.tulong : r.open) || 0 })).filter((r) => r.value > 0).sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)));
         },
         get readyList() { return this.lists.ready_to_claim || []; },
         get appointments() { return this.lists.appointments_today || []; },
         requestUrl(r) { return (r.type === 'tulong' ? '/admin/assistance-requests' : '/admin/document-requests') + '?ref=' + encodeURIComponent(r.ref); },
         since: shortDate,
+        // The redesign's rows (2026-12): initials in a round chip, how long a
+        // request has waited to be claimed, and the time of an appointment.
+        initials(name) { const w = String(name || '').split(/\s+/).filter((x) => /^[A-Za-zÑñ]{2,}/.test(x)); return ((w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() || '?'; },
+        chipTone(i) { return ['bg-brand-100 text-brand-700', 'bg-amber-100 text-amber-800', 'bg-violet-100 text-violet-700', 'bg-teal-100 text-teal-700'][i % 4]; },
+        waited(iso) {
+            const d = iso ? new Date(String(iso).slice(0, 10) + 'T00:00:00+08:00') : null;
+            if (!d || Number.isNaN(d.getTime())) return { text: '', tone: '' };
+            const days = Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+            return { text: days === 0 ? 'Today' : (days === 1 ? '1 day' : days + ' days'), tone: days >= 4 ? 'bg-rose-50 text-rose-700' : (days >= 2 ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700') };
+        },
+        apptTime(t) {
+            const m = /^(\d{1,2}):(\d{2})/.exec(String(t || ''));
+            if (!m) return String(t || '');
+            const h = Number(m[1]);
+            return ((h % 12) || 12) + ':' + m[2] + ' ' + (h < 12 ? 'AM' : 'PM');
+        },
+        apptTone(status) {
+            const s = String(status || '').toLowerCase();
+            if (s.includes('complet') || s.includes('done')) return { dot: 'bg-emerald-500', pill: 'bg-emerald-50 text-emerald-700' };
+            if (s.includes('check')) return { dot: 'bg-brand-500', pill: 'bg-brand-50 text-brand-700' };
+            if (s.includes('confirm') || s.includes('next')) return { dot: 'bg-amber-500', pill: 'bg-amber-50 text-amber-700' };
+            if (s.includes('cancel') || s.includes('no show') || s.includes('missed')) return { dot: 'bg-rose-500', pill: 'bg-rose-50 text-rose-700' };
+            return { dot: 'bg-slate-400', pill: 'bg-slate-100 text-ink-body' };
+        },
+        get channelTotal() { return this.channels.reduce((n, r) => n + r.value, 0); },
+        channelText(label) {
+            return { Online: 'Online, through the resident app', 'Walk-in': 'Walk-in, filed at the desk', Referral: 'Referred by another office', 'Imported past records': 'Imported from paper forms', 'Recorded after the fact': 'Recorded after the fact' }[label] || label;
+        },
     },
 };
 

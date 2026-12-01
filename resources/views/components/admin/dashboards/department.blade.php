@@ -3,7 +3,9 @@
      by who was helped, what is overdue, and its printed reports. Counted by
      GET /admin/dashboard/department; a department account sees its own office
      only. Inside the Dashboard page's dashboardHost (subjects, catalog). --}}
-<div x-data="deptDashboard()" class="flex flex-col gap-[22px]">
+<div x-data="deptDashboard()" class="flex flex-col gap-[22px]"
+    x-effect="$dispatch('dashboard-download-ready', !!(summary && data))"
+    @dashboard-download.window="summary && data && print('dept_summary')">
 
     <div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
@@ -36,9 +38,8 @@
             <x-admin.dashboards.period-picker />
             <div class="flex flex-wrap items-center gap-3">
                 <p class="text-[12.5px] font-semibold text-ink-muted" x-show="data" x-text="data ? 'Period: ' + data.period.label : ''"></p>
-                {{-- The Summary Report: this dashboard on paper, with its graphs,
-                     as narrowed now; preview, then PDF, Excel or print. --}}
-                <x-ui.button icon="file-down" x-show="summary && data" x-cloak @click="print('dept_summary')">Download Report</x-ui.button>
+                {{-- The Summary Report (this dashboard on paper) is the Download
+                     Report button on the tabs row above (redesign 2026-12). --}}
             </div>
         </div>
         {{-- Narrow the dashboard and its reports (2026-10-28): one program,
@@ -122,33 +123,33 @@
                 {{-- Program bars on the left; age and stage stacked on the right,
                      so neither column is left with an empty band (UI check, 1 Dec). --}}
                 <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <x-ui.card class="xl:col-span-3">
+                    <x-ui.card class="fit-row flex flex-col xl:col-span-3">
                         <div class="mb-4">
                             <h3 class="text-lg font-extrabold text-ink">Assistance by program</h3>
                             <p class="text-[12.5px] text-ink-muted">Completed assistance in the period</p>
                         </div>
-                        <x-ui.clay-bars rows="programRows" empty="No assistance completed in this period." />
+                        <x-ui.clay-bars class="min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5" rows="programRows" empty="No assistance completed in this period." />
                     </x-ui.card>
 
                     <div class="xl:col-span-2 flex flex-col gap-5">
-                        <x-ui.card>
+                        <x-ui.card class="flex flex-col">
                             <div class="mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">People served by age</h3>
                                 <p class="text-[12.5px] text-ink-muted" x-text="hasDokyu ? 'Everyone served, assistance and documents' : 'Age on the day each was served'"></p>
                             </div>
                             <x-ui.clay-bars rows="ageRows" tone="gold" x-show="demo.people" />
-                            <p x-show="!demo.people" class="py-6 text-center text-sm text-ink-muted">No one served in this period.</p>
+                            <p x-show="!demo.people" class="flex-1 grid place-content-center py-6 text-center text-sm text-ink-muted">No one served in this period.</p>
                             <p class="mt-3 text-[11.5px] text-ink-faint" x-show="demo.unknownAge" x-text="plural(demo.unknownAge, 'person', 'persons') + ' with no birth date on record'"></p>
                         </x-ui.card>
 
-                        <x-ui.card class="flex-1">
+                        <x-ui.card class="flex-1 flex flex-col">
                             <div class="flex items-center justify-between gap-3 mb-3">
                                 <h3 class="text-lg font-extrabold text-ink">Applications by stage</h3>
                                 <a href="{{ route('admin.assistance-requests') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
                             </div>
-                            <div class="flex flex-col gap-2.5">
+                            <div class="flex-1 flex flex-col gap-2.5">
                                 <template x-for="s in tulongStages" :key="s.key">
-                                    <a :href="s.href" class="flex items-center gap-3 rounded-2xl border px-3.5 py-3 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-100" :class="s.box">
+                                    <a :href="s.href" class="flex-1 flex items-center gap-3 rounded-2xl border px-3.5 py-3 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-100" :class="s.box">
                                         <span class="w-9 h-9 rounded-full grid place-items-center shrink-0" :class="s.chip"><i :data-lucide="s.icon" class="w-[18px] h-[18px]"></i></span>
                                         <span class="flex-1 min-w-0">
                                             <span class="block text-[14px] font-bold text-ink leading-tight" x-text="s.label"></span>
@@ -183,10 +184,12 @@
                 <div x-show="!hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Processing time" valueBind="k.avg_working_days === null || k.avg_working_days === undefined ? '—' : (k.avg_working_days < 0.5 ? 'Same day' : k.avg_working_days + (k.avg_working_days == 1 ? ' day' : ' days'))" icon="calendar-clock" color="slate" sublabel="Average, filing to release" :delay="200" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            {{-- One height for the three (redesign 2026-12): a long list scrolls
+                 inside its card instead of stretching its neighbours. --}}
+            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] xl:auto-rows-[480px]">
                 <x-admin.dashboards.action-list x-show="isHome" />
 
-                <x-ui.card>
+                <x-ui.card class="fit-row flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Where the open cases are</h3>
                         {{-- All of the office's open cases, or the officer's own (pipeline_mine). --}}
@@ -196,73 +199,85 @@
                         </div>
                     </div>
                     <p x-show="pipeline.length" class="-mt-2 mb-3 flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Waiting on the office</p>
-                    <x-ui.clay-bars rows="pipeline" empty="No open cases." />
+                    <x-ui.clay-bars class="min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5" rows="pipeline" empty="No open cases." />
                 </x-ui.card>
 
                 {{-- Heads: who carries the open cases (by_assignee, sent to one who assigns). --}}
-                <x-ui.card x-show="data.by_assignee">
+                <x-ui.card class="flex flex-col" x-show="data.by_assignee">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Team workload</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Open cases per officer</span>
                     </div>
-                    <x-ui.clay-bars rows="team" empty="No open cases." />
+                    <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col">
+                        <x-ui.clay-bars rows="team" empty="No open cases." />
+                    </div>
                 </x-ui.card>
             </div>
 
             <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-ui.card>
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
+                {{-- Who was served (redesign 2026-12): sex as one split bar with its
+                     legend above, then age group and sector as matching bar lists
+                     side by side, so the card reads as one block. --}}
+                <x-ui.card class="flex flex-col gap-4">
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                         <h3 class="text-lg font-extrabold text-ink">Who was served</h3>
-                        <span class="text-[12.5px] font-semibold text-ink-muted" x-text="num(demo.people) + (demo.people === 1 ? ' person' : ' persons')"></span>
+                        <span class="inline-flex items-center min-h-6 px-2.5 rounded-full surface-pressed-sm text-xs font-semibold text-ink-body" x-text="num(demo.people) + (demo.people === 1 ? ' person' : ' persons')"></span>
                     </div>
-                    <x-ui.clay-donut rows="demo.sex" total-label="Persons" empty="No one served in this period." :keep-colors="true" />
-                    {{-- The age groups are under "People served by age" for an office with Tulong. --}}
-                    <div class="mt-5 grid gap-4" :class="!hasTulong && 'sm:grid-cols-2'">
-                        <div x-show="!hasTulong">
-                            <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-2">Age group</p>
-                            <template x-for="a in demo.ages" :key="a.label">
-                                <div class="mb-2">
-                                    <div class="flex justify-between text-[13px]"><span class="text-ink-body" x-text="a.label"></span><span class="font-bold tabular-nums" x-text="a.value"></span></div>
-                                    <div class="h-2 rounded-full bg-track mt-1"><div class="h-full rounded-full bg-brand-500" :style="'width:' + a.pct + '%'"></div></div>
-                                </div>
+                    <div x-show="demo.sex.length">
+                        <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 mb-1.5 text-[13px]">
+                            <template x-for="r in demo.sex" :key="r.label">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-[3px]" :style="'background:' + r.color"></span>
+                                    <span class="font-semibold text-ink" x-text="r.label"></span>
+                                    <strong class="font-extrabold text-ink tabular-nums" x-text="num(r.value)"></strong>
+                                    <span class="text-ink-muted tabular-nums" x-text="Math.round(r.value / Math.max(1, demo.people) * 100) + '%'"></span>
+                                </span>
                             </template>
-                            <p class="text-[11.5px] text-ink-faint" x-show="demo.unknownAge" x-text="plural(demo.unknownAge, 'person', 'persons') + ' with no birth date on record'"></p>
                         </div>
-                        <div>
-                            <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-2">Sector</p>
-                            <template x-for="s in demo.sectors" :key="s.label">
-                                <div class="mb-2">
-                                    <div class="flex justify-between text-[13px]"><span class="text-ink-body" x-text="s.label"></span><span class="font-bold tabular-nums" x-text="s.value"></span></div>
-                                    <div class="h-2 rounded-full bg-track mt-1"><div class="h-full rounded-full bg-gold-500" :style="'width:' + s.pct + '%'"></div></div>
-                                </div>
+                        <div role="img" :aria-label="demo.sex.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-2.5 rounded-full overflow-hidden">
+                            <template x-for="r in demo.sex" :key="r.label">
+                                <div :style="'flex:' + r.value + ';background:' + r.color"></div>
                             </template>
+                        </div>
+                    </div>
+                    <p x-show="!demo.sex.length" class="py-3 text-center text-sm text-ink-muted">No one served in this period.</p>
+                    {{-- The age groups are under "People served by age" for an office with Tulong. --}}
+                    <div class="flex-1 grid gap-x-6 gap-y-4" :class="!hasTulong && 'sm:grid-cols-2'">
+                        <div x-show="!hasTulong" class="flex flex-col">
+                            <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-2.5">Age group</p>
+                            <x-ui.clay-bars rows="demo.ages" tone="brand" />
+                            <p class="mt-2 text-[11.5px] text-ink-faint" x-show="demo.unknownAge" x-text="plural(demo.unknownAge, 'person', 'persons') + ' with no birth date on record'"></p>
+                        </div>
+                        <div class="flex flex-col min-h-0">
+                            <p class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted mb-2.5">Sector</p>
+                            <x-ui.clay-bars rows="demo.sectors" tone="teal" />
                         </div>
                     </div>
                 </x-ui.card>
 
                 {{-- Two shorter cards in one column beside the tall one (18 Nov review). --}}
                 <div class="flex flex-col gap-5">
-                    <x-ui.card class="flex-1">
+                    <x-ui.card class="fit-row flex-1 flex flex-col">
                         <h3 class="text-lg font-extrabold text-ink mb-4">Served by barangay</h3>
-                        <x-ui.clay-bars rows="byBarangay" empty="No one served in this period." />
+                        <x-ui.clay-bars class="min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5" rows="byBarangay" empty="No one served in this period." />
                     </x-ui.card>
 
-                    <x-ui.card class="flex-1" x-show="data.by_channel">
+                    <x-ui.card class="flex flex-col flex-1" x-show="data.by_channel">
                         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                             <h3 class="text-lg font-extrabold text-ink">How requests came in</h3>
                             <span class="text-[12.5px] font-semibold text-ink-muted">Received in the period</span>
                         </div>
-                        <x-ui.clay-donut rows="channels" total-label="Requests" empty="Nothing received in this period." :keep-colors="true" />
+                        <x-ui.clay-donut rows="channels" total-label="Requests" empty="Nothing received in this period." :keep-colors="true" :side="true" />
                     </x-ui.card>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="xl:col-span-3">
+                <x-ui.card class="fit-row flex flex-col xl:col-span-3">
                     <h3 class="text-lg font-extrabold text-ink mb-3" x-text="hasTulong ? 'By program' : 'By document'"></h3>
-                    <div class="overflow-x-auto">
+                    <div class="flex-1 min-h-0 overflow-auto scrollbar-thin">
                         <table class="w-full text-sm">
-                            <thead>
+                            <thead class="sticky top-0 z-[1] bg-[#f3f7fd]">
                                 <tr class="text-left text-[11.5px] font-bold uppercase tracking-[.06em] text-ink-muted">
                                     <th class="py-2 pr-3" x-text="hasTulong && hasDokyu ? 'Program / document' : (hasTulong ? 'Program' : 'Document')">Program / document</th>
                                     <th class="py-2 px-2 text-right">Received</th>
@@ -290,14 +305,17 @@
                 </x-ui.card>
 
                 <x-ui.card class="flex flex-col xl:col-span-2">
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                        <h3 class="text-lg font-extrabold text-ink">Twelve months</h3>
+                    <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 mb-3">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-ink">Twelve months</h3>
+                            <p class="text-[13px] text-ink-muted" x-text="hasTulong ? 'Cases received and served' : 'Requests received and released'"></p>
+                        </div>
                         <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-500"></span>Received</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span><span x-text="hasTulong ? 'Served' : 'Released'"></span></span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#bcdcfb]"></span>Received</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#1766c4]"></span><span x-text="hasTulong ? 'Served' : 'Released'"></span></span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="trend" label="Cases received and served in each of the last twelve months" />
+                    <x-ui.clay-columns class="min-h-[340px]" data="trendColumns" :initials="true" label="Cases received and served in each of the last twelve months" />
                 </x-ui.card>
             </div>
 
@@ -340,7 +358,7 @@
                                     <td class="py-2.5 px-2 text-ink-body" x-text="r.applicant"></td>
                                     <td class="py-2.5 px-2 text-ink-muted hidden md:table-cell" x-text="r.service"></td>
                                     <td class="py-2.5 px-2 text-ink-muted hidden sm:table-cell" x-text="r.barangay"></td>
-                                    <td class="py-2.5 px-2 text-ink-muted hidden sm:table-cell" x-text="r.status"></td>
+                                    <td class="py-2.5 px-2 hidden sm:table-cell"><span class="inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-bold whitespace-nowrap" :class="statusPill(r.status)" x-text="r.status"></span></td>
                                     <td class="py-2.5 pl-2 text-right font-bold text-rose-600 tabular-nums" x-text="r.days_overdue"></td>
                                 </tr>
                             </template>
@@ -365,9 +383,9 @@
                 <p class="text-[13px] text-ink-muted mb-4">Ready to print in the LGU's report format, with the letterhead, totals and signature lines.</p>
                 <div class="flex flex-wrap gap-3">
                     <template x-for="r in reports()" :key="r.key">
-                        <button type="button" @click="mayOpen(r) && print(r.key)" :disabled="!mayOpen(r)" class="group grow basis-[300px] flex items-start text-left rounded-[18px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
+                        <button type="button" @click="mayOpen(r) && print(r.key)" :disabled="!mayOpen(r)" class="group grow basis-[300px] min-h-[64px] flex items-center text-left rounded-[18px] bg-white/65 border border-white/95 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
                             <span class="flex items-start gap-3">
-                                <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
+                                <span class="w-[42px] h-[42px] rounded-[13px] grid place-items-center shrink-0 bg-brand-100 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                 <span class="min-w-0">
                                     <span class="block text-[14px] font-bold text-ink" x-text="r.title || (hasTulong ? 'Report of Assistance Extended' : 'Report of Documents Issued')"></span>
                                     <span class="block text-[12px] text-ink-muted mt-0.5" x-text="info(r.key).desc"></span>

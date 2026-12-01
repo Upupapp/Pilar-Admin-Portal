@@ -90,7 +90,9 @@ class RoleDashboardsUiTest extends TestCase
         // The office's and the barangay's own account get it on their home; the Overview too.
         $this->assertStringContainsString('<x-admin.dashboards.action-list x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/department.blade.php'));
         $this->assertStringContainsString('<x-admin.dashboards.action-list x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/barangay.blade.php'));
-        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
+        // Redesign 2026-12: on the Overview's bento it stands beside the trend and
+        // the doughnuts, and spans the row for a role with no counts.
+        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'md:col-span-2 xl:col-span-4 xl:row-span-2' : 'md:col-span-2 xl:col-span-12'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
     }
 
     /** 7.9: /admin/coverage 403'd without const_barangay.view and the Promise.all lost the whole dashboard. */
@@ -123,7 +125,8 @@ class RoleDashboardsUiTest extends TestCase
         $page = $this->source('resources/views/admin/dashboard.blade.php');
         $bar = $this->source('resources/views/components/admin/dashboards/toolbar.blade.php');
 
-        $this->assertStringContainsString('<x-ui.button :href="route(\'admin.reports\')" icon="download" x-show="$store.session.can(\'reports\')" class="ml-auto">Export Report</x-ui.button>', $page);
+        // Redesign 2026-12: on the tabs row, for the Overview only.
+        $this->assertStringContainsString('<x-ui.button :href="route(\'admin.reports\')" icon="download" x-show="view === \'overview\' && $store.session.can(\'reports\')" x-cloak class="ml-auto">Export Report</x-ui.button>', $page);
         $this->assertStringNotContainsString('>Export report<', $page);
         $this->assertSame(2, substr_count($bar, 'x-show="$store.session.can(\'reports\')" x-cloak>Export Report</x-ui.button>'));
         $this->assertStringContainsString('x-show="!$store.session.can(\'reports\') && $store.session.canPerm(\'sakuna_reports\', \'view\')" x-cloak>Open Sakuna Reports</x-ui.button>', $bar);
@@ -167,7 +170,11 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText"', $page);
         // 7.4: no requests card for an account without Dokyu or Tulong.
         $this->assertStringContainsString("get hasCounts() { return this.\$store.session.can('dokyu') || this.\$store.session.can('tulong'); },", $page);
-        $this->assertStringContainsString('<div x-show="hasCounts" class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $page);
+        // Redesign 2026-12: the requests cards sit in the Overview's bento, each
+        // shown only with Dokyu or Tulong.
+        $this->assertStringContainsString('<section aria-label="Overview" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-[18px] grid-flow-row-dense">', $page);
+        $this->assertStringContainsString('<div x-show="hasCounts" x-cloak class="md:col-span-2 xl:col-span-8">', $page);
+        $this->assertStringContainsString('<div x-show="hasCounts" x-cloak class="xl:col-span-4" x-effect="if (brgyTab === \'all\'', $page);
     }
 
     public function test_the_office_dashboard_tells_a_head_from_staff(): void
@@ -180,7 +187,7 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('<div x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card', $view);
         $this->assertStringContainsString('label="Assigned to you"', $view);
         // The head: who carries the open cases; everyone: how requests came in, and their own open cases.
-        $this->assertStringContainsString('<x-ui.card x-show="data.by_assignee">', $view);
+        $this->assertStringContainsString('<x-ui.card class="flex flex-col" x-show="data.by_assignee">', $view);
         $this->assertStringContainsString('<x-ui.clay-bars rows="team" empty="No open cases." />', $view);
         $this->assertStringContainsString('<x-ui.clay-donut rows="channels" total-label="Requests"', $view);
         $this->assertStringContainsString('const src = this.pipeMine && this.hasMine ? this.data.pipeline_mine : (this.data?.pipeline || []);', $js);
@@ -278,7 +285,8 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('<th class="py-2 px-2 hidden sm:table-cell">Status</th>', $office);
         // Report cards grow to fill each row, so a last row of one leaves no band.
         $this->assertStringContainsString('<div class="flex flex-wrap gap-3">', $office);
-        $this->assertStringContainsString('class="group grow basis-[300px] flex items-start', $office);
+        // Redesign 2026-12: taller rows (64px at least), centred on their icon.
+        $this->assertStringContainsString('class="group grow basis-[300px] min-h-[64px] flex items-center', $office);
     }
 
     /** No double quote inside an x-data on the new parts: one ends the attribute and kills Alpine on the page. */

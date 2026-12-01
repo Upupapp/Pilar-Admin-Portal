@@ -14,11 +14,12 @@
     'delay' => 0,
     'valueBind' => null,
     'sublabelBind' => null,
+    'sublabelShortBind' => null, {{-- the note for narrow cards: shown instead when the full note would not fit on one line --}}
     'href' => null,
 ])
 
 @php
-    // Colour slab + frosted object (STYLE_GUIDE §3.4, README "KPI cards").
+    // Tone names (the old colour names still map onto them).
     $toneMap = [
         'brand' => 'brand', 'light' => 'sky', 'deep' => 'deep', 'slate' => 'navy',
         'purple' => 'violet', 'green' => 'teal', 'gold' => 'gold', 'orange' => 'amber', 'red' => 'rose',
@@ -45,13 +46,16 @@
         }
     }
 
-    $compact = $layout === 'compact';
-    $cardClass = $compact
-        ? 'group slab slab-diag slab-' . $tone . ' relative overflow-hidden flex flex-col gap-1.5 min-h-[136px] rounded-[22px] p-4 border border-white/30 transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] animate-fade-up'
-        : 'group slab slab-' . $tone . ' relative overflow-hidden flex flex-col justify-center gap-[5px] min-h-[118px] rounded-3xl pl-[22px] pr-[112px] sm:pr-[130px] py-[18px] border border-white/30 transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-[3px] animate-fade-up';
-    $objectClass = $compact
-        ? 'absolute -right-[30px] -bottom-[34px] w-[104px] h-[104px] -rotate-6 scale-[1.25] origin-[70%_70%] opacity-45 pointer-events-none'
-        : 'absolute right-2.5 top-1/2 w-[104px] h-[104px] -translate-y-1/2 -rotate-6 scale-[.85] sm:scale-100 pointer-events-none';
+    // Option E (redesign 2026-12): one card style for every layout - a pale
+    // wash of the tone, a solid round icon top right, the number, and a
+    // one-line note after a small dot. `layout` is still accepted.
+    $objectIcon = [
+        'people' => 'users', 'document' => 'file-text', 'tray' => 'inbox', 'ring' => 'hand-heart',
+        'stamp' => 'package-check', 'calendar' => 'calendar-clock', 'flame' => 'flame',
+        'building' => 'building-2', 'box' => 'package', 'bell' => 'bell',
+    ];
+    $glyph = $icon ?: ($objectIcon[$object] ?? 'file-text');
+    $cardClass = 'group kpi-e kpi-' . $tone . ' relative flex flex-col gap-1.5 min-h-[136px] h-full rounded-[22px] p-4 transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] animate-fade-up';
 
     $tag = $href ? 'a' : 'div';
     $clickExpr = $attributes->get('@click') ?? $attributes->get('x-on:click');
@@ -69,27 +73,42 @@
     @endif
     style="animation-delay: {{ $delay }}ms"
 >
-    {{-- object first so it paints under the text --}}
-    <div aria-hidden="true" class="{{ $objectClass }}">
-        @include('components.ui.kpi-object.' . $object)
+    <div class="flex items-start justify-between gap-2">
+        <p class="text-[13px] font-bold leading-snug text-[var(--k-ink)]" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
+        <span aria-hidden="true" class="w-[34px] h-[34px] rounded-full grid place-items-center shrink-0 bg-[var(--k-main)] text-white">
+            <i data-lucide="{{ $glyph }}" class="w-[17px] h-[17px]"></i>
+        </span>
     </div>
-    <p class="relative {{ $compact ? 'text-[11.5px] pr-6' : 'text-[12.5px]' }} font-semibold leading-snug text-[var(--slab-sub)]" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
-    <div class="relative flex items-baseline gap-2 flex-wrap {{ $compact ? 'mt-auto' : '' }}">
-        {{-- compact: the number shrinks on phones, so a peso total like ₱2,340.00 stays inside its card (sweep 18 Nov) --}}
-        <p class="{{ $compact ? 'text-[length:clamp(20px,6vw,30px)] sm:text-[30px] min-w-0 [overflow-wrap:anywhere]' : 'text-[32px]' }} font-extrabold tracking-[-.03em] leading-none tabular-nums" @if($valueBind) x-text="{{ $valueBind }}" @endif>{{ $value }}</p>
+    <div class="flex items-baseline gap-2 flex-wrap">
+        {{-- Long values step down so a peso total like ₱1,284,500 stays on one line. --}}
+        <p class="font-extrabold tracking-[-.02em] leading-[1.1] tabular-nums whitespace-nowrap text-ink text-[32px]"
+            @if($valueBind)
+                x-text="{{ $valueBind }}"
+                :style="String({{ $valueBind }} ?? '').length > 9 ? 'font-size: 23px' : (String({{ $valueBind }} ?? '').length > 7 ? 'font-size: 27px' : '')"
+            @elseif(mb_strlen((string) $value) > 9) style="font-size: 23px"
+            @elseif(mb_strlen((string) $value) > 7) style="font-size: 27px"
+            @endif>{{ $value }}</p>
         @if($trend)
-            <span class="inline-flex items-center gap-1 text-xs font-bold rounded-full px-2 py-0.5 frost-2">
+            <span class="inline-flex items-center gap-1 text-xs font-bold rounded-full px-2 py-0.5 bg-white/80 text-[var(--k-ink)]">
                 <i data-lucide="{{ $trendDirection === 'up' ? 'trending-up' : 'trending-down' }}" class="w-3.5 h-3.5"></i>
                 {{ $trend }}
             </span>
         @endif
     </div>
-    @if($sublabelBind)
-        <p class="relative {{ $compact ? 'text-[11.5px] leading-snug min-h-[30px] max-w-[96px] text-balance' : 'text-xs' }} text-[var(--slab-sub)]" x-text="String(({{ $sublabelBind }}) ?? '').replace(/ · /g, '\u00a0· ')"></p>
-    @elseif($sublabel)
-        <p class="relative {{ $compact ? 'text-[11.5px] leading-snug min-h-[30px] max-w-[96px] text-balance' : 'text-xs' }} text-[var(--slab-sub)]" x-text="$store.lang.current === 'en' ? @js($sublabelEn ?? $sublabel) : @js($sublabel)">{{ $sublabel }}</p>
-    @elseif($compact)
-        {{-- keep the number on one baseline across a row of compact cards --}}
-        <p class="relative text-[11.5px] leading-snug min-h-[30px]" aria-hidden="true"></p>
+    {{-- The note: always one line; a long one ends in an ellipsis instead of wrapping. --}}
+    @if($sublabelBind || $sublabel)
+        <p class="mt-auto pt-1 flex items-center gap-1.5 min-w-0 text-[12px] font-medium leading-snug text-ink-body">
+            <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full shrink-0 bg-[var(--k-main)]"></span>
+            @if($sublabelBind && $sublabelShortBind)
+                <span class="@container flex-1 min-w-0 flex">
+                    <span class="min-w-0 truncate hidden @min-[128px]:inline" x-text="String(({{ $sublabelBind }}) ?? '').replace(/ · /g, '\u00a0· ')"></span>
+                    <span class="min-w-0 truncate @min-[128px]:hidden" x-text="String(({{ $sublabelShortBind }}) ?? '')"></span>
+                </span>
+            @elseif($sublabelBind)
+                <span class="min-w-0 truncate" x-text="String(({{ $sublabelBind }}) ?? '').replace(/ · /g, '\u00a0· ')"></span>
+            @else
+                <span class="min-w-0 truncate" x-text="$store.lang.current === 'en' ? @js($sublabelEn ?? $sublabel) : @js($sublabel)">{{ $sublabel }}</span>
+            @endif
+        </p>
     @endif
 </{{ $tag }}>
