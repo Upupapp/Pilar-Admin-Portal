@@ -47,20 +47,6 @@
 
     <div class="h-1 mx-1 mb-2 rounded-full seal-stripe opacity-90 shrink-0" aria-hidden="true"></div>
 
-    <!-- Signed-in account + access scope -->
-    <div x-show="$store.session.account && !collapsed" x-cloak class="sidebar-well rounded-[20px] px-3.5 py-3 mt-0.5 mb-1.5 shrink-0">
-        <p class="text-[10.5px] font-bold uppercase tracking-[.08em] text-sidebar-label mb-0.5">Signed in as</p>
-        <p class="text-[14.5px] font-bold text-white truncate" x-text="$store.session.account?.name"></p>
-        <p class="text-xs text-sidebar-muted truncate mb-1.5" x-text="$store.session.account?.id + ' · ' + $store.session.account?.role"></p>
-        <span
-            class="inline-flex items-center gap-1.5 text-[11.5px] font-bold rounded-full px-2.5 py-[3px] border whitespace-nowrap"
-            :class="$store.session.account?.scope === 'Municipal' ? 'bg-gold-400/15 border-gold-400/35 text-gold-400' : 'bg-purple-400/15 border-purple-300/35 text-purple-200'"
-        >
-            <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-3 h-3"></i>
-            <span x-text="$store.session.scopePill()"></span>
-        </span>
-    </div>
-
     <nav class="flex-1 overflow-y-auto scrollbar-dark -mx-1 px-1 pt-1 pb-2 space-y-[2px]">
         <x-ui.nav-item dense :href="route('admin.dashboard')" icon="layout-dashboard" label="Dashboard" :active="$active === 'dashboard'" />
         <x-ui.nav-item dense :href="route('admin.constituents')" icon="users" label="Constituents" :active="$active === 'constituents'" moduleKey="constituents" />

@@ -222,7 +222,7 @@ class RoleDashboardsUiTest extends TestCase
     {
         $app = $this->source('resources/js/app.js');
         $this->assertStringContainsString("if (this.deptRestricted() && a.dept) return officeShort(a.dept) + ' · all barangays';", $app);
-        foreach (['resources/views/components/admin/sidebar.blade.php', 'resources/views/components/admin/topbar.blade.php'] as $path) {
+        foreach (['resources/views/components/admin/topbar.blade.php'] as $path) {
             $view = $this->source($path);
             $this->assertStringContainsString('<span x-text="$store.session.scopePill()"></span>', $view, $path);
             $this->assertStringNotContainsString("? 'Municipality-wide' : 'Brgy. '", $view, $path);
